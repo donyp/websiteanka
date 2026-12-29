@@ -1,26 +1,104 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand-navy: #3d3b6b;
+  --brand-navy-mid: #32305a;
+  --brand-navy-light: #4d4a84;
+  --brand-yellow: #ffd400;
+  --font-display: var(--font-barlow), sans-serif;
+  --font-body: var(--font-jakarta), sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html[data-font-preset="barlow-jakarta"] {
+  --font-display: var(--font-barlow), sans-serif;
+  --font-body: var(--font-jakarta), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html[data-font-preset="space-inter"] {
+  --font-display: var(--font-space), sans-serif;
+  --font-body: var(--font-inter), sans-serif;
+}
+
+html[data-font-preset="sora-dm"] {
+  --font-display: var(--font-sora), sans-serif;
+  --font-body: var(--font-dm), sans-serif;
+}
+
+html[data-font-preset="outfit-manrope"] {
+  --font-display: var(--font-outfit), sans-serif;
+  --font-body: var(--font-manrope), sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  background-color: #ffffff;
+  color: #1e293b;
+}
+
+@layer base {
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid #ffd400;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+}
+
+.bg-brand-navy {
+  background-color: var(--brand-navy);
+}
+
+.text-brand-navy {
+  color: var(--brand-navy);
+}
+
+.bg-brand-yellow {
+  background-color: var(--brand-yellow);
+}
+
+.text-brand-yellow {
+  color: var(--brand-yellow);
+}
+
+.hero-dot-grid {
+  background-image: none;
+}
+
+.light-dot-grid {
+  background-image: none;
 }

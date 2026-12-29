@@ -1,0 +1,1365 @@
+{
+  "settings": {
+    "companyShortName": "ANKA",
+    "companyFullName": "Aneka Aksesoris",
+    "siteTitle": "ANKA ANEKA AKSESORIS",
+    "siteDescription": "Solusi peralatan tukang, insulasi, sealant, dan perkakas industri berkualitas tinggi dari Anka Aneka Aksesoris.",
+    "brandBadgeTitle": "ANKA",
+    "brandBadgeSubtitle": "ANEKA AKSESORIS",
+    "logoUrl": "/uploads/anka/anka-logo-dark.png",
+    "logoWhiteUrl": "/uploads/anka/anka-logo-white.png",
+    "fontPreset": "barlow-jakarta",
+    "primaryNavy": "#3d3b6b",
+    "accentYellow": "#FFD400",
+    "ctaBannerTitle": "Butuh Bantuan Memilih Produk?",
+    "ctaBannerSubtitle": "Tim kami siap membantu Anda menemukan peralatan tukang, material insulasi, dan perkakas industri yang paling sesuai dengan kebutuhan proyek atau toko Anda.",
+    "ctaBannerButtonText": "Hubungi Kami",
+    "ctaBannerButtonHref": "/contact",
+    "footerDescription": "Anka Aneka Aksesoris menghadirkan berbagai peralatan tukang, insulasi, sealant, dan perkakas industri berkualitas tinggi dari merek-merek terpercaya di Indonesia.",
+    "copyrightText": "© 2026 ANKA ANEKA AKSESORIS. All rights reserved.",
+    "socialLinks": {
+      "facebook": "https://facebook.com",
+      "instagram": "https://instagram.com",
+      "youtube": "https://youtube.com",
+      "tiktok": "https://tiktok.com"
+    },
+    "pdfCatalog": {
+      "enabled": true,
+      "title": "CATALOG PRICELIST UPDATE 18 DESEMBER 2026 - NEW UPDATE PRICE",
+      "description": "Unduh katalog produk lengkap beserta daftar harga terbaru dalam format PDF.",
+      "fileUrl": "/api/catalog-pdf",
+      "fileName": "CATALOG-PRICELIST-ANKA-2026.pdf",
+      "fileSizeLabel": "18.4 MB",
+      "updatedLabel": "18 Desember 2026"
+    }
+  },
+  "hero": {
+    "heading": "SOLUSI AKSESORIS KONSTRUKSI",
+    "subtitle": "Material dan aksesoris konstruksi berkualitas untuk kebutuhan insulasi atap, silicone sealant, rubber flooring, batu gerinda, serta perlengkapan proyek dengan standar ketahanan maksimal.",
+    "primaryCtaText": "Lihat Produk",
+    "primaryCtaHref": "/catalog",
+    "secondaryCtaText": "Hubungi Kami",
+    "secondaryCtaHref": "/contact",
+    "highlights": [
+      {
+        "id": "hl-1",
+        "icon": "shield",
+        "title": "Material Teruji",
+        "subtitle": "Merek terpercaya untuk proyek konstruksi"
+      },
+      {
+        "id": "hl-2",
+        "icon": "truck",
+        "title": "Pengiriman Cepat",
+        "subtitle": "Jangkauan luas ke seluruh Indonesia"
+      },
+      {
+        "id": "hl-3",
+        "icon": "headphones",
+        "title": "Dukungan Teknis",
+        "subtitle": "Tim sales berpengalaman, siap membantu"
+      }
+    ],
+    "slides": [
+      {
+        "id": "slide-1",
+        "badge": "INSULASI ATAP",
+        "title": "MEGA BUBBLE FOIL",
+        "subtitle": "PEREDAM PANAS & SUARA HUJAN",
+        "modelCode": "1.2m x 25m",
+        "imageUrl": "/images/hero-demolition.svg",
+        "linkHref": "/catalog/mega-bubble-foil",
+        "order": 1,
+        "active": true
+      },
+      {
+        "id": "slide-2",
+        "badge": "SEALANT",
+        "title": "MEGA SHIELD SEALANT",
+        "subtitle": "ACETIC & NEUTRAL SILICONE",
+        "modelCode": "300ml",
+        "imageUrl": "/images/hero-spraygun.svg",
+        "linkHref": "/catalog/mega-shield-sealant-acetic-dan-neutral",
+        "order": 2,
+        "active": true
+      },
+      {
+        "id": "slide-3",
+        "badge": "ABRASIF",
+        "title": "BATU GERINDA ELLIP IRON",
+        "subtitle": "POTONG & POLES BESI",
+        "modelCode": "4 inch",
+        "imageUrl": "/images/hero-grinder.svg",
+        "linkHref": "/catalog/batu-gerinda-ellip-iron",
+        "order": 3,
+        "active": true
+      },
+      {
+        "id": "slide-4",
+        "badge": "INSULASI",
+        "title": "MEGA WOVEN FOIL",
+        "subtitle": "ANYAMAN SERAT KUAT",
+        "modelCode": "1.2m x 50m",
+        "imageUrl": "/images/hero-wirebrush.svg",
+        "linkHref": "/catalog/mega-woven-foil",
+        "order": 4,
+        "active": true
+      },
+      {
+        "id": "slide-5",
+        "badge": "MEGA TOOLS",
+        "title": "MATA BOR BESI & BETON",
+        "subtitle": "HSS & MASONRY CARBIDE",
+        "modelCode": "Full Size",
+        "imageUrl": "/images/hero-welding.svg",
+        "linkHref": "/catalog/mata-bor-besi-dan-beton-mega-tools",
+        "order": 5,
+        "active": true
+      }
+    ]
+  },
+  "about": {
+    "eyebrow": "ANKA ANEKA AKSESORIS",
+    "heading": "MITRA MATERIAL & AKSESORIS KONSTRUKSI",
+    "subheading": "",
+    "leadTitle": "Distributor Aksesoris Bangunan & Perkakas Teknis",
+    "paragraphs": [
+      "Anka Aneka Aksesoris menyediakan rangkaian material pendukung konstruksi, insulasi termal, silicone sealant, rubber flooring, hingga perkakas industri dari merek terpercaya seperti MEGA Tools, MEGA Baja, MEGA Bubble Foil, MEGA Woven Foil, MEGA Shield, MEGA Sponge, MEGA Rubber, dan ellip iron.",
+      "Dengan kontrol kualitas yang konsisten dan ketersediaan stok yang terjaga, kami mendukung kelancaran proyek kontraktor, aplikator, maupun mitra toko bangunan di seluruh Indonesia."
+    ],
+    "ctaText": "Hubungi Kami",
+    "ctaHref": "/contact",
+    "features": [
+      {
+        "id": "feat-1",
+        "title": "Produk Berkualitas",
+        "description": "Pilihan peralatan dari merek terpercaya."
+      },
+      {
+        "id": "feat-2",
+        "title": "Pilihan Lengkap",
+        "description": "Solusi untuk berbagai kebutuhan pekerjaan."
+      },
+      {
+        "id": "feat-3",
+        "title": "Layanan Profesional",
+        "description": "Dukungan tim sales responsif di seluruh wilayah."
+      },
+      {
+        "id": "feat-4",
+        "title": "Produk Bergaransi",
+        "description": "Jaminan mutu dan ketersediaan suku cadang."
+      }
+    ],
+    "stats": [
+      {
+        "id": "stat-1",
+        "value": "10+",
+        "label": "MEREK & KOLEKSI",
+        "accent": "blue"
+      },
+      {
+        "id": "stat-2",
+        "value": "9",
+        "label": "KATEGORI AKSESORIS",
+        "accent": "yellow"
+      }
+    ],
+    "qaCard": {
+      "title": "Quality Assurance",
+      "description": "Setiap unit produk melalui proses inspeksi ketat untuk menjamin durabilitas di lingkungan industri yang berat."
+    }
+  },
+  "brands": [
+    {
+      "id": "brand-tora",
+      "name": "MEGA BUBBLE FOIL",
+      "slug": "mega-bubble-foil",
+      "tagline": "BUBBLE FOIL INSULATION",
+      "primaryColor": "#3d3b6b",
+      "accentColor": "#0ea5e9",
+      "logoUrl": "/uploads/anka/brand-mega-bubble-foil.png",
+      "order": 1,
+      "active": true
+    },
+    {
+      "id": "brand-muraku",
+      "name": "MEGA WOVEN FOIL",
+      "slug": "mega-woven-foil",
+      "tagline": "WOVEN FOIL INSULATION",
+      "primaryColor": "#3d3b6b",
+      "accentColor": "#0ea5e9",
+      "logoUrl": "/uploads/anka/brand-mega-woven-foil.png",
+      "order": 2,
+      "active": true
+    },
+    {
+      "id": "brand-sgl",
+      "name": "MEGA SHIELD",
+      "slug": "mega-shield",
+      "tagline": "SILICONE SEALANT",
+      "primaryColor": "#3d3b6b",
+      "accentColor": "#ef4444",
+      "logoUrl": "/uploads/anka/brand-mega-shield.png",
+      "order": 3,
+      "active": true
+    },
+    {
+      "id": "brand-linz",
+      "name": "MEGA SHIELD NEUTRAL",
+      "slug": "mega-shield-neutral",
+      "tagline": "SILICONE SEALANT - NEUTRAL",
+      "primaryColor": "#3d3b6b",
+      "accentColor": "#ef4444",
+      "logoUrl": "/uploads/anka/brand-mega-shield-neutral.png",
+      "order": 4,
+      "active": true
+    },
+    {
+      "id": "brand-toby",
+      "name": "MEGA SPONGE",
+      "slug": "mega-sponge",
+      "tagline": "ETHYLENE VINYL ACETATE FOAM",
+      "primaryColor": "#3d3b6b",
+      "accentColor": "#dc2626",
+      "logoUrl": "/uploads/anka/brand-mega-sponge.png",
+      "order": 5,
+      "active": true
+    },
+    {
+      "id": "brand-uniquestar",
+      "name": "MEGA RUBBER",
+      "slug": "mega-rubber",
+      "tagline": "RUBBER FLOORING",
+      "primaryColor": "#3d3b6b",
+      "accentColor": "#111827",
+      "logoUrl": "/uploads/anka/brand-mega-rubber.png",
+      "order": 6,
+      "active": true
+    },
+    {
+      "id": "brand-bosun",
+      "name": "ellip iron",
+      "slug": "ellip-iron",
+      "tagline": "INDUSTRIAL TOOLS",
+      "primaryColor": "#002b7f",
+      "accentColor": "#ef4444",
+      "logoUrl": "/uploads/anka/brand-ellip-iron.png",
+      "order": 7,
+      "active": true
+    },
+    {
+      "id": "brand-general",
+      "name": "BATU GERINDA ellip iron",
+      "slug": "batu-gerinda-ellip-iron",
+      "tagline": "BATU GERINDA",
+      "primaryColor": "#002b7f",
+      "accentColor": "#ef4444",
+      "logoUrl": "/uploads/anka/brand-batu-gerinda-ellip-iron.png",
+      "order": 8,
+      "active": true
+    },
+    {
+      "id": "brand-mega-tools",
+      "name": "MEGA TOOLS",
+      "slug": "mega-tools",
+      "tagline": "CONSTRUCTION TOOLS",
+      "primaryColor": "#002b7f",
+      "accentColor": "#ef4444",
+      "logoUrl": "/uploads/anka/brand-mega-tools.png",
+      "order": 9,
+      "active": true
+    },
+    {
+      "id": "brand-mega-baja",
+      "name": "MEGA BAJA",
+      "slug": "mega-baja",
+      "tagline": "STEEL & FASTENERS",
+      "primaryColor": "#002b7f",
+      "accentColor": "#ef4444",
+      "logoUrl": "/uploads/anka/brand-mega-baja.png",
+      "order": 10,
+      "active": true
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat-cutting",
+      "name": "Abrasif & Batu Gerinda",
+      "slug": "abrasif-batu-gerinda",
+      "description": "Amplas susun, amplas meter, batu gerinda 3 ukuran, dan batu gerinda ellip iron.",
+      "iconName": "disc",
+      "imageUrl": "",
+      "order": 1,
+      "active": true
+    },
+    {
+      "id": "cat-safety",
+      "name": "Cat & Thinner",
+      "slug": "cat-thinner",
+      "description": "Cat sintetik, cat zinc chromate, cat hammertone, thinner ND/HG, dan kuas gagang kayu.",
+      "iconName": "paintbrush",
+      "imageUrl": "",
+      "order": 2,
+      "active": true
+    },
+    {
+      "id": "cat-hand-tools",
+      "name": "Perkakas Tangan",
+      "slug": "perkakas-tangan",
+      "description": "Meteran, tang gegep, gunting baja ringan, kunci roofing, mata obeng plus, dan sealant gun.",
+      "iconName": "wrench",
+      "imageUrl": "",
+      "order": 3,
+      "active": true
+    },
+    {
+      "id": "cat-mata-bor",
+      "name": "Mata Bor",
+      "slug": "mata-bor",
+      "description": "Mata bor besi dan mata bor beton berbagai ukuran untuk proyek konstruksi.",
+      "iconName": "zap",
+      "imageUrl": "",
+      "order": 4,
+      "active": true
+    },
+    {
+      "id": "cat-building",
+      "name": "Sekrup, Dynabolt & Fastener",
+      "slug": "sekrup-dynabolt-fastener",
+      "description": "Sekrup baja ringan, sekrup roofing, dan Anka Dynabolt untuk konstruksi.",
+      "iconName": "hammer",
+      "imageUrl": "",
+      "order": 5,
+      "active": true
+    },
+    {
+      "id": "cat-sealant",
+      "name": "Silicone Sealant",
+      "slug": "silicone-sealant",
+      "description": "MEGA Shield Silicone Sealant Acetic dan Neutral untuk kaca, aluminium, dan ACP.",
+      "iconName": "paintbrush",
+      "imageUrl": "",
+      "order": 6,
+      "active": true
+    },
+    {
+      "id": "cat-insulasi",
+      "name": "Insulasi Atap",
+      "slug": "insulasi-atap",
+      "description": "MEGA Bubble Foil dan MEGA Woven Foil peredam panas atap bangunan dan gudang.",
+      "iconName": "shield",
+      "imageUrl": "",
+      "order": 7,
+      "active": true
+    },
+    {
+      "id": "cat-sponge",
+      "name": "Aksesoris Pagar & Bangunan",
+      "slug": "aksesoris-pagar-bangunan",
+      "description": "Roda pagar dan aksesoris konstruksi pendukung bangunan.",
+      "iconName": "anchor",
+      "imageUrl": "",
+      "order": 8,
+      "active": true
+    },
+    {
+      "id": "cat-rubber",
+      "name": "Rubber Flooring & EVA Foam",
+      "slug": "rubber-eva-foam",
+      "description": "MEGA Rubber flooring industri dan MEGA Sponge EVA foam.",
+      "iconName": "scale",
+      "imageUrl": "",
+      "order": 9,
+      "active": true
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-mt-1",
+      "name": "AMPLAS SUSUN MEGA TOOLS",
+      "slug": "amplas-susun-mega-tools",
+      "brandId": "brand-mega-tools",
+      "categoryId": "cat-cutting",
+      "description": "Amplas susun (flap disc) MEGA TOOLS untuk pengamplasan dan penghalusan permukaan besi, stainless, dan kayu dengan hasil merata.",
+      "specs": [
+        "Diameter 4 inch (100mm) standar gerinda tangan",
+        "Tersedia grit #60, #80, #100, #120",
+        "Daya tahan kikis tinggi untuk bengkel las dan konstruksi"
+      ],
+      "imageUrl": "/images/prod-blade.svg",
+      "featured": true,
+      "active": true,
+      "createdAt": "2026-12-01T08:00:00Z",
+      "variants": [
+        {
+          "id": "var-mt-1a",
+          "sizeLabel": "4\" Grit #60",
+          "sku": "",
+          "price": 12000,
+          "uom": "PCS",
+          "cartonQty": "100 PCS"
+        },
+        {
+          "id": "var-mt-1b",
+          "sizeLabel": "4\" Grit #80",
+          "sku": "",
+          "price": 12000,
+          "uom": "PCS",
+          "cartonQty": "100 PCS"
+        },
+        {
+          "id": "var-mt-1c",
+          "sizeLabel": "4\" Grit #120",
+          "sku": "",
+          "price": 12000,
+          "uom": "PCS",
+          "cartonQty": "100 PCS"
+        }
+      ]
+    },
+    {
+      "id": "prod-mt-2",
+      "name": "AMPLAS METER MEGA TOOLS",
+      "slug": "amplas-meter-mega-tools",
+      "brandId": "brand-mega-tools",
+      "categoryId": "cat-cutting",
+      "description": "Amplas kain meteran fleksibel untuk pekerjaan finishing kayu, dempul dinding, dan logam.",
+      "specs": [
+        "Backing kain kuat tidak mudah sobek",
+        "Tersedia berbagai tingkat kekasaran grit"
+      ],
+      "imageUrl": "/images/prod-blade.svg",
+      "featured": false,
+      "active": true,
+      "createdAt": "2026-12-02T08:00:00Z",
+      "variants": [
+        {
+          "id": "var-mt-2a",
+          "sizeLabel": "Grit #80 (Per Meter)",
+          "sku": "",
+          "price": 14000,
+          "uom": "MTR",
+          "cartonQty": "50 MTR"
+        },
+        {
+          "id": "var-mt-2b",
+          "sizeLabel": "Grit #120 (Per Meter)",
+          "sku": "",
+          "price": 14000,
+          "uom": "MTR",
+          "cartonQty": "50 MTR"
+        },
+        {
+          "id": "var-mt-2c",
+          "sizeLabel": "Grit #240 (Per Meter)",
+          "sku": "",
+          "price": 14000,
+          "uom": "MTR",
+          "cartonQty": "50 MTR"
+        }
+      ]
+    },
+    {
+      "id": "prod-mt-3",
+      "name": "BATU GERINDA 3 UKURAN MEGA TOOLS",
+      "slug": "batu-gerinda-3-ukuran-mega-tools",
+      "brandId": "brand-mega-tools",
+      "categoryId": "cat-cutting",
+      "description": "Batu gerinda potong dan poles MEGA TOOLS tersedia dalam 3 ukuran untuk pemotongan besi, pipa, dan baja proyek.",
+      "specs": [
+        "Tersedia ukuran 4 inch, 5 inch, dan 7 inch",
+        "Potongan presisi dan minim percikan berlebih"
+      ],
+      "imageUrl": "/images/prod-blade.svg",
+      "featured": true,
+      "active": true,
+      "createdAt": "2026-12-03T08:00:00Z",
+      "variants": [
+        {
+          "id": "var-mt-3a",
+          "sizeLabel": "4\"",
+          "sku": "",
+          "price": 8500,
+          "uom": "PCS",
+          "cartonQty": "200 PCS"
+        },
+        {
+          "id": "var-mt-3b",
+          "sizeLabel": "5\"",
+          "sku": "",
+          "price": 14000,
+          "uom": "PCS",
+          "cartonQty": "100 PCS"
+        },
+        {
+          "id": "var-mt-3c",
+          "sizeLabel": "7\"",
+          "sku": "",
+          "price": 24000,
+          "uom": "PCS",
+          "cartonQty": "50 PCS"
+        }
+      ]
+    },
+    {
+      "id": "prod-mt-4",
+      "name": "KUAS GAGANG KAYU MEGA TOOLS",
+      "slug": "kuas-gagang-kayu-mega-tools",
+      "brandId": "brand-mega-tools",
+      "categoryId": "cat-safety",
+      "description": "Kuas cat gagang kayu ergonomis dengan bulu tebal dan tidak mudah rontok untuk aplikasi cat tembok maupun cat minyak.",
+      "specs": [
+        "Gagang kayu halus nyaman digenggam",
+        "Bulu padat untuk sapuan cat lebih rata"
+      ],
+      "imageUrl": "/images/hero-spraygun.svg",
+      "featured": false,
+      "active": true,
+      "createdAt": "2026-12-04T08:00:00Z",
+      "variants": [
+        {
+          "id": "var-mt-4a",
+          "sizeLabel": "2\"",
+          "sku": "",
+          "price": 11000,
+          "uom": "PCS",
+          "cartonQty": "120 PCS"
+        },
+        {
+          "id": "var-mt-4b",
+          "sizeLabel": "3\"",
+          "sku": "",
+          "price": 16500,
+          "uom": "PCS",
+          "cartonQty": "120 PCS"
+        },
+        {
+          "id": "var-mt-4c",
+          "sizeLabel": "4\"",
+          "sku": "",
+          "price": 22000,
+          "uom": "PCS",
+          "cartonQty": "60 PCS"
+        }
+      ]
+    },
+    {
+      "id": "prod-mt-5",
+      "name": "METERAN MEGA TOOLS",
+      "slug": "meteran-mega-tools",
+      "brandId": "brand-mega-tools",
+      "categoryId": "cat-hand-tools",
+      "description": "Meteran tukang berbahan casing tahan benturan dengan pita ukur jelas dan pengunci presisi untuk pengukuran lapangan.",
+      "specs": [
+        "Skala metrik dan inci tajam terbaca",
+        "Pengunci otomatis kuat dan praktis"
+      ],
+      "imageUrl": "/images/prod-wrench.svg",
+      "featured": false,
+      "active": true,
+      "createdAt": "2026-12-05T08:00:00Z",
+      "variants": [
+        {
+          "id": "var-mt-5a",
+          "sizeLabel": "3 Meter",
+          "sku": "",
+          "price": 25000,
+          "uom": "PCS",
+          "cartonQty": "60 PCS"
+        },
+        {
+          "id": "var-mt-5b",
+          "sizeLabel": "5 Meter",
+          "sku": "",
+          "price": 38000,
+          "uom": "PCS",
+          "cartonQty": "60 PCS"
+        },
+        {
+          "id": "var-mt-5c",
+          "sizeLabel": "7.5 Meter",
+          "sku": "",
+          "price": 54000,
+          "uom": "PCS",
+          "cartonQty": "48 PCS"
+        }
+      ]
+    },
+    {
+      "id": "prod-mt-6",
+      "name": "TANG GEGEP MEGA TOOLS",
+      "slug": "tang-gegep-mega-tools",
+      "brandId": "brand-mega-tools",
+      "categoryId": "cat-hand-tools",
+      "description": "Tang gegep (tower pincer) baja tempa untuk memotong dan mengikat kawat bendrat pada pekerjaan pembesian konstruksi.",
+      "specs": [
+        "Material baja karbon tempa kuat",
+        "Rahang tajam untuk potong kawat bendrat"
+      ],
+      "imageUrl": "/images/prod-wrench.svg",
+      "featured": false,
+      "active": true,
+      "createdAt": "2026-12-06T08:00:00Z",
+      "variants": [
+        {
+          "id": "var-mt-6a",
+          "sizeLabel": "9\"",
+          "sku": "",
+          "price": 48000,
+          "uom": "PCS",
+          "cartonQty": "48 PCS"
+        },
+        {
+          "id": "var-mt-6b",
+          "sizeLabel": "10\"",
+          "sku": "",
+          "price": 55000,
+          "uom": "PCS",
+          "cartonQty": "48 PCS"
+        }
+      ]
+    },
+    {
+      "id": "prod-mt-7",
+      "name": "GUNTING BAJA RINGAN MEGA TOOLS",
+      "slug": "gunting-baja-ringan-mega-tools",
+      "brandId": "brand-mega-tools",
+      "categoryId": "cat-hand-tools",
+      "description": "Gunting holo dan baja ringan (aviation snip) dengan mata pisau bergerigi anti-selip dan pegangan karet ergonomis.",
+      "specs": [
+        "Mata pisau Cr-V tajam untuk kanal C dan reng baja ringan",
+        "Gagang berlapis karet anti-selip"
+      ],
+      "imageUrl": "/images/prod-wrench.svg",
+      "featured": true,
+      "active": true,
+      "createdAt": "2026-12-07T08:00:00Z",
+      "variants": [
+        {
+          "id": "var-mt-7a",
+          "sizeLabel": "10\" Lurus",
+          "sku": "",
+          "price": 78000,
+          "uom": "PCS",
+          "cartonQty": "36 PCS"
+        }
+      ]
+    },
+    {
+      "id": "prod-mt-8",
+      "name": "KUNCI ROOFING MEGA TOOLS",
+      "slug": "kunci-roofing-mega-tools",
+      "brandId": "brand-mega-tools",
+      "categoryId": "cat-hand-tools",
+      "description": "Mata sok roofing magnetik hex 8mm untuk pemasangan sekrup atap spandek dan baja ringan menggunakan mesin bor.",
+      "specs": [
+        "Dilengkapi magnet kuat menahan sekrup",
+        "Shank hex 1/4 inch universal"
+      ],
+      "imageUrl": "/images/prod-impact.svg",
+      "featured": false,
+      "active": true,
+      "createdAt": "2026-12-08T08:00:00Z",
+      "variants": [
+        {
+          "id": "var-mt-8a",
+          "sizeLabel": "8mm x 65mm",
+          "sku": "",
+          "price": 15000,
+          "uom": "PCS",
+          "cartonQty": "100 PCS"
+        }
+      ]
+    },
+    {
+      "id": "prod-mt-9",
+      "name": "MATA OBENG PLUS MEGA TOOLS",
+      "slug": "mata-obeng-plus-mega-tools",
+      "brandId": "brand-mega-tools",
+      "categoryId": "cat-hand-tools",
+      "description": "Mata obeng PH2 magnetik tahan torsi tinggi untuk pemasangan sekrup gypsum, kayu, dan baja ringan.",
+      "specs": [
+        "Material S2 Steel keras dan tahan aus",
+        "Ujung PH2 presisi anti-selip"
+      ],
+      "imageUrl": "/images/prod-impact.svg",
+      "featured": false,
+      "active": true,
+      "createdAt": "2026-12-09T08:00:00Z",
+      "variants": [
+        {
+          "id": "var-mt-9a",
+          "sizeLabel": "PH2 x 65mm",
+          "sku": "",
+          "price": 10000,
+          "uom": "PCS",
+          "cartonQty": "100 PCS"
+        },
+        {
+          "id": "var-mt-9b",
+          "sizeLabel": "PH2 x 110mm",
+          "sku": "",
+          "price": 14000,
+          "uom": "PCS",
+          "cartonQty": "100 PCS"
+        }
+      ]
+    },
+    {
+      "id": "prod-mt-10",
+      "name": "SEALANT GUN MEGA TOOLS",
+      "slug": "sealant-gun-mega-tools",
+      "brandId": "brand-mega-tools",
+      "categoryId": "cat-hand-tools",
+      "description": "Alat tembak lem kaca / silicone sealant model rangka kokoh dengan tuas dorong halus untuk botol sealant standar.",
+      "specs": [
+        "Cocok untuk tube sealant 280ml - 300ml",
+        "Rangka baja tebal dan pegas balik responsif"
+      ],
+      "imageUrl": "/images/hero-spraygun.svg",
+      "featured": false,
+      "active": true,
+      "createdAt": "2026-12-10T08:00:00Z",
+      "variants": [
+        {
+          "id": "var-mt-10a",
+          "sizeLabel": "9\" Standard",
+          "sku": "",
+          "price": 42000,
+          "uom": "PCS",
+          "cartonQty": "24 PCS"
+        }
+      ]
+    },
+    {
+      "id": "prod-mt-11",
+      "name": "MATA BOR BESI DAN BETON MEGA TOOLS",
+      "slug": "mata-bor-besi-dan-beton-mega-tools",
+      "brandId": "brand-mega-tools",
+      "categoryId": "cat-mata-bor",
+      "description": "Mata bor HSS untuk pengeboran besi/aluminium serta mata bor masonry tip tungsten carbide untuk dinding beton dan bata.",
+      "specs": [
+        "Tipe Besi (HSS) & Tipe Beton (Masonry)",
+        "Presisi tinggi dan tidak mudah tumpul"
+      ],
+      "imageUrl": "/images/prod-impact.svg",
+      "featured": true,
+      "active": true,
+      "createdAt": "2026-12-11T08:00:00Z",
+      "variants": [
+        {
+          "id": "var-mt-11a",
+          "sizeLabel": "Besi 6mm",
+          "sku": "",
+          "price": 16000,
+          "uom": "PCS",
+          "cartonQty": "100 PCS"
+        },
+        {
+          "id": "var-mt-11b",
+          "sizeLabel": "Besi 8mm",
+          "sku": "",
+          "price": 24000,
+          "uom": "PCS",
+          "cartonQty": "50 PCS"
+        },
+        {
+          "id": "var-mt-11c",
+          "sizeLabel": "Beton 8mm",
+          "sku": "",
+          "price": 22000,
+          "uom": "PCS",
+          "cartonQty": "50 PCS"
+        },
+        {
+          "id": "var-mt-11d",
+          "sizeLabel": "Beton 10mm",
+          "sku": "",
+          "price": 29000,
+          "uom": "PCS",
+          "cartonQty": "50 PCS"
+        }
+      ]
+    },
+    {
+      "id": "prod-mt-12",
+      "name": "SEKRUP BAJA RINGAN DAN ROOFING MEGA TOOLS",
+      "slug": "sekrup-baja-ringan-dan-roofing-mega-tools",
+      "brandId": "brand-mega-tools",
+      "categoryId": "cat-building",
+      "description": "Sekrup self-drilling (SDS) untuk rangka baja ringan serta sekrup roofing lengkap dengan ring karet anti-bocor.",
+      "specs": [
+        "Ujung bor tajam menembus pelat baja tanpa pre-drill",
+        "Lapisan anti-karat zinc plated"
+      ],
+      "imageUrl": "/images/prod-wrench.svg",
+      "featured": false,
+      "active": true,
+      "createdAt": "2026-12-12T08:00:00Z",
+      "variants": [
+        {
+          "id": "var-mt-12a",
+          "sizeLabel": "Baja Ringan 10x16mm (Box)",
+          "sku": "",
+          "price": 45000,
+          "uom": "BOX",
+          "cartonQty": "20 BOX"
+        },
+        {
+          "id": "var-mt-12b",
+          "sizeLabel": "Roofing 12x50mm (Box)",
+          "sku": "",
+          "price": 68000,
+          "uom": "BOX",
+          "cartonQty": "12 BOX"
+        }
+      ]
+    },
+    {
+      "id": "prod-mt-13",
+      "name": "THINNER ND MEGA TOOLS",
+      "slug": "thinner-nd-mega-tools",
+      "brandId": "brand-mega-tools",
+      "categoryId": "cat-safety",
+      "description": "Thinner ND serbaguna untuk pengenceran cat sintetik, duco, maupun pembersihan peralatan pengecatan.",
+      "specs": [
+        "Daya larut cepat dan merata",
+        "Menjaga kilap hasil pengecatan"
+      ],
+      "imageUrl": "/images/hero-spraygun.svg",
+      "featured": false,
+      "active": true,
+      "createdAt": "2026-12-13T08:00:00Z",
+      "variants": [
+        {
+          "id": "var-mt-13a",
+          "sizeLabel": "1 Liter",
+          "sku": "",
+          "price": 32000,
+          "uom": "KLG",
+          "cartonQty": "12 KLG"
+        },
+        {
+          "id": "var-mt-13b",
+          "sizeLabel": "5 Liter",
+          "sku": "",
+          "price": 145000,
+          "uom": "GLN",
+          "cartonQty": "4 GLN"
+        }
+      ]
+    },
+    {
+      "id": "prod-mt-14",
+      "name": "CAT SINTETIK MEGA TOOLS",
+      "slug": "cat-sintetik-mega-tools",
+      "brandId": "brand-mega-tools",
+      "categoryId": "cat-safety",
+      "description": "Cat enamel sintetik berdaya tutup tinggi dan tahan cuaca untuk permukaan kayu dan besi konstruksi.",
+      "specs": [
+        "Hasil akhir mengkilap dan tahan lama",
+        "Cocok untuk interior maupun eksterior"
+      ],
+      "imageUrl": "/images/hero-spraygun.svg",
+      "featured": false,
+      "active": true,
+      "createdAt": "2026-12-14T08:00:00Z",
+      "variants": [
+        {
+          "id": "var-mt-14a",
+          "sizeLabel": "0.9 Liter",
+          "sku": "",
+          "price": 62000,
+          "uom": "KLG",
+          "cartonQty": "12 KLG"
+        }
+      ]
+    },
+    {
+      "id": "prod-mt-15",
+      "name": "CAT ZINC CHROMATE MEGA TOOLS",
+      "slug": "cat-zinc-chromate-mega-tools",
+      "brandId": "brand-mega-tools",
+      "categoryId": "cat-safety",
+      "description": "Cat dasar anti-karat (primer) zinc chromate untuk perlindungan optimal struktur besi, pagar, dan rangka baja.",
+      "specs": [
+        "Melindungi logam dari korosi dan oksidasi",
+        "Daya lekat kuat sebagai lapisan dasar"
+      ],
+      "imageUrl": "/images/hero-spraygun.svg",
+      "featured": false,
+      "active": true,
+      "createdAt": "2026-12-15T08:00:00Z",
+      "variants": [
+        {
+          "id": "var-mt-15a",
+          "sizeLabel": "1 Kg",
+          "sku": "",
+          "price": 58000,
+          "uom": "KLG",
+          "cartonQty": "12 KLG"
+        },
+        {
+          "id": "var-mt-15b",
+          "sizeLabel": "5 Kg",
+          "sku": "",
+          "price": 265000,
+          "uom": "GLN",
+          "cartonQty": "4 GLN"
+        }
+      ]
+    },
+    {
+      "id": "prod-ms-1",
+      "name": "MEGA SHIELD SEALANT ACETIC & NEUTRAL",
+      "slug": "mega-shield-sealant-acetic-dan-neutral",
+      "brandId": "brand-sgl",
+      "categoryId": "cat-sealant",
+      "description": "Silicone sealant kualitas konstruksi tersedia dalam tipe Acetic (cepat kering untuk kaca) dan Neutral (anti-korosif untuk aluminium, ACP, dan cermin).",
+      "specs": [
+        "Tersedia varian Acetic (Asam) dan Neutral",
+        "Elastisitas tinggi, tahan panas dan hujan",
+        "Pilihan warna Clear, White, Black, dan Grey"
+      ],
+      "imageUrl": "/images/hero-spraygun.svg",
+      "featured": true,
+      "active": true,
+      "createdAt": "2026-12-16T08:00:00Z",
+      "variants": [
+        {
+          "id": "var-ms-1a",
+          "sizeLabel": "Acetic 300ml",
+          "sku": "",
+          "price": 32000,
+          "uom": "PCS",
+          "cartonQty": "24 PCS"
+        },
+        {
+          "id": "var-ms-1b",
+          "sizeLabel": "Neutral 300ml",
+          "sku": "",
+          "price": 38000,
+          "uom": "PCS",
+          "cartonQty": "24 PCS"
+        }
+      ]
+    },
+    {
+      "id": "prod-ei-1",
+      "name": "BATU GERINDA ELLIP IRON",
+      "slug": "batu-gerinda-ellip-iron",
+      "brandId": "brand-general",
+      "categoryId": "cat-cutting",
+      "description": "Batu gerinda potong dan poles ellip iron dengan ketajaman konsisten dan daya tahan tinggi untuk fabrikasi besi serta baja.",
+      "specs": [
+        "Potongan cepat dan presisi",
+        "Aman untuk putaran gerinda hingga 15.200 RPM"
+      ],
+      "imageUrl": "/images/prod-blade.svg",
+      "featured": true,
+      "active": true,
+      "createdAt": "2026-12-17T08:00:00Z",
+      "variants": [
+        {
+          "id": "var-ei-1a",
+          "sizeLabel": "4\" Potong Tipis",
+          "sku": "",
+          "price": 9500,
+          "uom": "PCS",
+          "cartonQty": "200 PCS"
+        },
+        {
+          "id": "var-ei-1b",
+          "sizeLabel": "4\" Poles",
+          "sku": "",
+          "price": 15000,
+          "uom": "PCS",
+          "cartonQty": "100 PCS"
+        }
+      ]
+    },
+    {
+      "id": "prod-mb-1",
+      "name": "RODA PAGAR",
+      "slug": "roda-pagar",
+      "brandId": "brand-mega-baja",
+      "categoryId": "cat-sponge",
+      "description": "Roda pagar besi heavy duty lengkap dengan bearing halus dan rumah roda kokoh untuk pintu pagar dorong rumah maupun gudang.",
+      "specs": [
+        "Bearing ganda putaran halus dan senyap",
+        "Material besi cor kuat menahan beban pagar berat"
+      ],
+      "imageUrl": "/images/prod-chainblock.svg",
+      "featured": false,
+      "active": true,
+      "createdAt": "2026-12-18T08:00:00Z",
+      "variants": [
+        {
+          "id": "var-mb-1a",
+          "sizeLabel": "6 cm (Rel Siku / Bulat)",
+          "sku": "",
+          "price": 42000,
+          "uom": "PCS",
+          "cartonQty": "24 PCS"
+        },
+        {
+          "id": "var-mb-1b",
+          "sizeLabel": "8 cm (Rel Siku / Bulat)",
+          "sku": "",
+          "price": 58000,
+          "uom": "PCS",
+          "cartonQty": "16 PCS"
+        }
+      ]
+    },
+    {
+      "id": "prod-mbf-1",
+      "name": "MEGA BUBBLE FOIL",
+      "slug": "mega-bubble-foil",
+      "brandId": "brand-tora",
+      "categoryId": "cat-insulasi",
+      "description": "Insulasi atap aluminium foil lapis gelembung udara (bubble) yang efektif memantulkan panas matahari dan meredam suara hujan.",
+      "specs": [
+        "Lebar 1.2 meter x Panjang 25 meter per roll",
+        "Memantulkan hingga 97% radiasi panas",
+        "Ringan dan mudah dipasang di bawah atap metal/genteng"
+      ],
+      "imageUrl": "/images/prod-garden.svg",
+      "featured": true,
+      "active": true,
+      "createdAt": "2026-12-19T08:00:00Z",
+      "variants": [
+        {
+          "id": "var-mbf-1a",
+          "sizeLabel": "4mm (1.2m x 25m)",
+          "sku": "",
+          "price": 495000,
+          "uom": "ROLL",
+          "cartonQty": "1 ROLL"
+        },
+        {
+          "id": "var-mbf-1b",
+          "sizeLabel": "8mm Double (1.2m x 25m)",
+          "sku": "",
+          "price": 695000,
+          "uom": "ROLL",
+          "cartonQty": "1 ROLL"
+        }
+      ]
+    },
+    {
+      "id": "prod-mwf-1",
+      "name": "MEGA WOVEN FOIL",
+      "slug": "mega-woven-foil",
+      "brandId": "brand-muraku",
+      "categoryId": "cat-insulasi",
+      "description": "Insulasi atap aluminium foil dengan penguat anyaman serat (woven) berkekuatan tarik tinggi, tahan sobek untuk atap pabrik dan gudang.",
+      "specs": [
+        "Lebar 1.2 meter x Panjang 50 meter per roll",
+        "Dilengkapi anyaman woven anti-sobek",
+        "Ideal untuk bentang atap konstruksi lebar"
+      ],
+      "imageUrl": "/images/prod-garden.svg",
+      "featured": true,
+      "active": true,
+      "createdAt": "2026-12-20T08:00:00Z",
+      "variants": [
+        {
+          "id": "var-mwf-1a",
+          "sizeLabel": "Single Side (1.2m x 50m)",
+          "sku": "",
+          "price": 445000,
+          "uom": "ROLL",
+          "cartonQty": "1 ROLL"
+        },
+        {
+          "id": "var-mwf-1b",
+          "sizeLabel": "Double Side (1.2m x 50m)",
+          "sku": "",
+          "price": 575000,
+          "uom": "ROLL",
+          "cartonQty": "1 ROLL"
+        }
+      ]
+    },
+    {
+      "id": "prod-anka-1",
+      "name": "ANKA DYNABOLT",
+      "slug": "anka-dynabolt",
+      "brandId": "brand-mega-baja",
+      "categoryId": "cat-building",
+      "description": "Angkur beton (dynabolt) ekspansi kuat untuk pemasangan bracket, rangka kanopi, railing, dan mesin ke dinding atau lantai beton.",
+      "specs": [
+        "Selongsong ekspansi presisi mengunci kuat di beton",
+        "Tersedia berbagai diameter dan panjang"
+      ],
+      "imageUrl": "/images/prod-wrench.svg",
+      "featured": false,
+      "active": true,
+      "createdAt": "2026-12-21T08:00:00Z",
+      "variants": [
+        {
+          "id": "var-anka-1a",
+          "sizeLabel": "M8 x 65mm",
+          "sku": "",
+          "price": 2500,
+          "uom": "PCS",
+          "cartonQty": "200 PCS"
+        },
+        {
+          "id": "var-anka-1b",
+          "sizeLabel": "M10 x 75mm",
+          "sku": "",
+          "price": 3800,
+          "uom": "PCS",
+          "cartonQty": "100 PCS"
+        },
+        {
+          "id": "var-anka-1c",
+          "sizeLabel": "M12 x 90mm",
+          "sku": "",
+          "price": 5500,
+          "uom": "PCS",
+          "cartonQty": "50 PCS"
+        }
+      ]
+    },
+    {
+      "id": "prod-ei-2",
+      "name": "CAT SINTETIK ELLIP IRON",
+      "slug": "cat-sintetik-ellip-iron",
+      "brandId": "brand-bosun",
+      "categoryId": "cat-safety",
+      "description": "Cat minyak sintetik ellip iron dengan daya tutup optimal dan kilap tahan lama untuk besi konstruksi dan kayu.",
+      "specs": [
+        "Cepat kering dengan daya rekat kuat",
+        "Tahan cuaca untuk aplikasi luar ruangan"
+      ],
+      "imageUrl": "/images/hero-spraygun.svg",
+      "featured": false,
+      "active": true,
+      "createdAt": "2026-12-22T08:00:00Z",
+      "variants": [
+        {
+          "id": "var-ei-2a",
+          "sizeLabel": "0.9 Liter",
+          "sku": "",
+          "price": 64000,
+          "uom": "KLG",
+          "cartonQty": "12 KLG"
+        }
+      ]
+    },
+    {
+      "id": "prod-ei-3",
+      "name": "CAT HAMMERTONE ELLIP IRON",
+      "slug": "cat-hammertone-ellip-iron",
+      "brandId": "brand-bosun",
+      "categoryId": "cat-safety",
+      "description": "Cat efek tekstur tempa (hammertone) ellip iron untuk finishing box panel listrik, brankas, mesin, dan pagar besi.",
+      "specs": [
+        "Membentuk pola tekstur hammertone elegan",
+        "Menyamarkan ketidakrataan permukaan logam"
+      ],
+      "imageUrl": "/images/hero-spraygun.svg",
+      "featured": false,
+      "active": true,
+      "createdAt": "2026-12-23T08:00:00Z",
+      "variants": [
+        {
+          "id": "var-ei-3a",
+          "sizeLabel": "1 Kg",
+          "sku": "",
+          "price": 82000,
+          "uom": "KLG",
+          "cartonQty": "12 KLG"
+        }
+      ]
+    },
+    {
+      "id": "prod-ei-4",
+      "name": "THINNER HG ELLIP IRON",
+      "slug": "thinner-hg-ellip-iron",
+      "brandId": "brand-bosun",
+      "categoryId": "cat-safety",
+      "description": "Thinner High Gloss (HG) ellip iron untuk hasil pengecatan lebih mengkilap, halus, dan tidak mudah mengabut.",
+      "specs": [
+        "Formula High Gloss untuk hasil cat maksimal",
+        "Cocok untuk aplikasi semprot (spray gun) maupun kuas"
+      ],
+      "imageUrl": "/images/hero-spraygun.svg",
+      "featured": false,
+      "active": true,
+      "createdAt": "2026-12-24T08:00:00Z",
+      "variants": [
+        {
+          "id": "var-ei-4a",
+          "sizeLabel": "1 Liter",
+          "sku": "",
+          "price": 36000,
+          "uom": "KLG",
+          "cartonQty": "12 KLG"
+        },
+        {
+          "id": "var-ei-4b",
+          "sizeLabel": "5 Liter",
+          "sku": "",
+          "price": 165000,
+          "uom": "GLN",
+          "cartonQty": "4 GLN"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "evt-1",
+      "title": "PANDUAN MEMILIH INSULASI ATAP: BUBBLE FOIL VS WOVEN FOIL",
+      "slug": "panduan-memilih-insulasi-atap-bubble-foil-vs-woven-foil",
+      "dateLabel": "18 December 2026",
+      "period": "Panduan Material",
+      "rewardTarget": "Insulasi Bangunan & Gudang",
+      "departure": "Tim Teknis ANKA",
+      "summary": "Kenali perbedaan struktur, daya tahan tarik, serta efisiensi peredam panas antara MEGA Bubble Foil dan MEGA Woven Foil untuk bangunan industri maupun hunian.",
+      "content": "Memilih lapisan insulasi atap yang tepat sangat menentukan kenyamanan suhu ruangan sekaligus efisiensi pendingin udara.\n\n1. MEGA Bubble Foil:\nMemiliki lapisan gelembung udara di antara aluminium foil yang efektif memantulkan radiasi panas matahari sekaligus meredam suara hujan.\n\n2. MEGA Woven Foil:\nDilengkapi anyaman serat penguat (woven) sehingga memiliki kekuatan tarik tinggi dan tidak mudah robek saat pemasangan di bentang atap gudang atau pabrik yang lebar.\n\nKonsultasikan kebutuhan proyek Anda dengan tim sales Anka Aneka Aksesoris untuk mendapatkan rekomendasi spesifikasi yang paling efisien.",
+      "imageUrl": "/images/event-chengdu.svg",
+      "featured": true,
+      "active": true
+    },
+    {
+      "id": "evt-2",
+      "title": "PERBEDAAN SILICONE SEALANT ASAM DAN NEUTRAL UNTUK KONSTRUKSI",
+      "slug": "perbedaan-silicone-sealant-asam-dan-neutral",
+      "dateLabel": "10 December 2026",
+      "period": "Tips Aplikasi",
+      "rewardTarget": "Finishing Kaca, Aluminium & ACP",
+      "departure": "Tim Teknis ANKA",
+      "summary": "Kapan harus memakai silicone sealant tipe acetoxy dan kapan wajib menggunakan tipe neutral seperti MEGA Shield Neutral agar tidak korosif pada logam dan ACP?",
+      "content": "Pemilihan tipe silicone sealant berpengaruh langsung pada daya rekat dan keawetan sambungan material bangunan.\n\n1. Silicone Sealant Tipe Asam:\nCepat kering dan sangat kuat untuk aplikasi kaca ke kaca atau permukaan non-logam.\n\n2. MEGA Shield Silicone Sealant - Neutral:\nBebas bau asam menyengat dan tidak menyebabkan korosi pada aluminium, besi galvanis, cermin, maupun panel ACP.\n\nPastikan permukaan bersih dan kering sebelum aplikasi untuk hasil perekatan maksimal.",
+      "imageUrl": "/images/event-rusia.svg",
+      "featured": true,
+      "active": true
+    }
+  ],
+  "tutorials": [
+    {
+      "id": "tut-1",
+      "title": "Cara Aplikasi MEGA Shield Sealant Acetic & Neutral yang Rapi",
+      "slug": "cara-aplikasi-mega-shield-sealant",
+      "platform": "Instagram",
+      "duration": "01:15",
+      "thumbnailUrl": "/images/hero-spraygun.svg",
+      "videoUrl": "https://www.instagram.com/",
+      "description": "Panduan memotong nozzle, menggunakan sealant gun MEGA Tools, dan merapikan nat sambungan kaca maupun ACP.",
+      "active": true,
+      "createdAt": "2026-12-01T09:00:00Z"
+    },
+    {
+      "id": "tut-2",
+      "title": "Pemasangan Insulasi Atap MEGA Bubble Foil & Woven Foil",
+      "slug": "pemasangan-insulasi-atap-mega-bubble-woven",
+      "platform": "TikTok",
+      "duration": "01:05",
+      "thumbnailUrl": "/images/prod-garden.svg",
+      "videoUrl": "https://www.tiktok.com/",
+      "description": "Langkah pemasangan insulasi atap yang benar agar ruangan lebih sejuk dan bebas bocor.",
+      "active": true,
+      "createdAt": "2026-12-03T09:00:00Z"
+    },
+    {
+      "id": "tut-3",
+      "title": "Tips Potong Baja Ringan Rapi dengan Gunting Baja Ringan MEGA Tools",
+      "slug": "tips-potong-baja-ringan-mega-tools",
+      "platform": "Instagram",
+      "duration": "00:55",
+      "thumbnailUrl": "/images/prod-wrench.svg",
+      "videoUrl": "https://www.instagram.com/",
+      "description": "Teknik memotong kanal C dan reng baja ringan dengan presisi tanpa merusak lapisan galvanis.",
+      "active": true,
+      "createdAt": "2026-12-05T09:00:00Z"
+    },
+    {
+      "id": "tut-4",
+      "title": "Cara Memilih Batu Gerinda Potong & Poles ellip iron",
+      "slug": "cara-memilih-batu-gerinda-ellip-iron",
+      "platform": "TikTok",
+      "duration": "01:10",
+      "thumbnailUrl": "/images/prod-blade.svg",
+      "videoUrl": "https://www.tiktok.com/",
+      "description": "Perbedaan batu gerinda potong tipis dan poles serta tips keamanan saat menggerinda besi.",
+      "active": true,
+      "createdAt": "2026-12-07T09:00:00Z"
+    },
+    {
+      "id": "tut-5",
+      "title": "Aplikasi Cat Zinc Chromate & Hammertone ellip iron pada Struktur Besi",
+      "slug": "aplikasi-cat-zinc-chromate-hammertone",
+      "platform": "Instagram",
+      "duration": "01:28",
+      "thumbnailUrl": "/images/hero-spraygun.svg",
+      "videoUrl": "https://www.instagram.com/",
+      "description": "Tahapan pelapisan primer anti-karat zinc chromate dan finishing cat sintetik atau hammertone.",
+      "active": true,
+      "createdAt": "2026-12-09T09:00:00Z"
+    },
+    {
+      "id": "tut-6",
+      "title": "Cara Pasang Anka Dynabolt pada Dinding & Lantai Beton",
+      "slug": "cara-pasang-anka-dynabolt-beton",
+      "platform": "TikTok",
+      "duration": "00:52",
+      "thumbnailUrl": "/images/prod-impact.svg",
+      "videoUrl": "https://www.tiktok.com/",
+      "description": "Pemilihan ukuran mata bor beton yang tepat untuk mengunci Anka Dynabolt secara maksimal.",
+      "active": true,
+      "createdAt": "2026-12-11T09:00:00Z"
+    }
+  ],
+  "contacts": [
+    {
+      "id": "cnt-1",
+      "name": "Sales Admin DK",
+      "region": "Jakarta & Sekitarnya",
+      "role": "Penjualan Wilayah Jabodetabek",
+      "address": "JL. TAMAN MERUYA ILIR NO. 8K RT018 RW004, Meruya Utara, Jakarta Barat",
+      "whatsapp": "6281112345678",
+      "phone": "02158901234",
+      "email": "sales.dk@anka-aksesoris.co.id",
+      "order": 1,
+      "active": true
+    },
+    {
+      "id": "cnt-2",
+      "name": "Sales Admin LK",
+      "region": "Luar Jakarta",
+      "role": "Penjualan Wilayah Luar Jabodetabek & Ekspedisi",
+      "address": "JL. TAMAN MERUYA ILIR NO. 8K RT018 RW004, Meruya Utara, Jakarta Barat",
+      "whatsapp": "6281198765432",
+      "phone": "02158905678",
+      "email": "sales.lk@anka-aksesoris.co.id",
+      "order": 2,
+      "active": true
+    }
+  ],
+  "inquiries": [
+    {
+      "id": "inq-1",
+      "name": "Budi Santoso - TB Karya Jaya",
+      "whatsapp": "081299887766",
+      "email": "budi.karyajaya@example.com",
+      "category": "Penawaran",
+      "message": "Mohon informasi harga grosir dan minimal order untuk MEGA Bubble Foil dan MEGA Shield Sealant Neutral untuk pengiriman ke Surabaya.",
+      "attachmentUrl": "",
+      "attachmentName": "",
+      "status": "Baru",
+      "adminNote": "",
+      "createdAt": "2026-12-26T10:15:00Z"
+    }
+  ],
+  "admin": {
+    "name": "Administrator ANKA",
+    "email": "admin@smm-tools.co.id",
+    "passwordHash": "6d3bea8d47be18067da7f5f9ad1bc40f1d25672e7d7a5637a521d101d7e3c268"
+  }
+}

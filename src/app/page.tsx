@@ -1,69 +1,411 @@
-import Image from "next/image";
+import React from "react";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Award,
+  Calendar,
+  Check,
+  Headphones,
+  Layers,
+  Package,
+  ShieldCheck,
+  Truck,
+  Zap,
+} from "lucide-react";
+import { readDb } from "@/lib/db";
+import { Navbar } from "@/components/public/Navbar";
+import { Footer } from "@/components/public/Footer";
+import { BrandLogoTile } from "@/components/public/BrandMark";
+import { HeroCarousel } from "@/components/public/HeroCarousel";
+import { CategoryGridSection } from "@/components/public/CategoryGridSection";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+function HighlightIcon({ icon }: { icon: string }) {
+  switch (icon) {
+    case "truck":
+      return <Truck className="w-5 h-5 text-brand-yellow shrink-0" />;
+    case "headphones":
+      return <Headphones className="w-5 h-5 text-brand-yellow shrink-0" />;
+    case "award":
+      return <Award className="w-5 h-5 text-brand-yellow shrink-0" />;
+    case "zap":
+      return <Zap className="w-5 h-5 text-brand-yellow shrink-0" />;
+    default:
+      return <ShieldCheck className="w-5 h-5 text-brand-yellow shrink-0" />;
+  }
+}
+
+export default function HomePage() {
+  const db = readDb();
+  const { settings, hero, about } = db;
+
+  const activeBrands = db.brands
+    .filter((b) => b.active)
+    .sort((a, b) => a.order - b.order);
+  const activeCategories = db.categories
+    .filter((c) => c.active)
+    .sort((a, b) => a.order - b.order);
+  const featuredProducts = db.products
+    .filter((p) => p.active && p.featured)
+    .slice(0, 8);
+  const activeArticles = db.events.filter((e) => e.active).slice(0, 2);
+
+  const catMap = new Map(db.categories.map((c) => [c.id, c]));
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="min-h-screen flex flex-col bg-white">
+      <Navbar settings={settings} transparentOnTop />
+
+      {/* 1. HERO SECTION */}
+      <section className="relative overflow-hidden bg-[#3d3b6b] text-white pt-18 pb-16 sm:pt-20 sm:pb-20 px-4 sm:px-6 lg:px-8">
+        <div className="relative max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Left */}
+          <div className="lg:col-span-7 space-y-4 lg:pt-2">
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-brand-yellow leading-[1.03] uppercase">
+              {hero.heading}
+            </h1>
+
+            <p className="text-sm sm:text-base text-white/85 leading-relaxed max-w-xl">
+              {hero.subtitle}
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3.5 pt-1">
+              <Link
+                href={hero.primaryCtaHref || "/catalog"}
+                className="group inline-flex items-center gap-2 bg-brand-yellow hover:brightness-95 hover:-translate-y-0.5 active:translate-y-0 text-[#3d3b6b] font-extrabold text-sm px-6 py-3.5 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200"
+              >
+                <span>{hero.primaryCtaText}</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+              </Link>
+              <Link
+                href={hero.secondaryCtaHref || "/contact"}
+                className="group inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 hover:-translate-y-0.5 active:translate-y-0 border border-white/25 text-white font-bold text-sm px-6 py-3.5 rounded-xl transition-all duration-200"
+              >
+                <span>{hero.secondaryCtaText}</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+              </Link>
+            </div>
+
+            {/* 3-item Highlight Bar */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-[#32305a] border border-white/15 rounded-2xl p-4">
+              {hero.highlights.map((hl) => (
+                <div
+                  key={hl.id}
+                  className="flex items-start gap-2.5 rounded-xl p-1.5 transition-colors hover:bg-white/5"
+                >
+                  <div className="p-2 rounded-lg bg-white/10 mt-0.5">
+                    <HighlightIcon icon={hl.icon} />
+                  </div>
+                  <div>
+                    <div className="text-xs font-bold text-white leading-snug">
+                      {hl.title}
+                    </div>
+                    <div className="text-[11px] text-white/75 leading-snug mt-0.5">
+                      {hl.subtitle}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right: Interactive Promo Carousel */}
+          <div className="lg:col-span-5">
+            <HeroCarousel slides={hero.slides} />
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        {/* Curved bottom yellow & white wave */}
+        <div className="absolute inset-x-0 bottom-0 pointer-events-none leading-none">
+          <svg
+            viewBox="0 0 1440 70"
+            className="w-full h-10 sm:h-14"
+            preserveAspectRatio="none"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+            <path
+              d="M0,36 C360,72 1080,0 1440,36 L1440,70 L0,70 Z"
+              fill="#FFD400"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <path
+              d="M0,44 C360,78 1080,8 1440,44 L1440,70 L0,70 Z"
+              fill="#FFFFFF"
+            />
+          </svg>
         </div>
-      </main>
+      </section>
+
+      {/* 2. BRAND KAMI */}
+      <section className="bg-white py-14 px-4 sm:px-6 lg:px-8 border-b border-slate-100">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-9">
+            <div className="inline-flex items-center justify-center gap-3 text-xs font-bold uppercase tracking-widest text-[#3d3b6b]">
+              <span className="w-8 h-[2px] bg-[#3d3b6b]" />
+              <span>BRAND KAMI</span>
+              <span className="w-8 h-[2px] bg-[#3d3b6b]" />
+            </div>
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-brand-navy mt-2">
+              Merek Anka Aksesoris
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 mt-1.5 max-w-2xl mx-auto">
+              Menghadirkan berbagai merek aksesoris konstruksi dan material proyek terpercaya untuk kebutuhan bangunan profesional.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 sm:gap-5">
+            {activeBrands.map((brand) => (
+              <Link
+                key={brand.id}
+                href={`/catalog?brand=${brand.slug}`}
+                className="group rounded-xl border border-slate-200/80 hover:border-[#3d3b6b]/50 bg-white hover:-translate-y-1 hover:shadow-lg p-5 flex items-center justify-center min-h-[96px] transition-all duration-300"
+              >
+                <div className="transition-transform duration-300 group-hover:scale-105">
+                  <BrandLogoTile brand={brand} />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. ABOUT / COMPANY PROFILE & QUALITY ASSURANCE */}
+      <section className="bg-white py-18 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          {/* Left */}
+          <div className="lg:col-span-7 space-y-5">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-[11px] font-bold uppercase tracking-widest text-brand-navy">
+              <span className="w-2 h-2 rounded-full bg-brand-yellow" />
+              {about.eyebrow}
+            </span>
+
+            <div>
+              <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight uppercase">
+                {about.heading}
+              </h2>
+              {about.subheading && (
+                <p className="font-display text-2xl sm:text-3xl font-bold italic text-[#4d4a84] mt-0.5">
+                  {about.subheading}
+                </p>
+              )}
+            </div>
+
+            <div className="space-y-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+              <p className="font-bold text-slate-900">{about.leadTitle}</p>
+              {about.paragraphs.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+            </div>
+
+            {/* 2x2 Feature Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+              {about.features.map((feat) => (
+                <div
+                  key={feat.id}
+                  className="group rounded-xl bg-white border border-slate-200/80 hover:border-[#3d3b6b]/35 hover:-translate-y-0.5 hover:shadow-md p-4 shadow-xs flex items-start gap-3 transition-all duration-200"
+                >
+                  <span className="w-7 h-7 rounded-lg bg-[#3d3b6b] text-white flex items-center justify-center shrink-0 mt-0.5 transition-transform duration-200 group-hover:scale-110">
+                    <Check className="w-4 h-4" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h3 className="text-sm font-bold text-slate-900">
+                      {feat.title}
+                    </h3>
+                    <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
+                      {feat.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="pt-2">
+              <Link
+                href={about.ctaHref || "/contact"}
+                className="inline-flex items-center gap-2 bg-brand-navy hover:opacity-95 text-white font-bold text-sm px-6 py-3 rounded-xl shadow-sm transition-all"
+              >
+                <span>{about.ctaText}</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+
+          {/* Right: Stats + Quality Assurance Card */}
+          <div className="lg:col-span-5 space-y-4">
+            <div className="grid grid-cols-2 gap-4">
+              {about.stats.map((st, idx) => (
+                <div
+                  key={st.id}
+                  className="rounded-2xl bg-white border border-slate-200/80 p-6 shadow-xs"
+                >
+                  <div
+                    className={`w-10 h-10 rounded-xl flex items-center justify-center mb-4 ${
+                      st.accent === "yellow"
+                        ? "bg-amber-50 text-amber-500"
+                        : "bg-slate-100 text-[#3d3b6b]"
+                    }`}
+                  >
+                    {idx === 0 ? (
+                      <Package className="w-5 h-5" />
+                    ) : (
+                      <Layers className="w-5 h-5" />
+                    )}
+                  </div>
+                  <div className="font-display text-3xl sm:text-4xl font-extrabold text-brand-navy">
+                    {st.value}
+                  </div>
+                  <div className="text-[11px] font-bold uppercase tracking-widest text-slate-500 mt-1">
+                    {st.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="rounded-2xl bg-brand-navy text-white p-6 sm:p-7 shadow-lg flex items-start gap-4">
+              <div className="w-12 h-12 rounded-xl bg-brand-yellow text-[#3d3b6b] flex items-center justify-center shrink-0">
+                <ShieldCheck className="w-6 h-6" />
+              </div>
+              <div>
+                <h3 className="font-display text-xl font-bold text-white">
+                  {about.qaCard.title}
+                </h3>
+                <p className="text-sm text-white/85 mt-1.5 leading-relaxed">
+                  {about.qaCard.description}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. PILIHAN KATEGORI */}
+      <CategoryGridSection categories={activeCategories} />
+
+      {/* 5. PRODUK PILIHAN */}
+      <section className="bg-white py-18 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#3d3b6b] mb-2">
+                <span className="w-2 h-2 rounded-full bg-brand-yellow" />
+                <span>PRODUK PILIHAN</span>
+              </div>
+              <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight">
+                Produk Unggulan
+              </h2>
+            </div>
+            <Link
+              href="/catalog"
+              className="inline-flex items-center gap-2 text-sm font-bold text-[#3d3b6b] hover:underline"
+            >
+              <span>Lihat semua</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {featuredProducts.map((product) => {
+              const cat = catMap.get(product.categoryId);
+              const firstVariant = product.variants[0];
+              return (
+                <Link
+                  key={product.id}
+                  href={`/catalog/${product.slug}`}
+                  className="group rounded-2xl border border-slate-200/80 hover:border-[#3d3b6b]/60 bg-white overflow-hidden shadow-xs hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col"
+                >
+                  <div className="aspect-[4/3] bg-slate-50/70 p-3 flex items-center justify-center overflow-hidden">
+                    <img
+                      src={product.imageUrl}
+                      alt={product.name}
+                      className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-2">
+                        {cat && (
+                          <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-slate-100 text-[#3d3b6b]">
+                            {cat.name}
+                          </span>
+                        )}
+                      </div>
+                      <h3 className="font-display text-base font-bold text-slate-900 group-hover:text-[#3d3b6b] uppercase leading-snug line-clamp-2">
+                        {product.name}
+                      </h3>
+                    </div>
+                    <div className="mt-4 pt-3 border-t border-slate-100 inline-flex items-center gap-1.5 text-xs font-bold text-[#3d3b6b]">
+                      <span>Lihat Detail</span>
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. ARTIKEL TERBARU */}
+      <section className="bg-brand-navy text-white py-18 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-yellow mb-2">
+                <span className="w-2 h-2 rounded-full bg-brand-yellow" />
+                <span>ARTIKEL TERBARU</span>
+              </div>
+              <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight">
+                Artikel
+              </h2>
+            </div>
+            <Link
+              href="/articles"
+              className="inline-flex items-center gap-2 text-sm font-bold text-brand-yellow hover:underline"
+            >
+              <span>Lihat semua</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {activeArticles.map((art) => (
+              <Link
+                key={art.id}
+                href={`/articles/${art.slug}`}
+                className="group rounded-2xl bg-[#32305a] border border-white/10 hover:border-brand-yellow/60 hover:-translate-y-1 hover:shadow-xl overflow-hidden transition-all duration-300 flex flex-col sm:flex-row"
+              >
+                <div className="sm:w-2/5 aspect-[16/10] sm:aspect-auto bg-slate-900 overflow-hidden">
+                  <img
+                    src={art.imageUrl}
+                    alt={art.title}
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+                <div className="sm:w-3/5 p-6 flex flex-col justify-between">
+                  <div>
+                    <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-yellow mb-2">
+                      <Calendar className="w-3.5 h-3.5" />
+                      <span>{art.dateLabel}</span>
+                    </div>
+                    <h3 className="font-display text-xl font-bold text-white group-hover:text-brand-yellow transition-colors leading-snug">
+                      {art.title}
+                    </h3>
+                    <p className="text-xs text-white/80 mt-2 line-clamp-2 leading-relaxed">
+                      {art.summary}
+                    </p>
+                  </div>
+                  <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-brand-yellow">
+                    <span>Baca Selengkapnya</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7 & 8. PRE-FOOTER CTA & FOOTER */}
+      <Footer settings={settings} showPreFooter />
     </div>
   );
 }
