@@ -1,15 +1,21 @@
-import React from "react";
+﻿import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Calendar } from "lucide-react";
 import { readDb } from "@/lib/db";
 import { Navbar } from "@/components/public/Navbar";
 import { Footer } from "@/components/public/Footer";
 import { SubpageBanner } from "@/components/public/SubpageBanner";
+import { ScrollReveal } from "@/components/public/ScrollReveal";
 
 export const dynamic = "force-dynamic";
 
-export default function ArticlesPage() {
-  const db = readDb();
+export const metadata: Metadata = {
+  title: "Artikel",
+};
+
+export default async function ArticlesPage() {
+  const db = await readDb();
   const activeArticles = db.events.filter((e) => e.active);
 
   return (
@@ -20,6 +26,7 @@ export default function ArticlesPage() {
         subtitle="Tips memilih peralatan, panduan aplikasi material, dan informasi produk terbaru dari Anka Aksesoris."
       />
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <ScrollReveal>
         {activeArticles.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center text-slate-500">
             Belum ada artikel yang dipublikasikan.
@@ -69,6 +76,7 @@ export default function ArticlesPage() {
             ))}
           </div>
         )}
+        </ScrollReveal>
       </main>
       <Footer settings={db.settings} showPreFooter />
     </div>

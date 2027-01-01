@@ -41,9 +41,13 @@ export const seededProducts: Product[] = [
     active: true,
     createdAt: "2026-12-02T08:00:00Z",
     variants: [
-      { id: "var-mt-2a", sizeLabel: "Grit #80 (Per Meter)", sku: "", price: 14000, uom: "MTR", cartonQty: "50 MTR" },
-      { id: "var-mt-2b", sizeLabel: "Grit #120 (Per Meter)", sku: "", price: 14000, uom: "MTR", cartonQty: "50 MTR" },
-      { id: "var-mt-2c", sizeLabel: "Grit #240 (Per Meter)", sku: "", price: 14000, uom: "MTR", cartonQty: "50 MTR" },
+      { id: "var-mt-2a", sizeLabel: "Grit #60", sku: "", price: 14000, uom: "MTR", cartonQty: "50 MTR" },
+      { id: "var-mt-2b", sizeLabel: "Grit #80", sku: "", price: 14000, uom: "MTR", cartonQty: "50 MTR" },
+      { id: "var-mt-2c", sizeLabel: "Grit #100", sku: "", price: 14000, uom: "MTR", cartonQty: "50 MTR" },
+      { id: "var-mt-2d", sizeLabel: "Grit #120", sku: "", price: 14000, uom: "MTR", cartonQty: "50 MTR" },
+      { id: "var-mt-2e", sizeLabel: "Grit #150", sku: "", price: 14000, uom: "MTR", cartonQty: "50 MTR" },
+      { id: "var-mt-2f", sizeLabel: "Grit #180", sku: "", price: 14000, uom: "MTR", cartonQty: "50 MTR" },
+      { id: "var-mt-2g", sizeLabel: "Grit #240", sku: "", price: 14000, uom: "MTR", cartonQty: "50 MTR" },
     ],
   },
   {

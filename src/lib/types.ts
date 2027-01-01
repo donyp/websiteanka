@@ -147,6 +147,27 @@ export interface Product {
   variants: ProductVariant[];
 }
 
+export type ArticleStatus = "Draft" | "Published" | "Archived";
+
+export interface Author {
+  id: string;
+  name: string;
+  slug: string;
+  email: string;
+  passwordHash: string;
+  roleTitle: string;
+  bio: string;
+  avatarUrl: string;
+  expertise: string[];
+  socials: {
+    instagram: string;
+    linkedin: string;
+    website: string;
+  };
+  active: boolean;
+  createdAt: string;
+}
+
 export interface EventItem {
   id: string;
   title: string;
@@ -155,6 +176,12 @@ export interface EventItem {
   period: string;
   rewardTarget: string;
   departure: string;
+  authorId?: string;
+  status?: ArticleStatus;
+  readTime?: string;
+  tags?: string[];
+  seoTitle?: string;
+  seoDescription?: string;
   summary: string;
   content: string;
   imageUrl: string;
@@ -221,5 +248,6 @@ export interface SiteDatabase {
   tutorials: VideoTutorial[];
   contacts: RegionalContact[];
   inquiries: CustomerInquiry[];
+  authors: Author[];
   admin: AdminAccount;
 }

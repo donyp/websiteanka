@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import Link from "next/link";
 import { ArrowRight, Calendar, Gift } from "lucide-react";
 import { readDb } from "@/lib/db";
@@ -8,8 +8,8 @@ import { SubpageBanner } from "@/components/public/SubpageBanner";
 
 export const dynamic = "force-dynamic";
 
-export default function EventsPage() {
-  const db = readDb();
+export default async function EventsPage() {
+  const db = await readDb();
   const activeEvents = db.events.filter((e) => e.active);
 
   return (

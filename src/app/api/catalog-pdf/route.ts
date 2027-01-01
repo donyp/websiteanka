@@ -1,8 +1,8 @@
-import { NextResponse } from "next/server";
+﻿import { NextResponse } from "next/server";
 import { readDb } from "@/lib/db";
 
 export async function GET() {
-  const db = readDb();
+  const db = await readDb();
   const title = db.settings.pdfCatalog.title || "CATALOG PRICELIST";
   const lines = [
     `${db.settings.companyFullName} - ${db.settings.siteTitle}`,
@@ -15,7 +15,7 @@ export async function GET() {
       .flatMap((p) =>
         p.variants.map(
           (v) =>
-            `${p.name.slice(0, 48)} (${v.sizeLabel}) | Rp${v.price.toLocaleString("id-ID")} / ${v.uom}`
+            `${p.name.slice(0, 48)} (${v.sizeLabel}) | ${v.uom} | Carton: ${v.cartonQty || "-"}`
         )
       ),
   ];

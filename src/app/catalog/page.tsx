@@ -1,4 +1,5 @@
-import React from "react";
+﻿import React from "react";
+import type { Metadata } from "next";
 import { readDb } from "@/lib/db";
 import { Navbar } from "@/components/public/Navbar";
 import { Footer } from "@/components/public/Footer";
@@ -7,13 +8,17 @@ import { CatalogClient } from "@/components/public/CatalogClient";
 
 export const dynamic = "force-dynamic";
 
+export const metadata: Metadata = {
+  title: "Katalog",
+};
+
 export default async function CatalogPage({
   searchParams,
 }: {
   searchParams: Promise<{ category?: string; brand?: string }>;
 }) {
   const sp = await searchParams;
-  const db = readDb();
+  const db = await readDb();
 
   const activeProducts = db.products.filter((p) => p.active);
   const activeCategories = db.categories

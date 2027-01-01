@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Phone } from "lucide-react";
 import { Brand, Category, Product } from "@/lib/types";
-import { formatIDR } from "@/lib/format";
+import { ScrollReveal } from "./ScrollReveal";
 
 export function ProductDetailClient({
   product,
@@ -52,11 +52,11 @@ export function ProductDetailClient({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         {/* Image */}
         <div className="lg:col-span-5 rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-xs">
-          <div className="aspect-[4/3] bg-slate-50">
+          <div className="aspect-[4/3] bg-white p-2 flex items-center justify-center">
             <img
               src={product.imageUrl}
               alt={product.name}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain scale-105"
             />
           </div>
         </div>
@@ -67,9 +67,19 @@ export function ProductDetailClient({
             {brand && (
               <Link
                 href={`/catalog?brand=${brand.slug}`}
-                className="px-3 py-1 rounded-md bg-brand-navy text-white text-xs font-extrabold uppercase tracking-wider"
+                className="inline-flex items-center hover:opacity-80 transition-opacity"
               >
-                {brand.name}
+                {brand.logoUrl ? (
+                  <img
+                    src={brand.logoUrl}
+                    alt={brand.name}
+                    className="h-6 w-auto object-contain"
+                  />
+                ) : (
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-brand-navy">
+                    {brand.name}
+                  </span>
+                )}
               </Link>
             )}
             {category && (
@@ -85,21 +95,6 @@ export function ProductDetailClient({
           <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-brand-navy uppercase leading-tight">
             {product.name}
           </h1>
-
-          {/* Price List Box */}
-          {variant && (
-            <div className="rounded-2xl bg-slate-50 border border-slate-200 p-5">
-              <div className="text-[11px] font-bold uppercase tracking-widest text-slate-500">
-                Price List (IDR)
-              </div>
-              <div className="font-display text-3xl font-extrabold text-brand-navy tabular-nums mt-0.5">
-                {formatIDR(variant.price)}
-                <span className="text-sm font-semibold text-slate-500 ml-1.5">
-                  / {variant.uom}
-                </span>
-              </div>
-            </div>
-          )}
 
           {/* Interactive Variant Selector */}
           {product.variants.length > 0 && (
@@ -202,24 +197,24 @@ export function ProductDetailClient({
 
       {/* Related Products */}
       {relatedProducts.length > 0 && (
-        <section className="pt-6 border-t border-slate-200">
+        <ScrollReveal>
+          <section className="pt-6 border-t border-slate-200">
           <h2 className="font-display text-2xl font-extrabold text-brand-navy mb-6">
             Produk Terkait
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {relatedProducts.map((item) => {
-              const v = item.variants[0];
               return (
                 <Link
                   key={item.id}
                   href={`/catalog/${item.slug}`}
                   className="group rounded-2xl border border-slate-200 hover:border-blue-600 bg-white overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col"
                 >
-                  <div className="aspect-[4/3] bg-slate-50 overflow-hidden">
+                  <div className="aspect-[4/3] bg-white p-1 flex items-center justify-center overflow-hidden">
                     <img
                       src={item.imageUrl}
                       alt={item.name}
-                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      className="w-full h-full object-contain scale-110 transition-transform duration-300 group-hover:scale-115"
                     />
                   </div>
                   <div className="p-4 flex-1 flex flex-col justify-between">
@@ -229,7 +224,7 @@ export function ProductDetailClient({
                       </h3>
                     </div>
                     <div className="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-blue-700">
-                      <span>{v ? formatIDR(v.price) : "Lihat Detail"}</span>
+                      <span>Lihat Detail</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </div>
                   </div>
@@ -237,7 +232,8 @@ export function ProductDetailClient({
               );
             })}
           </div>
-        </section>
+          </section>
+        </ScrollReveal>
       )}
     </div>
   );

@@ -1,15 +1,21 @@
-import React from "react";
+﻿import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Play } from "lucide-react";
 import { readDb } from "@/lib/db";
 import { Navbar } from "@/components/public/Navbar";
 import { Footer } from "@/components/public/Footer";
 import { SubpageBanner } from "@/components/public/SubpageBanner";
+import { ScrollReveal } from "@/components/public/ScrollReveal";
 
 export const dynamic = "force-dynamic";
 
-export default function VideoTutorialsPage() {
-  const db = readDb();
+export const metadata: Metadata = {
+  title: "Video Tutorial",
+};
+
+export default async function VideoTutorialsPage() {
+  const db = await readDb();
   const activeTutorials = db.tutorials.filter((t) => t.active);
 
   return (
@@ -20,6 +26,7 @@ export default function VideoTutorialsPage() {
         subtitle="Panduan penggunaan, tips perawatan, dan demonstrasi performa produk kami."
       />
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <ScrollReveal>
         {activeTutorials.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center text-slate-500">
             Belum ada video tutorial tersedia.
@@ -78,6 +85,7 @@ export default function VideoTutorialsPage() {
             ))}
           </div>
         )}
+        </ScrollReveal>
       </main>
       <Footer settings={db.settings} showPreFooter />
     </div>

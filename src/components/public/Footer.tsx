@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SiteSettings } from "@/lib/types";
 import { LionEmblem } from "./BrandMark";
+import { ScrollReveal } from "./ScrollReveal";
 
 export function Footer({
   settings,
@@ -17,7 +18,7 @@ export function Footer({
     <div className="mt-auto">
       {showPreFooter && (
         <section className="bg-brand-yellow py-14 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+          <ScrollReveal className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
             <div className="max-w-2xl">
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#3d3b6b] tracking-tight">
                 {settings.ctaBannerTitle}
@@ -33,7 +34,7 @@ export function Footer({
               <span>{settings.ctaBannerButtonText}</span>
               <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
             </Link>
-          </div>
+          </ScrollReveal>
         </section>
       )}
 

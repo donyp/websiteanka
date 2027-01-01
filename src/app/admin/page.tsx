@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import { redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/auth";
 import { readDb } from "@/lib/db";
@@ -12,13 +12,17 @@ export default async function AdminPage() {
     redirect("/admin/login");
   }
 
-  const db = readDb();
-  const { admin, ...rest } = db;
+  const db = await readDb();
+  const { admin, authors, ...rest } = db;
 
   return (
     <AdminDashboardClient
       initialData={{
         ...rest,
+        authors: authors.map(({ passwordHash, ...a }) => {
+          void passwordHash;
+          return a;
+        }),
         adminProfile: { name: admin.name, email: admin.email },
       }}
     />

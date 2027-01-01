@@ -1,4 +1,5 @@
-import React from "react";
+﻿import React from "react";
+import type { Metadata } from "next";
 import { readDb } from "@/lib/db";
 import { Navbar } from "@/components/public/Navbar";
 import { Footer } from "@/components/public/Footer";
@@ -7,8 +8,12 @@ import { CustomerServiceClient } from "@/components/public/CustomerServiceClient
 
 export const dynamic = "force-dynamic";
 
-export default function CustomerServicePage() {
-  const db = readDb();
+export const metadata: Metadata = {
+  title: "Layanan Pelanggan",
+};
+
+export default async function CustomerServicePage() {
+  const db = await readDb();
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50/40">

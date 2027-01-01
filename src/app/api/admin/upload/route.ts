@@ -1,10 +1,15 @@
 import fs from "fs";
 import path from "path";
 import { NextRequest, NextResponse } from "next/server";
-import { getAdminSession } from "@/lib/auth";
+import { getSession } from "@/lib/auth";
+import {
+  getSupabaseAdmin,
+  isSupabaseConfigured,
+  SUPABASE_UPLOADS_BUCKET,
+} from "@/lib/supabase";
 
 export async function POST(req: NextRequest) {
-  const session = await getAdminSession();
+  const session = await getSession();
   if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -31,12 +36,9 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const uploadDir = path.join(process.cwd(), "public", "uploads", folder);
-    fs.mkdirSync(uploadDir, { recursive: true });
     const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
     const fileName = `${Date.now()}-${safeName}`;
     const buffer = Buffer.from(await file.arrayBuffer());
-    fs.writeFileSync(path.join(uploadDir, fileName), buffer);
 
     const sizeMb = file.size / (1024 * 1024);
     const sizeLabel =
@@ -44,9 +46,58 @@ export async function POST(req: NextRequest) {
         ? `${sizeMb.toFixed(1)} MB`
         : `${Math.max(1, Math.round(file.size / 1024))} KB`;
 
+    if (isSupabaseConfigured()) {
+      const supabase = getSupabaseAdmin();
+      const storagePath = `${folder}/${fileName}`;
+
+      // Pastikan bucket publik tersedia
+      const { error: bucketErr } = await supabase.storage.createBucket(
+        SUPABASE_UPLOADS_BUCKET,
+        { public: true }
+      );
+      if (
+        bucketErr &&
+        !bucketErr.message.toLowerCase().includes("already exists")
+      ) {
+        return NextResponse.json(
+          { error: `Gagal menyiapkan bucket Supabase: ${bucketErr.message}` },
+          { status: 500 }
+        );
+      }
+
+      const { error: uploadErr } = await supabase.storage
+        .from(SUPABASE_UPLOADS_BUCKET)
+        .upload(storagePath, buffer, {
+          contentType: file.type || "application/octet-stream",
+          upsert: false,
+        });
+
+      if (uploadErr) {
+        return NextResponse.json(
+          { error: `Gagal upload ke Supabase Storage: ${uploadErr.message}` },
+          { status: 500 }
+        );
+      }
+
+      const { data: pub } = supabase.storage
+        .from(SUPABASE_UPLOADS_BUCKET)
+        .getPublicUrl(storagePath);
+
+      return NextResponse.json({
+        ok: true,
+        url: pub.publicUrl,
+        fileName: file.name,
+        sizeLabel,
+      });
+    }
+
+    const uploadDir = path.join(process.cwd(), "public", "uploads", folder);
+    fs.mkdirSync(uploadDir, { recursive: true });
+    fs.writeFileSync(path.join(uploadDir, fileName), buffer);
+
     return NextResponse.json({
       ok: true,
-      url: `/uploads/${folder}/${fileName}`,
+      url: `/api/uploads/${folder}/${fileName}`,
       fileName: file.name,
       sizeLabel,
     });

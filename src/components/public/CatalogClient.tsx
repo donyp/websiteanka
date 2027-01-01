@@ -4,8 +4,8 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, FileDown, Search } from "lucide-react";
 import { Brand, Category, PdfCatalogConfig, Product } from "@/lib/types";
-import { formatIDR } from "@/lib/format";
 import { BrandLogoTile } from "./BrandMark";
+import { ScrollReveal } from "./ScrollReveal";
 
 const PAGE_SIZE = 12;
 
@@ -216,7 +216,8 @@ export function CatalogClient({
       </div>
 
       {/* Product Grid */}
-      {paged.length === 0 ? (
+      <ScrollReveal>
+        {paged.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-12 text-center">
           <p className="font-display text-lg font-bold text-slate-700">
             Produk tidak ditemukan
@@ -237,23 +238,30 @@ export function CatalogClient({
                 href={`/catalog/${product.slug}`}
                 className="group rounded-2xl border border-slate-200 hover:border-[#3d3b6b]/60 bg-white overflow-hidden shadow-xs hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col"
               >
-                <div className="aspect-[4/3] bg-slate-50/70 p-3 flex items-center justify-center overflow-hidden relative">
+                <div className="aspect-[4/3] bg-white p-1 flex items-center justify-center overflow-hidden relative">
                   <img
                     src={product.imageUrl}
                     alt={product.name}
-                    className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                    className="w-full h-full object-contain scale-110 transition-transform duration-300 group-hover:scale-115"
                   />
-                  {brand && (
-                    <span className="absolute top-3 left-3 bg-white/95 text-slate-800 text-[10px] font-extrabold px-2.5 py-1 rounded-md shadow-xs uppercase">
-                      {brand.name}
-                    </span>
-                  )}
+                  {brand &&
+                    (brand.logoUrl ? (
+                      <img
+                        src={brand.logoUrl}
+                        alt={brand.name}
+                        className="absolute top-3 left-3 h-5 sm:h-6 w-auto object-contain pointer-events-none"
+                      />
+                    ) : (
+                      <span className="absolute top-3 left-3 text-slate-800 text-[10px] font-extrabold uppercase">
+                        {brand.name}
+                      </span>
+                    ))}
                 </div>
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-2">
+                    <div className="flex items-center justify-between gap-2 mb-2.5">
                       {cat && (
-                        <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-blue-50 text-blue-700">
+                        <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-amber-100/90 text-[#3d3b6b]">
                           {cat.name}
                         </span>
                       )}
@@ -273,18 +281,9 @@ export function CatalogClient({
                     )}
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                    {firstVariant ? (
-                      <div className="text-sm font-extrabold text-brand-navy tabular-nums">
-                        {formatIDR(firstVariant.price)}{" "}
-                        <span className="text-xs font-medium text-slate-500">
-                          / {firstVariant.uom}
-                        </span>
-                      </div>
-                    ) : (
-                      <span className="text-xs text-slate-400">Hubungi Sales</span>
-                    )}
-                    <ArrowRight className="w-4 h-4 text-blue-700 transition-transform group-hover:translate-x-1 shrink-0" />
+                  <div className="mt-4 pt-3 border-t border-slate-100 inline-flex items-center gap-1.5 text-xs font-bold text-[#3d3b6b]">
+                    <span>Lihat Detail</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1 shrink-0" />
                   </div>
                 </div>
               </Link>
@@ -292,6 +291,7 @@ export function CatalogClient({
           })}
         </div>
       )}
+      </ScrollReveal>
 
       {/* Pagination */}
       {totalPages > 1 && (

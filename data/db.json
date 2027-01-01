@@ -2,7 +2,7 @@
   "settings": {
     "companyShortName": "ANKA",
     "companyFullName": "Aneka Aksesoris",
-    "siteTitle": "ANKA ANEKA AKSESORIS",
+    "siteTitle": "ANKA AKSESORIS",
     "siteDescription": "Solusi peralatan tukang, insulasi, sealant, dan perkakas industri berkualitas tinggi dari Anka Aneka Aksesoris.",
     "brandBadgeTitle": "ANKA",
     "brandBadgeSubtitle": "ANEKA AKSESORIS",
@@ -289,7 +289,7 @@
       "slug": "abrasif-batu-gerinda",
       "description": "Amplas susun, amplas meter, batu gerinda 3 ukuran, dan batu gerinda ellip iron.",
       "iconName": "disc",
-      "imageUrl": "",
+      "imageUrl": "/api/uploads/categories/1798511135018-ABRASIF.png",
       "order": 1,
       "active": true
     },
@@ -299,7 +299,7 @@
       "slug": "cat-thinner",
       "description": "Cat sintetik, cat zinc chromate, cat hammertone, thinner ND/HG, dan kuas gagang kayu.",
       "iconName": "paintbrush",
-      "imageUrl": "",
+      "imageUrl": "/api/uploads/categories/1798511138268-CAT_THINNER.png",
       "order": 2,
       "active": true
     },
@@ -387,30 +387,14 @@
         "Tersedia grit #60, #80, #100, #120",
         "Daya tahan kikis tinggi untuk bengkel las dan konstruksi"
       ],
-      "imageUrl": "/images/prod-blade.svg",
+      "imageUrl": "/api/uploads/products/1798511312964-Instagram_post_-_5.png",
       "featured": true,
       "active": true,
       "createdAt": "2026-12-01T08:00:00Z",
       "variants": [
         {
-          "id": "var-mt-1a",
-          "sizeLabel": "4\" Grit #60",
-          "sku": "",
-          "price": 12000,
-          "uom": "PCS",
-          "cartonQty": "100 PCS"
-        },
-        {
           "id": "var-mt-1b",
           "sizeLabel": "4\" Grit #80",
-          "sku": "",
-          "price": 12000,
-          "uom": "PCS",
-          "cartonQty": "100 PCS"
-        },
-        {
-          "id": "var-mt-1c",
-          "sizeLabel": "4\" Grit #120",
           "sku": "",
           "price": 12000,
           "uom": "PCS",
@@ -429,14 +413,14 @@
         "Backing kain kuat tidak mudah sobek",
         "Tersedia berbagai tingkat kekasaran grit"
       ],
-      "imageUrl": "/images/prod-blade.svg",
+      "imageUrl": "/api/uploads/products/1798511685140-Instagram_post_-_114.png",
       "featured": false,
       "active": true,
       "createdAt": "2026-12-02T08:00:00Z",
       "variants": [
         {
           "id": "var-mt-2a",
-          "sizeLabel": "Grit #80 (Per Meter)",
+          "sizeLabel": "Grit #60",
           "sku": "",
           "price": 14000,
           "uom": "MTR",
@@ -444,7 +428,7 @@
         },
         {
           "id": "var-mt-2b",
-          "sizeLabel": "Grit #120 (Per Meter)",
+          "sizeLabel": "Grit #80",
           "sku": "",
           "price": 14000,
           "uom": "MTR",
@@ -452,7 +436,39 @@
         },
         {
           "id": "var-mt-2c",
-          "sizeLabel": "Grit #240 (Per Meter)",
+          "sizeLabel": "Grit #100",
+          "sku": "",
+          "price": 14000,
+          "uom": "MTR",
+          "cartonQty": "50 MTR"
+        },
+        {
+          "id": "var-mt-2d",
+          "sizeLabel": "Grit #120",
+          "sku": "",
+          "price": 14000,
+          "uom": "MTR",
+          "cartonQty": "50 MTR"
+        },
+        {
+          "id": "var-mt-2e",
+          "sizeLabel": "Grit #150",
+          "sku": "",
+          "price": 14000,
+          "uom": "MTR",
+          "cartonQty": "50 MTR"
+        },
+        {
+          "id": "var-mt-2f",
+          "sizeLabel": "Grit #180",
+          "sku": "",
+          "price": 14000,
+          "uom": "MTR",
+          "cartonQty": "50 MTR"
+        },
+        {
+          "id": "var-mt-2g",
+          "sizeLabel": "Grit #240",
           "sku": "",
           "price": 14000,
           "uom": "MTR",
@@ -462,7 +478,7 @@
     },
     {
       "id": "prod-mt-3",
-      "name": "BATU GERINDA 3 UKURAN MEGA TOOLS",
+      "name": "BATU GERINDA MEGA TOOLS",
       "slug": "batu-gerinda-3-ukuran-mega-tools",
       "brandId": "brand-mega-tools",
       "categoryId": "cat-cutting",
@@ -478,7 +494,7 @@
       "variants": [
         {
           "id": "var-mt-3a",
-          "sizeLabel": "4\"",
+          "sizeLabel": "4x1.2 Inch",
           "sku": "",
           "price": 8500,
           "uom": "PCS",
@@ -486,7 +502,7 @@
         },
         {
           "id": "var-mt-3b",
-          "sizeLabel": "5\"",
+          "sizeLabel": "4x6 Inch",
           "sku": "",
           "price": 14000,
           "uom": "PCS",
@@ -494,7 +510,7 @@
         },
         {
           "id": "var-mt-3c",
-          "sizeLabel": "7\"",
+          "sizeLabel": "14 Inch",
           "sku": "",
           "price": 24000,
           "uom": "PCS",
@@ -513,14 +529,14 @@
         "Gagang kayu halus nyaman digenggam",
         "Bulu padat untuk sapuan cat lebih rata"
       ],
-      "imageUrl": "/images/hero-spraygun.svg",
+      "imageUrl": "/api/uploads/products/1798512673544-kuas.png",
       "featured": false,
       "active": true,
       "createdAt": "2026-12-04T08:00:00Z",
       "variants": [
         {
           "id": "var-mt-4a",
-          "sizeLabel": "2\"",
+          "sizeLabel": "1\"",
           "sku": "",
           "price": 11000,
           "uom": "PCS",
@@ -528,7 +544,7 @@
         },
         {
           "id": "var-mt-4b",
-          "sizeLabel": "3\"",
+          "sizeLabel": "1,5\"",
           "sku": "",
           "price": 16500,
           "uom": "PCS",
@@ -536,11 +552,27 @@
         },
         {
           "id": "var-mt-4c",
-          "sizeLabel": "4\"",
+          "sizeLabel": "2\"",
           "sku": "",
           "price": 22000,
           "uom": "PCS",
           "cartonQty": "60 PCS"
+        },
+        {
+          "id": "var-my84hopv-wc0e",
+          "sizeLabel": "2,5\"",
+          "sku": "",
+          "price": 2,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
+        },
+        {
+          "id": "var-my84hwb0-zva9",
+          "sizeLabel": "3\"",
+          "sku": "",
+          "price": 2,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
         }
       ]
     },
@@ -555,14 +587,14 @@
         "Skala metrik dan inci tajam terbaca",
         "Pengunci otomatis kuat dan praktis"
       ],
-      "imageUrl": "/images/prod-wrench.svg",
+      "imageUrl": "/api/uploads/products/1798512684637-meteran.png",
       "featured": false,
       "active": true,
       "createdAt": "2026-12-05T08:00:00Z",
       "variants": [
         {
           "id": "var-mt-5a",
-          "sizeLabel": "3 Meter",
+          "sizeLabel": "5 Meter",
           "sku": "",
           "price": 25000,
           "uom": "PCS",
@@ -570,7 +602,7 @@
         },
         {
           "id": "var-mt-5b",
-          "sizeLabel": "5 Meter",
+          "sizeLabel": "7,5 Meter",
           "sku": "",
           "price": 38000,
           "uom": "PCS",
@@ -578,7 +610,7 @@
         },
         {
           "id": "var-mt-5c",
-          "sizeLabel": "7.5 Meter",
+          "sizeLabel": "10 Meter",
           "sku": "",
           "price": 54000,
           "uom": "PCS",
@@ -597,7 +629,7 @@
         "Material baja karbon tempa kuat",
         "Rahang tajam untuk potong kawat bendrat"
       ],
-      "imageUrl": "/images/prod-wrench.svg",
+      "imageUrl": "/api/uploads/products/1798512693385-tang_gegep.png",
       "featured": false,
       "active": true,
       "createdAt": "2026-12-06T08:00:00Z",
@@ -607,14 +639,6 @@
           "sizeLabel": "9\"",
           "sku": "",
           "price": 48000,
-          "uom": "PCS",
-          "cartonQty": "48 PCS"
-        },
-        {
-          "id": "var-mt-6b",
-          "sizeLabel": "10\"",
-          "sku": "",
-          "price": 55000,
           "uom": "PCS",
           "cartonQty": "48 PCS"
         }
@@ -631,18 +655,34 @@
         "Mata pisau Cr-V tajam untuk kanal C dan reng baja ringan",
         "Gagang berlapis karet anti-selip"
       ],
-      "imageUrl": "/images/prod-wrench.svg",
+      "imageUrl": "/api/uploads/products/1798512700203-gunting.png",
       "featured": true,
       "active": true,
       "createdAt": "2026-12-07T08:00:00Z",
       "variants": [
         {
           "id": "var-mt-7a",
-          "sizeLabel": "10\" Lurus",
+          "sizeLabel": "Kanan",
           "sku": "",
           "price": 78000,
           "uom": "PCS",
           "cartonQty": "36 PCS"
+        },
+        {
+          "id": "var-my84j5dk-cn9l",
+          "sizeLabel": "Kiri",
+          "sku": "",
+          "price": 213,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
+        },
+        {
+          "id": "var-my84j9zj-vkkw",
+          "sizeLabel": "Lurus",
+          "sku": "",
+          "price": 213,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
         }
       ]
     },
@@ -657,7 +697,7 @@
         "Dilengkapi magnet kuat menahan sekrup",
         "Shank hex 1/4 inch universal"
       ],
-      "imageUrl": "/images/prod-impact.svg",
+      "imageUrl": "/api/uploads/products/1798512710118-kunci_roofing.png",
       "featured": false,
       "active": true,
       "createdAt": "2026-12-08T08:00:00Z",
@@ -669,6 +709,14 @@
           "price": 15000,
           "uom": "PCS",
           "cartonQty": "100 PCS"
+        },
+        {
+          "id": "var-my84jtxh-6xzj",
+          "sizeLabel": "8mm x 42mm",
+          "sku": "",
+          "price": 209,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
         }
       ]
     },
@@ -683,7 +731,7 @@
         "Material S2 Steel keras dan tahan aus",
         "Ujung PH2 presisi anti-selip"
       ],
-      "imageUrl": "/images/prod-impact.svg",
+      "imageUrl": "/api/uploads/products/1798512717721-mata_obeng.png",
       "featured": false,
       "active": true,
       "createdAt": "2026-12-09T08:00:00Z",
@@ -693,14 +741,6 @@
           "sizeLabel": "PH2 x 65mm",
           "sku": "",
           "price": 10000,
-          "uom": "PCS",
-          "cartonQty": "100 PCS"
-        },
-        {
-          "id": "var-mt-9b",
-          "sizeLabel": "PH2 x 110mm",
-          "sku": "",
-          "price": 14000,
           "uom": "PCS",
           "cartonQty": "100 PCS"
         }
@@ -717,7 +757,7 @@
         "Cocok untuk tube sealant 280ml - 300ml",
         "Rangka baja tebal dan pegas balik responsif"
       ],
-      "imageUrl": "/images/hero-spraygun.svg",
+      "imageUrl": "/api/uploads/products/1798512730474-tembakan.png",
       "featured": false,
       "active": true,
       "createdAt": "2026-12-10T08:00:00Z",
@@ -734,7 +774,7 @@
     },
     {
       "id": "prod-mt-11",
-      "name": "MATA BOR BESI DAN BETON MEGA TOOLS",
+      "name": "MATA BOR MEGA TOOLS",
       "slug": "mata-bor-besi-dan-beton-mega-tools",
       "brandId": "brand-mega-tools",
       "categoryId": "cat-mata-bor",
@@ -743,14 +783,14 @@
         "Tipe Besi (HSS) & Tipe Beton (Masonry)",
         "Presisi tinggi dan tidak mudah tumpul"
       ],
-      "imageUrl": "/images/prod-impact.svg",
+      "imageUrl": "/api/uploads/products/1798512737500-mata_bor.png",
       "featured": true,
       "active": true,
       "createdAt": "2026-12-11T08:00:00Z",
       "variants": [
         {
           "id": "var-mt-11a",
-          "sizeLabel": "Besi 6mm",
+          "sizeLabel": "Beton 8mm",
           "sku": "",
           "price": 16000,
           "uom": "PCS",
@@ -758,7 +798,7 @@
         },
         {
           "id": "var-mt-11b",
-          "sizeLabel": "Besi 8mm",
+          "sizeLabel": "Beton 10mm",
           "sku": "",
           "price": 24000,
           "uom": "PCS",
@@ -766,7 +806,7 @@
         },
         {
           "id": "var-mt-11c",
-          "sizeLabel": "Beton 8mm",
+          "sizeLabel": "Beton  12mm",
           "sku": "",
           "price": 22000,
           "uom": "PCS",
@@ -774,17 +814,73 @@
         },
         {
           "id": "var-mt-11d",
-          "sizeLabel": "Beton 10mm",
+          "sizeLabel": "Besi 3mm",
           "sku": "",
           "price": 29000,
           "uom": "PCS",
           "cartonQty": "50 PCS"
+        },
+        {
+          "id": "var-my84lki3-3v8r",
+          "sizeLabel": "Besi 3,5mm",
+          "sku": "",
+          "price": 1,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
+        },
+        {
+          "id": "var-my84lrjd-hs0i",
+          "sizeLabel": "Besi 4mm",
+          "sku": "",
+          "price": 1,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
+        },
+        {
+          "id": "var-my84lrwl-jc2x",
+          "sizeLabel": "Besi 5mm",
+          "sku": "",
+          "price": 1,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
+        },
+        {
+          "id": "var-my84ls72-fqca",
+          "sizeLabel": "Besi 6mm",
+          "sku": "",
+          "price": 0,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
+        },
+        {
+          "id": "var-my84lscl-yo74",
+          "sizeLabel": "Besi 8mm",
+          "sku": "",
+          "price": 0,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
+        },
+        {
+          "id": "var-my84mf4l-ymva",
+          "sizeLabel": "Besi 10mm",
+          "sku": "",
+          "price": 0,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
+        },
+        {
+          "id": "var-my84mf8p-xfs3",
+          "sizeLabel": "Besi 12mm",
+          "sku": "",
+          "price": 0,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
         }
       ]
     },
     {
       "id": "prod-mt-12",
-      "name": "SEKRUP BAJA RINGAN DAN ROOFING MEGA TOOLS",
+      "name": "SEKRUP MEGA TOOLS",
       "slug": "sekrup-baja-ringan-dan-roofing-mega-tools",
       "brandId": "brand-mega-tools",
       "categoryId": "cat-building",
@@ -800,7 +896,7 @@
       "variants": [
         {
           "id": "var-mt-12a",
-          "sizeLabel": "Baja Ringan 10x16mm (Box)",
+          "sizeLabel": "Baja Ringan #10x16H",
           "sku": "",
           "price": 45000,
           "uom": "BOX",
@@ -808,17 +904,73 @@
         },
         {
           "id": "var-mt-12b",
-          "sizeLabel": "Roofing 12x50mm (Box)",
+          "sizeLabel": "Baja Ringan #10x19H",
           "sku": "",
           "price": 68000,
           "uom": "BOX",
           "cartonQty": "12 BOX"
+        },
+        {
+          "id": "var-my84nwdj-pdn7",
+          "sizeLabel": "Roofing #12x25",
+          "sku": "",
+          "price": 0,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
+        },
+        {
+          "id": "var-my84nwpj-zthv",
+          "sizeLabel": "Roofing #12x50",
+          "sku": "",
+          "price": 0,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
+        },
+        {
+          "id": "var-my84nwyq-os19",
+          "sizeLabel": "Roofing #12x60",
+          "sku": "",
+          "price": 0,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
+        },
+        {
+          "id": "var-my84oieg-42od",
+          "sizeLabel": "Roofing #12x65",
+          "sku": "",
+          "price": 0,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
+        },
+        {
+          "id": "var-my84oijn-v3dy",
+          "sizeLabel": "Roofing #12x70",
+          "sku": "",
+          "price": 0,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
+        },
+        {
+          "id": "var-my84ovvm-361c",
+          "sizeLabel": "Wafer Head #10x22",
+          "sku": "",
+          "price": 0,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
+        },
+        {
+          "id": "var-my84ow1b-4yhe",
+          "sizeLabel": "Gypsum #6x1\"",
+          "sku": "",
+          "price": 0,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
         }
       ]
     },
     {
       "id": "prod-mt-13",
-      "name": "THINNER ND MEGA TOOLS",
+      "name": "MEGA THINNER ND",
       "slug": "thinner-nd-mega-tools",
       "brandId": "brand-mega-tools",
       "categoryId": "cat-safety",
@@ -827,7 +979,7 @@
         "Daya larut cepat dan merata",
         "Menjaga kilap hasil pengecatan"
       ],
-      "imageUrl": "/images/hero-spraygun.svg",
+      "imageUrl": "/api/uploads/products/1798512747901-mega_thinner.png",
       "featured": false,
       "active": true,
       "createdAt": "2026-12-13T08:00:00Z",
@@ -852,7 +1004,7 @@
     },
     {
       "id": "prod-mt-14",
-      "name": "CAT SINTETIK MEGA TOOLS",
+      "name": "MEGA PAINT SYNTHETIC",
       "slug": "cat-sintetik-mega-tools",
       "brandId": "brand-mega-tools",
       "categoryId": "cat-safety",
@@ -861,24 +1013,48 @@
         "Hasil akhir mengkilap dan tahan lama",
         "Cocok untuk interior maupun eksterior"
       ],
-      "imageUrl": "/images/hero-spraygun.svg",
+      "imageUrl": "/api/uploads/products/1798512758430-mega_paint.png",
       "featured": false,
       "active": true,
       "createdAt": "2026-12-14T08:00:00Z",
       "variants": [
         {
           "id": "var-mt-14a",
-          "sizeLabel": "0.9 Liter",
+          "sizeLabel": "Black Doff",
           "sku": "",
           "price": 62000,
           "uom": "KLG",
           "cartonQty": "12 KLG"
+        },
+        {
+          "id": "var-my84qbbe-nk8w",
+          "sizeLabel": "Black Gloss",
+          "sku": "",
+          "price": 0,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
+        },
+        {
+          "id": "var-my84qbgi-aw0w",
+          "sizeLabel": "White Doff",
+          "sku": "",
+          "price": 0,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
+        },
+        {
+          "id": "var-my84qbl5-ymxu",
+          "sizeLabel": "White Gloss",
+          "sku": "",
+          "price": 0,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
         }
       ]
     },
     {
       "id": "prod-mt-15",
-      "name": "CAT ZINC CHROMATE MEGA TOOLS",
+      "name": "MEGA PAINT ZINC CHROMATE",
       "slug": "cat-zinc-chromate-mega-tools",
       "brandId": "brand-mega-tools",
       "categoryId": "cat-safety",
@@ -887,32 +1063,24 @@
         "Melindungi logam dari korosi dan oksidasi",
         "Daya lekat kuat sebagai lapisan dasar"
       ],
-      "imageUrl": "/images/hero-spraygun.svg",
+      "imageUrl": "/api/uploads/products/1798512765547-zinc.png",
       "featured": false,
       "active": true,
       "createdAt": "2026-12-15T08:00:00Z",
       "variants": [
         {
-          "id": "var-mt-15a",
-          "sizeLabel": "1 Kg",
-          "sku": "",
-          "price": 58000,
-          "uom": "KLG",
-          "cartonQty": "12 KLG"
-        },
-        {
           "id": "var-mt-15b",
-          "sizeLabel": "5 Kg",
+          "sizeLabel": "25 Liter",
           "sku": "",
           "price": 265000,
-          "uom": "GLN",
+          "uom": "Pail",
           "cartonQty": "4 GLN"
         }
       ]
     },
     {
       "id": "prod-ms-1",
-      "name": "MEGA SHIELD SEALANT ACETIC & NEUTRAL",
+      "name": "MEGA SHIELD SEALANT",
       "slug": "mega-shield-sealant-acetic-dan-neutral",
       "brandId": "brand-sgl",
       "categoryId": "cat-sealant",
@@ -922,14 +1090,14 @@
         "Elastisitas tinggi, tahan panas dan hujan",
         "Pilihan warna Clear, White, Black, dan Grey"
       ],
-      "imageUrl": "/images/hero-spraygun.svg",
+      "imageUrl": "/api/uploads/products/1798512785552-TRANS.png",
       "featured": true,
       "active": true,
       "createdAt": "2026-12-16T08:00:00Z",
       "variants": [
         {
           "id": "var-ms-1a",
-          "sizeLabel": "Acetic 300ml",
+          "sizeLabel": "Acetic Clear",
           "sku": "",
           "price": 32000,
           "uom": "PCS",
@@ -937,11 +1105,51 @@
         },
         {
           "id": "var-ms-1b",
-          "sizeLabel": "Neutral 300ml",
+          "sizeLabel": "Acetic White",
           "sku": "",
           "price": 38000,
           "uom": "PCS",
           "cartonQty": "24 PCS"
+        },
+        {
+          "id": "var-my84sxyx-hsq2",
+          "sizeLabel": "Acetic Black",
+          "sku": "",
+          "price": 0,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
+        },
+        {
+          "id": "var-my84sy2x-that",
+          "sizeLabel": "Neutral Clear",
+          "sku": "",
+          "price": 0,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
+        },
+        {
+          "id": "var-my84sy7d-mm7j",
+          "sizeLabel": "Neutral White",
+          "sku": "",
+          "price": 0,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
+        },
+        {
+          "id": "var-my84tdd1-gte7",
+          "sizeLabel": "Neutral Black",
+          "sku": "",
+          "price": 0,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
+        },
+        {
+          "id": "var-my84tdhc-yqvc",
+          "sizeLabel": "Neutral Brown",
+          "sku": "",
+          "price": 0,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
         }
       ]
     },
@@ -956,14 +1164,14 @@
         "Potongan cepat dan presisi",
         "Aman untuk putaran gerinda hingga 15.200 RPM"
       ],
-      "imageUrl": "/images/prod-blade.svg",
+      "imageUrl": "/api/uploads/products/1798514080155-BATU_GERINDA_ELLIP_IRON_rev.png",
       "featured": true,
       "active": true,
       "createdAt": "2026-12-17T08:00:00Z",
       "variants": [
         {
           "id": "var-ei-1a",
-          "sizeLabel": "4\" Potong Tipis",
+          "sizeLabel": "4x1.2 Inch",
           "sku": "",
           "price": 9500,
           "uom": "PCS",
@@ -971,11 +1179,19 @@
         },
         {
           "id": "var-ei-1b",
-          "sizeLabel": "4\" Poles",
+          "sizeLabel": "4x6 Inch",
           "sku": "",
           "price": 15000,
           "uom": "PCS",
           "cartonQty": "100 PCS"
+        },
+        {
+          "id": "var-my84ukdm-mu08",
+          "sizeLabel": "14 Inch",
+          "sku": "",
+          "price": 0,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
         }
       ]
     },
@@ -990,7 +1206,7 @@
         "Bearing ganda putaran halus dan senyap",
         "Material besi cor kuat menahan beban pagar berat"
       ],
-      "imageUrl": "/images/prod-chainblock.svg",
+      "imageUrl": "/api/uploads/products/1798512797683-roda.png",
       "featured": false,
       "active": true,
       "createdAt": "2026-12-18T08:00:00Z",
@@ -1015,7 +1231,7 @@
     },
     {
       "id": "prod-mbf-1",
-      "name": "MEGA BUBBLE FOIL",
+      "name": "MEGA BUBBLE FOIL METALIZING",
       "slug": "mega-bubble-foil",
       "brandId": "brand-tora",
       "categoryId": "cat-insulasi",
@@ -1037,20 +1253,12 @@
           "price": 495000,
           "uom": "ROLL",
           "cartonQty": "1 ROLL"
-        },
-        {
-          "id": "var-mbf-1b",
-          "sizeLabel": "8mm Double (1.2m x 25m)",
-          "sku": "",
-          "price": 695000,
-          "uom": "ROLL",
-          "cartonQty": "1 ROLL"
         }
       ]
     },
     {
       "id": "prod-mwf-1",
-      "name": "MEGA WOVEN FOIL",
+      "name": "MEGA WOVEN FOIL METALIZING",
       "slug": "mega-woven-foil",
       "brandId": "brand-muraku",
       "categoryId": "cat-insulasi",
@@ -1101,7 +1309,7 @@
       "variants": [
         {
           "id": "var-anka-1a",
-          "sizeLabel": "M8 x 65mm",
+          "sizeLabel": "8x40",
           "sku": "",
           "price": 2500,
           "uom": "PCS",
@@ -1109,7 +1317,7 @@
         },
         {
           "id": "var-anka-1b",
-          "sizeLabel": "M10 x 75mm",
+          "sizeLabel": "8x65",
           "sku": "",
           "price": 3800,
           "uom": "PCS",
@@ -1117,11 +1325,59 @@
         },
         {
           "id": "var-anka-1c",
-          "sizeLabel": "M12 x 90mm",
+          "sizeLabel": "10x50",
           "sku": "",
           "price": 5500,
           "uom": "PCS",
           "cartonQty": "50 PCS"
+        },
+        {
+          "id": "var-my84w8k1-1veq",
+          "sizeLabel": "10x65",
+          "sku": "",
+          "price": 0,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
+        },
+        {
+          "id": "var-my84w8ol-i7z0",
+          "sizeLabel": "10x77",
+          "sku": "",
+          "price": 0,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
+        },
+        {
+          "id": "var-my84w8t9-s3ge",
+          "sizeLabel": "10x97",
+          "sku": "",
+          "price": 0,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
+        },
+        {
+          "id": "var-my84w8xl-7n0o",
+          "sizeLabel": "12x60",
+          "sku": "",
+          "price": 0,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
+        },
+        {
+          "id": "var-my84w92h-r3e8",
+          "sizeLabel": "12x75",
+          "sku": "",
+          "price": 0,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
+        },
+        {
+          "id": "var-my84xbgl-33gk",
+          "sizeLabel": "12x99",
+          "sku": "",
+          "price": 0,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
         }
       ]
     },
@@ -1136,18 +1392,42 @@
         "Cepat kering dengan daya rekat kuat",
         "Tahan cuaca untuk aplikasi luar ruangan"
       ],
-      "imageUrl": "/images/hero-spraygun.svg",
+      "imageUrl": "/api/uploads/products/1798512821975-CATELLIPMOCKUP.png",
       "featured": false,
       "active": true,
       "createdAt": "2026-12-22T08:00:00Z",
       "variants": [
         {
           "id": "var-ei-2a",
-          "sizeLabel": "0.9 Liter",
+          "sizeLabel": "White Doff",
           "sku": "",
           "price": 64000,
           "uom": "KLG",
           "cartonQty": "12 KLG"
+        },
+        {
+          "id": "var-my84xuyu-fi2d",
+          "sizeLabel": "White Gloss",
+          "sku": "",
+          "price": 0,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
+        },
+        {
+          "id": "var-my84xv3r-lpa7",
+          "sizeLabel": "Black Doff",
+          "sku": "",
+          "price": 0,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
+        },
+        {
+          "id": "var-my84xvea-le4r",
+          "sizeLabel": "Black Gloss",
+          "sku": "",
+          "price": 0,
+          "uom": "PCS",
+          "cartonQty": "1 PCS"
         }
       ]
     },
@@ -1188,7 +1468,7 @@
         "Formula High Gloss untuk hasil cat maksimal",
         "Cocok untuk aplikasi semprot (spray gun) maupun kuas"
       ],
-      "imageUrl": "/images/hero-spraygun.svg",
+      "imageUrl": "/api/uploads/products/1798512837341-THINNER_ELLIP_LITER.png",
       "featured": false,
       "active": true,
       "createdAt": "2026-12-24T08:00:00Z",
@@ -1208,6 +1488,14 @@
           "price": 165000,
           "uom": "GLN",
           "cartonQty": "4 GLN"
+        },
+        {
+          "id": "var-my84yjea-du78",
+          "sizeLabel": "24",
+          "sku": "",
+          "price": 0,
+          "uom": "JERIGEN",
+          "cartonQty": "1 PCS"
         }
       ]
     }
@@ -1220,12 +1508,21 @@
       "dateLabel": "18 December 2026",
       "period": "Panduan Material",
       "rewardTarget": "Insulasi Bangunan & Gudang",
-      "departure": "Tim Teknis ANKA",
+      "departure": "Doni",
       "summary": "Kenali perbedaan struktur, daya tahan tarik, serta efisiensi peredam panas antara MEGA Bubble Foil dan MEGA Woven Foil untuk bangunan industri maupun hunian.",
-      "content": "Memilih lapisan insulasi atap yang tepat sangat menentukan kenyamanan suhu ruangan sekaligus efisiensi pendingin udara.\n\n1. MEGA Bubble Foil:\nMemiliki lapisan gelembung udara di antara aluminium foil yang efektif memantulkan radiasi panas matahari sekaligus meredam suara hujan.\n\n2. MEGA Woven Foil:\nDilengkapi anyaman serat penguat (woven) sehingga memiliki kekuatan tarik tinggi dan tidak mudah robek saat pemasangan di bentang atap gudang atau pabrik yang lebar.\n\nKonsultasikan kebutuhan proyek Anda dengan tim sales Anka Aneka Aksesoris untuk mendapatkan rekomendasi spesifikasi yang paling efisien.",
+      "content": "Memilih lapisan insulasi atap yang tepat sangat menentukan kenyamanan suhu ruangan sekaligus efisiensi pendingin udara di bangunan komersial maupun hunian.\n\n## Apa Itu Insulasi Atap Aluminium Foil?\n\nLapisan insulasi bekerja memantulkan radiasi panas matahari sebelum masuk ke struktur rangka atap, sehingga suhu ruang di bawahnya tetap stabil sepanjang hari.\n\n## 1. MEGA Bubble Foil\n\nMemiliki lapisan gelembung udara di antara aluminium foil yang efektif memantulkan radiasi panas matahari sekaligus meredam suara hujan deras pada atap metal atau spandek.\n\n## 2. MEGA Woven Foil\n\nDilengkapi anyaman serat penguat (woven) sehingga memiliki kekuatan tarik tinggi dan tidak mudah robek saat pemasangan di bentang atap gudang atau pabrik yang lebar.\n\n> Pastikan sambungan antar lembar insulasi direkatkan rapat dengan aluminium tape agar tidak ada celah udara panas yang masuk.\n\n## Rekomendasi Pemilihan untuk Proyek\n\nKonsultasikan kebutuhan proyek Anda dengan tim sales Anka Aneka Aksesoris untuk mendapatkan rekomendasi spesifikasi ketebalan dan tipe foil yang paling efisien.",
       "imageUrl": "/images/event-chengdu.svg",
       "featured": true,
-      "active": true
+      "active": true,
+      "authorId": "auth-1",
+      "status": "Published",
+      "readTime": "3 menit",
+      "tags": [
+        "Insulasi Atap",
+        "Bubble Foil",
+        "Woven Foil",
+        "Konstruksi"
+      ]
     },
     {
       "id": "evt-2",
@@ -1234,12 +1531,21 @@
       "dateLabel": "10 December 2026",
       "period": "Tips Aplikasi",
       "rewardTarget": "Finishing Kaca, Aluminium & ACP",
-      "departure": "Tim Teknis ANKA",
+      "departure": "Doni",
       "summary": "Kapan harus memakai silicone sealant tipe acetoxy dan kapan wajib menggunakan tipe neutral seperti MEGA Shield Neutral agar tidak korosif pada logam dan ACP?",
-      "content": "Pemilihan tipe silicone sealant berpengaruh langsung pada daya rekat dan keawetan sambungan material bangunan.\n\n1. Silicone Sealant Tipe Asam:\nCepat kering dan sangat kuat untuk aplikasi kaca ke kaca atau permukaan non-logam.\n\n2. MEGA Shield Silicone Sealant - Neutral:\nBebas bau asam menyengat dan tidak menyebabkan korosi pada aluminium, besi galvanis, cermin, maupun panel ACP.\n\nPastikan permukaan bersih dan kering sebelum aplikasi untuk hasil perekatan maksimal.",
+      "content": "Pemilihan tipe silicone sealant berpengaruh langsung pada daya rekat, fleksibilitas, dan keawetan sambungan material bangunan.\n\n## Mengenal Silicone Sealant Tipe Asam (Acetoxy)\n\nCepat kering dan sangat kuat untuk aplikasi kaca ke kaca, akuarium, atau permukaan non-logam dengan daya rekat awal yang tinggi.\n\n## Keunggulan MEGA Shield Silicone Sealant Neutral\n\nBebas bau asam menyengat dan tidak menyebabkan korosi pada aluminium, besi galvanis, cermin, maupun panel ACP.\n\n> Hindari penggunaan sealant tipe asam pada panel ACP atau cermin karena uap asamnya dapat mengikis lapisan pelindung logam.\n\n## Tips Aplikasi agar Hasil Rapi\n\nPastikan permukaan bersih, kering, dan bebas minyak sebelum aplikasi, lalu gunakan sealant gun dengan tekanan merata untuk hasil perekatan maksimal.",
       "imageUrl": "/images/event-rusia.svg",
       "featured": true,
-      "active": true
+      "active": true,
+      "authorId": "auth-1",
+      "status": "Published",
+      "readTime": "3 menit",
+      "tags": [
+        "Silicone Sealant",
+        "MEGA Shield",
+        "ACP",
+        "Finishing"
+      ]
     }
   ],
   "tutorials": [
@@ -1361,5 +1667,30 @@
     "name": "Administrator ANKA",
     "email": "admin@smm-tools.co.id",
     "passwordHash": "6d3bea8d47be18067da7f5f9ad1bc40f1d25672e7d7a5637a521d101d7e3c268"
-  }
+  },
+  "authors": [
+    {
+      "id": "auth-1",
+      "name": "Doni",
+      "slug": "tim-teknis-anka",
+      "email": "penulis@anka-aksesoris.co.id",
+      "passwordHash": "832e9662fcd2b5024ea7be40e535dba9900817cc4e371a077f767104c239db89",
+      "roleTitle": "Writing Specialist",
+      "bio": "Tim teknis resmi Anka Aneka Aksesoris yang berpengalaman dalam spesifikasi material insulasi atap, aplikasi silicone sealant konstruksi, serta pemilihan perkakas dan abrasif industri.",
+      "avatarUrl": "/api/uploads/authors/1798516173665-IMG_3963.JPG.jpeg",
+      "expertise": [
+        "Insulasi Termal",
+        "Silicone Sealant",
+        "Abrasif & Batu Gerinda",
+        "Perkakas Konstruksi"
+      ],
+      "socials": {
+        "instagram": "https://instagram.com",
+        "linkedin": "https://linkedin.com",
+        "website": "/"
+      },
+      "active": true,
+      "createdAt": "2026-12-01T08:00:00Z"
+    }
+  ]
 }

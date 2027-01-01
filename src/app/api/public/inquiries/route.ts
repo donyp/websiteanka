@@ -1,4 +1,4 @@
-import fs from "fs";
+﻿import fs from "fs";
 import path from "path";
 import { NextRequest, NextResponse } from "next/server";
 import { updateDb } from "@/lib/db";
@@ -50,7 +50,7 @@ export async function POST(req: NextRequest) {
       const fileName = `${Date.now()}-${safeName}`;
       const buffer = Buffer.from(await file.arrayBuffer());
       fs.writeFileSync(path.join(uploadDir, fileName), buffer);
-      attachmentUrl = `/uploads/inquiries/${fileName}`;
+      attachmentUrl = `/api/uploads/inquiries/${fileName}`;
       attachmentName = file.name;
     }
 
@@ -68,7 +68,7 @@ export async function POST(req: NextRequest) {
       createdAt: new Date().toISOString(),
     };
 
-    updateDb((db) => {
+    await updateDb((db) => {
       db.inquiries.unshift(inquiry);
     });
 

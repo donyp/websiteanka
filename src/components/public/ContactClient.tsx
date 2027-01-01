@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { RegionalContact } from "@/lib/types";
+import { ScrollReveal } from "./ScrollReveal";
 
 export function ContactClient({ contacts }: { contacts: RegionalContact[] }) {
   const regions = useMemo(() => {
@@ -44,6 +45,7 @@ export function ContactClient({ contacts }: { contacts: RegionalContact[] }) {
       </div>
 
       {/* Contact Cards */}
+      <ScrollReveal>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {filtered.map((contact) => (
           <div
@@ -103,6 +105,7 @@ export function ContactClient({ contacts }: { contacts: RegionalContact[] }) {
           </div>
         ))}
       </div>
+      </ScrollReveal>
     </div>
   );
 }

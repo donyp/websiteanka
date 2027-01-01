@@ -23,11 +23,14 @@ export default function AdminLoginPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
       });
-      const json = (await res.json()) as { error?: string };
+      const json = (await res.json()) as {
+        error?: string;
+        redirectTo?: string;
+      };
       if (!res.ok) {
         setError(json.error || "Login gagal.");
       } else {
-        router.push("/admin");
+        router.push(json.redirectTo || "/admin");
         router.refresh();
       }
     } catch {
@@ -106,13 +109,20 @@ export default function AdminLoginPage() {
 
         <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-xs text-slate-600 flex items-start gap-2.5">
           <Lock className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
-          <div>
-            <div className="font-bold text-slate-800">Akun Default:</div>
+          <div className="space-y-1.5">
             <div>
-              Email: <code className="font-mono">admin@smm-tools.co.id</code>
+              <div className="font-bold text-slate-800">Akun Admin:</div>
+              <div>
+                Email: <code className="font-mono">admin@smm-tools.co.id</code> | Pass:{" "}
+                <code className="font-mono">admin123</code>
+              </div>
             </div>
             <div>
-              Password: <code className="font-mono">admin123</code>
+              <div className="font-bold text-slate-800">Akun Penulis Artikel:</div>
+              <div>
+                Email: <code className="font-mono">penulis@anka-aksesoris.co.id</code> | Pass:{" "}
+                <code className="font-mono">penulis123</code>
+              </div>
             </div>
           </div>
         </div>

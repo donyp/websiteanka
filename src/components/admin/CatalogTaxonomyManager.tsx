@@ -164,12 +164,36 @@ export function CategoriesManager({
               </div>
             </div>
 
-            <FileUploadInput
-              label="Foto Kategori (PNG transparan / JPG, disarankan)"
-              value={cat.imageUrl}
-              onChange={(url) => updateItem(idx, { imageUrl: url })}
-              folder="categories"
-            />
+            <div className="space-y-2">
+              <FileUploadInput
+                label="Foto Thumbnail Kategori (PNG transparan / WEBP / JPG)"
+                value={cat.imageUrl}
+                onChange={(url) => updateItem(idx, { imageUrl: url })}
+                folder="categories"
+                accept=".png,.webp,.jpg,.jpeg,.svg,image/*"
+              />
+              {cat.imageUrl && (
+                <div className="flex items-center justify-between gap-3 rounded-xl bg-[#32305a] p-3 border border-white/10">
+                  <div className="flex items-center gap-3">
+                    <img
+                      src={cat.imageUrl}
+                      alt={cat.name}
+                      className="h-14 w-20 object-contain"
+                    />
+                    <span className="text-[11px] font-medium text-white/80">
+                      Preview di kartu kategori
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => updateItem(idx, { imageUrl: "" })}
+                    className="text-xs font-bold text-amber-300 hover:underline px-2 py-1"
+                  >
+                    Hapus Foto
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         ))}
       </div>

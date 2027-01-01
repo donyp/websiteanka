@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+﻿import { NextRequest, NextResponse } from "next/server";
 import { getAdminSession, hashPassword, verifyPassword } from "@/lib/auth";
 import { readDb, updateDb } from "@/lib/db";
 import { SiteDatabase } from "@/lib/types";
@@ -9,10 +9,14 @@ export async function GET() {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const db = readDb();
-  const { admin, ...rest } = db;
+  const db = await readDb();
+  const { admin, authors, ...rest } = db;
   return NextResponse.json({
     ...rest,
+    authors: authors.map(({ passwordHash, ...a }) => {
+      void passwordHash;
+      return a;
+    }),
     adminProfile: { name: admin.name, email: admin.email },
   });
 }
@@ -28,6 +32,12 @@ type UpdateSectionBody =
   | { section: "tutorials"; data: SiteDatabase["tutorials"] }
   | { section: "contacts"; data: SiteDatabase["contacts"] }
   | { section: "inquiries"; data: SiteDatabase["inquiries"] }
+  | {
+      section: "authors";
+      data: (Omit<SiteDatabase["authors"][number], "passwordHash"> & {
+        newPassword?: string;
+      })[];
+    }
   | {
       section: "adminProfile";
       data: {
@@ -48,7 +58,7 @@ export async function PUT(req: NextRequest) {
     const body = (await req.json()) as UpdateSectionBody;
 
     if (body.section === "adminProfile") {
-      const db = readDb();
+      const db = await readDb();
       const { name, email, currentPassword, newPassword } = body.data;
       if (!name?.trim() || !email?.trim()) {
         return NextResponse.json(
@@ -74,7 +84,7 @@ export async function PUT(req: NextRequest) {
         }
       }
 
-      const updated = updateDb((draft) => {
+      const updated = await updateDb((draft) => {
         draft.admin.name = name.trim();
         draft.admin.email = email.trim();
         if (newPassword) {
@@ -88,7 +98,7 @@ export async function PUT(req: NextRequest) {
       });
     }
 
-    const updated = updateDb((draft) => {
+    const updated = await updateDb((draft) => {
       switch (body.section) {
         case "settings":
           draft.settings = body.data;
@@ -120,15 +130,33 @@ export async function PUT(req: NextRequest) {
         case "inquiries":
           draft.inquiries = body.data;
           break;
+        case "authors": {
+          const prevMap = new Map(draft.authors.map((a) => [a.id, a]));
+          draft.authors = body.data.map((item) => {
+            const prev = prevMap.get(item.id);
+            const { newPassword, ...restAuthor } = item;
+            return {
+              ...restAuthor,
+              passwordHash: newPassword
+                ? hashPassword(newPassword)
+                : prev?.passwordHash || hashPassword("penulis123"),
+            };
+          });
+          break;
+        }
         default:
           throw new Error("Invalid section");
       }
     });
 
-    const { admin, ...rest } = updated;
+    const { admin, authors, ...rest } = updated;
     return NextResponse.json({
       ok: true,
       ...rest,
+      authors: authors.map(({ passwordHash, ...a }) => {
+        void passwordHash;
+        return a;
+      }),
       adminProfile: { name: admin.name, email: admin.email },
     });
   } catch {

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import {
   Barlow,
   Plus_Jakarta_Sans,
@@ -61,19 +61,23 @@ const manrope = Manrope({
 });
 
 export async function generateMetadata(): Promise<Metadata> {
-  const db = readDb();
+  const db = await readDb();
+  const brandTitle = db.settings.siteTitle || "ANKA AKSESORIS";
   return {
-    title: `${db.settings.siteTitle} | ${db.settings.companyFullName}`,
+    title: {
+      default: `Beranda - ${brandTitle}`,
+      template: `%s - ${brandTitle}`,
+    },
     description: db.settings.siteDescription,
   };
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const db = readDb();
+  const db = await readDb();
   const fontPreset = db.settings.fontPreset || "barlow-jakarta";
 
   const fontVars = [

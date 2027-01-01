@@ -1,4 +1,5 @@
-import React from "react";
+﻿import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -18,8 +19,19 @@ import { Footer } from "@/components/public/Footer";
 import { BrandLogoTile } from "@/components/public/BrandMark";
 import { HeroCarousel } from "@/components/public/HeroCarousel";
 import { CategoryGridSection } from "@/components/public/CategoryGridSection";
+import { ScrollReveal } from "@/components/public/ScrollReveal";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const db = await readDb();
+  const brandTitle = db.settings.siteTitle || "ANKA AKSESORIS";
+  return {
+    title: {
+      absolute: `Beranda - ${brandTitle}`,
+    },
+  };
+}
 
 function HighlightIcon({ icon }: { icon: string }) {
   switch (icon) {
@@ -36,8 +48,8 @@ function HighlightIcon({ icon }: { icon: string }) {
   }
 }
 
-export default function HomePage() {
-  const db = readDb();
+export default async function HomePage() {
+  const db = await readDb();
   const { settings, hero, about } = db;
 
   const activeBrands = db.brands
@@ -49,9 +61,12 @@ export default function HomePage() {
   const featuredProducts = db.products
     .filter((p) => p.active && p.featured)
     .slice(0, 8);
-  const activeArticles = db.events.filter((e) => e.active).slice(0, 2);
+  const activeArticles = db.events
+    .filter((e) => e.active && (e.status ? e.status === "Published" : true))
+    .slice(0, 3);
 
   const catMap = new Map(db.categories.map((c) => [c.id, c]));
+  const authorMap = new Map(db.authors.map((a) => [a.id, a]));
 
   return (
     <div className="min-h-screen flex flex-col bg-white">
@@ -138,7 +153,7 @@ export default function HomePage() {
       {/* 2. BRAND KAMI */}
       <section className="bg-white py-14 px-4 sm:px-6 lg:px-8 border-b border-slate-100">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-9">
+          <ScrollReveal variant="clip" className="text-center mb-9">
             <div className="inline-flex items-center justify-center gap-3 text-xs font-bold uppercase tracking-widest text-[#3d3b6b]">
               <span className="w-8 h-[2px] bg-[#3d3b6b]" />
               <span>BRAND KAMI</span>
@@ -150,29 +165,30 @@ export default function HomePage() {
             <p className="text-sm sm:text-base text-slate-600 mt-1.5 max-w-2xl mx-auto">
               Menghadirkan berbagai merek aksesoris konstruksi dan material proyek terpercaya untuk kebutuhan bangunan profesional.
             </p>
-          </div>
+          </ScrollReveal>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 sm:gap-5">
-            {activeBrands.map((brand) => (
-              <Link
-                key={brand.id}
-                href={`/catalog?brand=${brand.slug}`}
-                className="group rounded-xl border border-slate-200/80 hover:border-[#3d3b6b]/50 bg-white hover:-translate-y-1 hover:shadow-lg p-5 flex items-center justify-center min-h-[96px] transition-all duration-300"
-              >
-                <div className="transition-transform duration-300 group-hover:scale-105">
-                  <BrandLogoTile brand={brand} />
-                </div>
-              </Link>
+            {activeBrands.map((brand, idx) => (
+              <ScrollReveal key={brand.id} delay={Math.min(idx * 50, 300)} variant="zoom">
+                <Link
+                  href={`/catalog?brand=${brand.slug}`}
+                  className="group rounded-xl border border-slate-200/80 hover:border-[#3d3b6b]/50 bg-white hover:-translate-y-1 hover:shadow-lg p-5 flex items-center justify-center min-h-[96px] transition-all duration-300"
+                >
+                  <div className="transition-transform duration-300 group-hover:scale-105">
+                    <BrandLogoTile brand={brand} />
+                  </div>
+                </Link>
+              </ScrollReveal>
             ))}
           </div>
         </div>
       </section>
 
       {/* 3. ABOUT / COMPANY PROFILE & QUALITY ASSURANCE */}
-      <section className="bg-white py-18 px-4 sm:px-6 lg:px-8">
+      <section className="bg-white py-18 px-4 sm:px-6 lg:px-8 overflow-x-clip">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           {/* Left */}
-          <div className="lg:col-span-7 space-y-5">
+          <ScrollReveal variant="left" className="lg:col-span-7 space-y-5">
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-[11px] font-bold uppercase tracking-widest text-brand-navy">
               <span className="w-2 h-2 rounded-full bg-brand-yellow" />
               {about.eyebrow}
@@ -227,10 +243,10 @@ export default function HomePage() {
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Right: Stats + Quality Assurance Card */}
-          <div className="lg:col-span-5 space-y-4">
+          <ScrollReveal variant="right" delay={120} className="lg:col-span-5 space-y-4">
             <div className="grid grid-cols-2 gap-4">
               {about.stats.map((st, idx) => (
                 <div
@@ -273,7 +289,7 @@ export default function HomePage() {
                 </p>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -283,14 +299,13 @@ export default function HomePage() {
       {/* 5. PRODUK PILIHAN */}
       <section className="bg-white py-18 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <ScrollReveal variant="clip" className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#3d3b6b] mb-2">
-                <span className="w-2 h-2 rounded-full bg-brand-yellow" />
-                <span>PRODUK PILIHAN</span>
+              <div className="text-xs font-bold uppercase tracking-widest text-[#3d3b6b] mb-2">
+                PRODUK UNGGULAN
               </div>
               <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight">
-                Produk Unggulan
+                Produk Pilihan
               </h2>
             </div>
             <Link
@@ -300,30 +315,30 @@ export default function HomePage() {
               <span>Lihat semua</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
-          </div>
+          </ScrollReveal>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {featuredProducts.map((product) => {
+            {featuredProducts.map((product, idx) => {
               const cat = catMap.get(product.categoryId);
               const firstVariant = product.variants[0];
               return (
-                <Link
-                  key={product.id}
-                  href={`/catalog/${product.slug}`}
-                  className="group rounded-2xl border border-slate-200/80 hover:border-[#3d3b6b]/60 bg-white overflow-hidden shadow-xs hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col"
-                >
-                  <div className="aspect-[4/3] bg-slate-50/70 p-3 flex items-center justify-center overflow-hidden">
+                <ScrollReveal key={product.id} delay={Math.min(idx * 65, 325)} className="flex">
+                  <Link
+                    href={`/catalog/${product.slug}`}
+                    className="w-full group rounded-2xl border border-slate-200/80 hover:border-[#3d3b6b]/60 bg-white overflow-hidden shadow-xs hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col"
+                  >
+                  <div className="aspect-[4/3] bg-white p-1 flex items-center justify-center overflow-hidden">
                     <img
                       src={product.imageUrl}
                       alt={product.name}
-                      className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                      className="w-full h-full object-contain scale-110 transition-transform duration-300 group-hover:scale-115"
                     />
                   </div>
                   <div className="p-5 flex-1 flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center justify-between gap-2 mb-2">
+                      <div className="flex items-center justify-between gap-2 mb-2.5">
                         {cat && (
-                          <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-slate-100 text-[#3d3b6b]">
+                          <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-amber-100/90 text-[#3d3b6b]">
                             {cat.name}
                           </span>
                         )}
@@ -331,13 +346,27 @@ export default function HomePage() {
                       <h3 className="font-display text-base font-bold text-slate-900 group-hover:text-[#3d3b6b] uppercase leading-snug line-clamp-2">
                         {product.name}
                       </h3>
+                      {firstVariant && (
+                        <div className="mt-2 text-xs text-slate-500">
+                          Ukuran:{" "}
+                          <strong className="text-slate-700">
+                            {firstVariant.sizeLabel}
+                          </strong>
+                          {product.variants.length > 1 && (
+                            <span className="ml-1.5 text-[#3d3b6b] font-semibold">
+                              (+{product.variants.length - 1} varian)
+                            </span>
+                          )}
+                        </div>
+                      )}
                     </div>
                     <div className="mt-4 pt-3 border-t border-slate-100 inline-flex items-center gap-1.5 text-xs font-bold text-[#3d3b6b]">
                       <span>Lihat Detail</span>
                       <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                     </div>
                   </div>
-                </Link>
+                  </Link>
+                </ScrollReveal>
               );
             })}
           </div>
@@ -347,7 +376,7 @@ export default function HomePage() {
       {/* 6. ARTIKEL TERBARU */}
       <section className="bg-brand-navy text-white py-18 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <ScrollReveal variant="clip" className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
               <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-yellow mb-2">
                 <span className="w-2 h-2 rounded-full bg-brand-yellow" />
@@ -364,42 +393,59 @@ export default function HomePage() {
               <span>Lihat semua</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
-          </div>
+          </ScrollReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {activeArticles.map((art) => (
-              <Link
-                key={art.id}
-                href={`/articles/${art.slug}`}
-                className="group rounded-2xl bg-[#32305a] border border-white/10 hover:border-brand-yellow/60 hover:-translate-y-1 hover:shadow-xl overflow-hidden transition-all duration-300 flex flex-col sm:flex-row"
-              >
-                <div className="sm:w-2/5 aspect-[16/10] sm:aspect-auto bg-slate-900 overflow-hidden">
-                  <img
-                    src={art.imageUrl}
-                    alt={art.title}
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
-                <div className="sm:w-3/5 p-6 flex flex-col justify-between">
-                  <div>
-                    <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-yellow mb-2">
-                      <Calendar className="w-3.5 h-3.5" />
-                      <span>{art.dateLabel}</span>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {activeArticles.map((art, idx) => {
+              const author = art.authorId ? authorMap.get(art.authorId) : undefined;
+              const authorName = author?.name || art.departure || "Tim Teknis ANKA";
+              return (
+                <ScrollReveal key={art.id} delay={idx * 100} className="flex">
+                  <Link
+                    href={`/articles/${art.slug}`}
+                    className="w-full group rounded-xl bg-white/10 backdrop-blur-md border border-white/15 hover:border-brand-yellow/60 text-white overflow-hidden shadow-lg hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-300 flex flex-col"
+                  >
+                    <div className="relative aspect-[16/10] bg-slate-900 overflow-hidden">
+                      <img
+                        src={art.imageUrl}
+                        alt={art.title}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
+                      <span className="absolute bottom-3 left-4 text-[11px] font-extrabold uppercase tracking-wider text-white border-b-2 border-red-500 pb-0.5">
+                        {art.period || "ARTIKEL"}
+                      </span>
                     </div>
-                    <h3 className="font-display text-xl font-bold text-white group-hover:text-brand-yellow transition-colors leading-snug">
-                      {art.title}
-                    </h3>
-                    <p className="text-xs text-white/80 mt-2 line-clamp-2 leading-relaxed">
-                      {art.summary}
-                    </p>
-                  </div>
-                  <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-brand-yellow">
-                    <span>Baca Selengkapnya</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                  </div>
-                </div>
-              </Link>
-            ))}
+                    <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                      <h3 className="font-display text-lg sm:text-xl font-extrabold text-white group-hover:text-brand-yellow transition-colors leading-snug line-clamp-3">
+                        {art.title}
+                      </h3>
+                      <div className="space-y-1.5 text-xs text-white/75">
+                        <div className="flex items-center gap-2">
+                          {author?.avatarUrl && (
+                            <img
+                              src={author.avatarUrl}
+                              alt={authorName}
+                              className="w-5 h-5 rounded-full object-cover bg-white/90 shrink-0"
+                            />
+                          )}
+                          <span>
+                            By{" "}
+                            <strong className="font-bold text-white">
+                              {authorName}
+                            </strong>
+                          </span>
+                        </div>
+                        <div className="inline-flex items-center gap-1.5 text-white/60">
+                          <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>{art.dateLabel}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </Link>
+                </ScrollReveal>
+              );
+            })}
           </div>
         </div>
       </section>

@@ -19,10 +19,11 @@ import {
   PhoneCall,
   ShieldCheck,
   Sparkles,
+  UserCheck,
   Video,
   X,
 } from "lucide-react";
-import { SiteDatabase } from "@/lib/types";
+import { Author, SiteDatabase } from "@/lib/types";
 import { LionEmblem } from "@/components/public/BrandMark";
 import { ProductsManager } from "./ProductsManager";
 import {
@@ -41,8 +42,10 @@ import {
   InquiriesManager,
 } from "./ServiceContactsManager";
 import { AdminAccountManager, SettingsManager } from "./SettingsManager";
+import { AuthorsManager } from "./AuthorsManager";
 
-type AdminData = Omit<SiteDatabase, "admin"> & {
+type AdminData = Omit<SiteDatabase, "admin" | "authors"> & {
+  authors: Omit<Author, "passwordHash">[];
   adminProfile: { name: string; email: string };
 };
 
@@ -55,6 +58,7 @@ type TabId =
   | "hero"
   | "about"
   | "events"
+  | "authors"
   | "tutorials"
   | "contacts"
   | "inquiries"
@@ -117,6 +121,11 @@ const MENU_GROUPS: {
         id: "events",
         label: "Artikel",
         icon: <CalendarDays className="w-4 h-4" />,
+      },
+      {
+        id: "authors",
+        label: "Akun Penulis",
+        icon: <UserCheck className="w-4 h-4" />,
       },
       {
         id: "tutorials",
@@ -513,6 +522,14 @@ export function AdminDashboardClient({
               events={data.events}
               saving={saving}
               onSave={(next) => saveSection("events", next)}
+            />
+          )}
+
+          {activeTab === "authors" && (
+            <AuthorsManager
+              authors={data.authors}
+              saving={saving}
+              onSave={(next) => saveSection("authors", next)}
             />
           )}
 

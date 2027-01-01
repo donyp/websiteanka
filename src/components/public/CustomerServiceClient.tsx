@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { CheckCircle2, Send, UploadCloud } from "lucide-react";
+import { ScrollReveal } from "./ScrollReveal";
 
 const CATEGORIES = ["Produk", "Pengiriman", "Layanan", "Penawaran", "Lainnya"];
 
@@ -56,6 +57,7 @@ export function CustomerServiceClient() {
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <ScrollReveal>
       <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs">
         {submitted ? (
           <div className="text-center py-8 space-y-4">
@@ -199,6 +201,7 @@ export function CustomerServiceClient() {
           </form>
         )}
       </div>
+      </ScrollReveal>
     </div>
   );
 }

@@ -18,7 +18,7 @@ const NAV_LINKS = [
 
 export function Navbar({
   settings,
-  transparentOnTop = false,
+  transparentOnTop = true,
 }: {
   settings: SiteSettings;
   transparentOnTop?: boolean;
@@ -28,40 +28,77 @@ export function Navbar({
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    let rafId: number | null = null;
+
+    const updateScrolled = () => {
+      rafId = null;
+      const next = window.scrollY > 24;
+      setScrolled((prev) => (prev === next ? prev : next));
+    };
+
+    const onScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateScrolled);
+      }
+    };
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMobileOpen(false);
     };
-    onScroll();
+
+    updateScrolled();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("keydown", onKeyDown);
     return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("keydown", onKeyDown);
     };
   }, []);
 
   const isTransparent = transparentOnTop && !scrolled && !mobileOpen;
-  const activeLogo = isTransparent
-    ? settings.logoWhiteUrl || settings.logoUrl
-    : settings.logoUrl;
+  const hasWhiteLogo = Boolean(settings.logoWhiteUrl);
+  const hasDarkLogo = Boolean(settings.logoUrl);
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-[background-color,box-shadow,color] duration-300 ease-in-out ${
-        isTransparent
-          ? "bg-[#3d3b6b]/0 text-white shadow-none"
-          : "bg-white/95 backdrop-blur-md text-slate-800 shadow-[0_6px_24px_rgba(15,23,42,0.08)]"
+      style={{ transform: "translate3d(0, 0, 0)" }}
+      className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ease-out will-change-transform ${
+        isTransparent ? "text-white" : "text-slate-800"
       }`}
     >
+      {/* Dedicated GPU-composited frosted surface layer (opacity-only transition avoids backdrop-filter pop) */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 -z-10 bg-white/95 backdrop-blur-md border-b border-slate-200/70 shadow-[0_8px_30px_rgba(15,23,42,0.08)] transition-opacity duration-300 ease-out will-change-[opacity] ${
+          isTransparent ? "opacity-0" : "opacity-100"
+        }`}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-2.5 shrink-0">
-          {activeLogo ? (
-            <img
-              src={activeLogo}
-              alt={settings.companyShortName}
-              className="h-6 sm:h-7 w-auto object-contain"
-            />
+          {hasDarkLogo || hasWhiteLogo ? (
+            <span className="grid items-center">
+              {hasWhiteLogo && (
+                <img
+                  src={settings.logoWhiteUrl}
+                  alt={settings.companyShortName}
+                  className={`col-start-1 row-start-1 h-6 sm:h-7 w-auto object-contain transition-opacity duration-300 ease-out ${
+                    isTransparent ? "opacity-100" : "opacity-0 pointer-events-none"
+                  }`}
+                />
+              )}
+              {hasDarkLogo && (
+                <img
+                  src={settings.logoUrl}
+                  alt={settings.companyShortName}
+                  className={`col-start-1 row-start-1 h-6 sm:h-7 w-auto object-contain transition-opacity duration-300 ease-out ${
+                    !isTransparent || !hasWhiteLogo
+                      ? "opacity-100"
+                      : "opacity-0 pointer-events-none"
+                  }`}
+                />
+              )}
+            </span>
           ) : (
             <>
               <LionEmblem className="w-9 h-9" />

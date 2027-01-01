@@ -2,11 +2,44 @@ import fs from "fs";
 import path from "path";
 import { initialSeedData } from "./seed";
 import { SiteDatabase } from "./types";
+import {
+  getSupabaseAdmin,
+  isSupabaseConfigured,
+  SUPABASE_STORE_ROW_ID,
+  SUPABASE_STORE_TABLE,
+} from "./supabase";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const DB_FILE = path.join(DATA_DIR, "db.json");
 
-function ensureDbFile(): void {
+function normalizeDb(parsed: SiteDatabase): { db: SiteDatabase; changed: boolean } {
+  let changed = false;
+  if (!Array.isArray(parsed.authors) || parsed.authors.length === 0) {
+    parsed.authors = structuredClone(initialSeedData.authors);
+    parsed.events = (parsed.events || []).map((e) => ({
+      ...e,
+      authorId: e.authorId || "auth-1",
+      status: e.status || (e.active ? "Published" : "Draft"),
+    }));
+    changed = true;
+  }
+  return { db: parsed, changed };
+}
+
+function readLocalSeedOrFile(): SiteDatabase {
+  try {
+    if (fs.existsSync(DB_FILE)) {
+      const raw = fs.readFileSync(DB_FILE, "utf-8");
+      const parsed = JSON.parse(raw) as SiteDatabase;
+      return normalizeDb(parsed).db;
+    }
+  } catch {
+    // Fallback ke initialSeedData jika file lokal tidak terbaca
+  }
+  return structuredClone(initialSeedData);
+}
+
+function ensureLocalDbFile(): void {
   if (!fs.existsSync(DATA_DIR)) {
     fs.mkdirSync(DATA_DIR, { recursive: true });
   }
@@ -15,28 +48,77 @@ function ensureDbFile(): void {
   }
 }
 
-export function readDb(): SiteDatabase {
-  ensureDbFile();
+export async function readDb(): Promise<SiteDatabase> {
+  if (isSupabaseConfigured()) {
+    const supabase = getSupabaseAdmin();
+    const { data, error } = await supabase
+      .from(SUPABASE_STORE_TABLE)
+      .select("data")
+      .eq("id", SUPABASE_STORE_ROW_ID)
+      .maybeSingle();
+
+    if (error) {
+      throw new Error(`Gagal membaca database Supabase: ${error.message}`);
+    }
+
+    if (!data?.data) {
+      const seeded = readLocalSeedOrFile();
+      await writeDb(seeded);
+      return seeded;
+    }
+
+    const { db, changed } = normalizeDb(data.data as SiteDatabase);
+    if (changed) {
+      await writeDb(db);
+    }
+    return db;
+  }
+
+  ensureLocalDbFile();
   try {
     const raw = fs.readFileSync(DB_FILE, "utf-8");
-    return JSON.parse(raw) as SiteDatabase;
+    const parsed = JSON.parse(raw) as SiteDatabase;
+    const { db, changed } = normalizeDb(parsed);
+    if (changed) {
+      await writeDb(db);
+    }
+    return db;
   } catch {
-    fs.writeFileSync(DB_FILE, JSON.stringify(initialSeedData, null, 2), "utf-8");
-    return structuredClone(initialSeedData);
+    const fallback = structuredClone(initialSeedData);
+    fs.writeFileSync(DB_FILE, JSON.stringify(fallback, null, 2), "utf-8");
+    return fallback;
   }
 }
 
-export function writeDb(data: SiteDatabase): void {
-  ensureDbFile();
+export async function writeDb(data: SiteDatabase): Promise<void> {
+  if (isSupabaseConfigured()) {
+    const supabase = getSupabaseAdmin();
+    const { error } = await supabase.from(SUPABASE_STORE_TABLE).upsert(
+      {
+        id: SUPABASE_STORE_ROW_ID,
+        data,
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: "id" }
+    );
+    if (error) {
+      throw new Error(`Gagal menyimpan database Supabase: ${error.message}`);
+    }
+    return;
+  }
+
+  ensureLocalDbFile();
   const tmpFile = `${DB_FILE}.tmp`;
   fs.writeFileSync(tmpFile, JSON.stringify(data, null, 2), "utf-8");
   fs.renameSync(tmpFile, DB_FILE);
 }
 
-export function updateDb(updater: (db: SiteDatabase) => SiteDatabase | void): SiteDatabase {
-  const db = readDb();
+export async function updateDb(
+  updater: (db: SiteDatabase) => SiteDatabase | void
+): Promise<SiteDatabase> {
+  const db = await readDb();
   const maybeNext = updater(db);
   const next = maybeNext ?? db;
-  writeDb(next);
+  await writeDb(next);
   return next;
 }

@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink, Play } from "lucide-react";
@@ -9,13 +10,24 @@ import { SubpageBanner } from "@/components/public/SubpageBanner";
 
 export const dynamic = "force-dynamic";
 
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const db = await readDb();
+  const tut = db.tutorials.find((t) => t.slug === slug && t.active);
+  return { title: tut ? tut.title : "Video Tutorial" };
+}
+
 export default async function VideoTutorialDetailPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const db = readDb();
+  const db = await readDb();
   const tut = db.tutorials.find((t) => t.slug === slug && t.active);
   if (!tut) notFound();
 

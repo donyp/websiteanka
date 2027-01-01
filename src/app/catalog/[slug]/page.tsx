@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { readDb } from "@/lib/db";
 import { Navbar } from "@/components/public/Navbar";
@@ -8,13 +9,24 @@ import { ProductDetailClient } from "@/components/public/ProductDetailClient";
 
 export const dynamic = "force-dynamic";
 
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const db = await readDb();
+  const product = db.products.find((p) => p.slug === slug && p.active);
+  return { title: product ? product.name : "Detail Produk" };
+}
+
 export default async function ProductDetailPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const db = readDb();
+  const db = await readDb();
   const product = db.products.find((p) => p.slug === slug && p.active);
 
   if (!product) {

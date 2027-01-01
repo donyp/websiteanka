@@ -6,7 +6,7 @@ export const initialSeedData: SiteDatabase = {
   settings: {
     companyShortName: "ANKA",
     companyFullName: "Aneka Aksesoris",
-    siteTitle: "ANKA ANEKA AKSESORIS",
+    siteTitle: "ANKA AKSESORIS",
     siteDescription:
       "Solusi peralatan tukang, insulasi, sealant, dan perkakas industri berkualitas tinggi dari Anka Aneka Aksesoris.",
     brandBadgeTitle: "ANKA",
@@ -393,10 +393,14 @@ export const initialSeedData: SiteDatabase = {
       period: "Panduan Material",
       rewardTarget: "Insulasi Bangunan & Gudang",
       departure: "Tim Teknis ANKA",
+      authorId: "auth-1",
+      status: "Published",
+      readTime: "3 menit",
+      tags: ["Insulasi Atap", "Bubble Foil", "Woven Foil"],
       summary:
         "Kenali perbedaan struktur, daya tahan tarik, serta efisiensi peredam panas antara MEGA Bubble Foil dan MEGA Woven Foil untuk bangunan industri maupun hunian.",
       content:
-        "Memilih lapisan insulasi atap yang tepat sangat menentukan kenyamanan suhu ruangan sekaligus efisiensi pendingin udara.\n\n1. MEGA Bubble Foil:\nMemiliki lapisan gelembung udara di antara aluminium foil yang efektif memantulkan radiasi panas matahari sekaligus meredam suara hujan.\n\n2. MEGA Woven Foil:\nDilengkapi anyaman serat penguat (woven) sehingga memiliki kekuatan tarik tinggi dan tidak mudah robek saat pemasangan di bentang atap gudang atau pabrik yang lebar.\n\nKonsultasikan kebutuhan proyek Anda dengan tim sales Anka Aneka Aksesoris untuk mendapatkan rekomendasi spesifikasi yang paling efisien.",
+        "Memilih lapisan insulasi atap yang tepat sangat menentukan kenyamanan suhu ruangan sekaligus efisiensi pendingin udara.\n\n## 1. MEGA Bubble Foil\nMemiliki lapisan gelembung udara di antara aluminium foil yang efektif memantulkan radiasi panas matahari sekaligus meredam suara hujan.\n\n## 2. MEGA Woven Foil\nDilengkapi anyaman serat penguat (woven) sehingga memiliki kekuatan tarik tinggi dan tidak mudah robek saat pemasangan di bentang atap gudang atau pabrik yang lebar.\n\n> Tips Proyek: Konsultasikan kebutuhan proyek Anda dengan tim sales Anka Aneka Aksesoris untuk mendapatkan rekomendasi spesifikasi yang paling efisien.",
       imageUrl: "/images/event-chengdu.svg",
       featured: true,
       active: true,
@@ -409,10 +413,14 @@ export const initialSeedData: SiteDatabase = {
       period: "Tips Aplikasi",
       rewardTarget: "Finishing Kaca, Aluminium & ACP",
       departure: "Tim Teknis ANKA",
+      authorId: "auth-1",
+      status: "Published",
+      readTime: "3 menit",
+      tags: ["Silicone Sealant", "Acetic", "Neutral"],
       summary:
         "Kapan harus memakai silicone sealant tipe acetoxy dan kapan wajib menggunakan tipe neutral seperti MEGA Shield Neutral agar tidak korosif pada logam dan ACP?",
       content:
-        "Pemilihan tipe silicone sealant berpengaruh langsung pada daya rekat dan keawetan sambungan material bangunan.\n\n1. Silicone Sealant Tipe Asam:\nCepat kering dan sangat kuat untuk aplikasi kaca ke kaca atau permukaan non-logam.\n\n2. MEGA Shield Silicone Sealant - Neutral:\nBebas bau asam menyengat dan tidak menyebabkan korosi pada aluminium, besi galvanis, cermin, maupun panel ACP.\n\nPastikan permukaan bersih dan kering sebelum aplikasi untuk hasil perekatan maksimal.",
+        "Pemilihan tipe silicone sealant berpengaruh langsung pada daya rekat dan keawetan sambungan material bangunan.\n\n## 1. Silicone Sealant Tipe Asam (Acetic)\nCepat kering dan sangat kuat untuk aplikasi kaca ke kaca atau permukaan non-logam.\n\n## 2. MEGA Shield Silicone Sealant - Neutral\nBebas bau asam menyengat dan tidak menyebabkan korosi pada aluminium, besi galvanis, cermin, maupun panel ACP.\n\n> Catatan Aplikasi: Pastikan permukaan bersih dan kering sebelum aplikasi untuk hasil perekatan maksimal.",
       imageUrl: "/images/event-rusia.svg",
       featured: true,
       active: true,
@@ -538,6 +546,31 @@ export const initialSeedData: SiteDatabase = {
       status: "Baru",
       adminNote: "",
       createdAt: "2026-12-26T10:15:00Z",
+    },
+  ],
+  authors: [
+    {
+      id: "auth-1",
+      name: "Tim Teknis ANKA",
+      slug: "tim-teknis-anka",
+      email: "penulis@anka-aksesoris.co.id",
+      passwordHash: hashPassword("penulis123"),
+      roleTitle: "Technical Specialist & Material Advisor",
+      bio: "Tim teknis resmi Anka Aneka Aksesoris yang berpengalaman dalam spesifikasi material insulasi atap, aplikasi silicone sealant konstruksi, serta pemilihan perkakas dan abrasif industri.",
+      avatarUrl: "/uploads/anka/anka-logo-dark.png",
+      expertise: [
+        "Insulasi Termal",
+        "Silicone Sealant",
+        "Abrasif & Batu Gerinda",
+        "Perkakas Konstruksi",
+      ],
+      socials: {
+        instagram: "https://instagram.com",
+        linkedin: "https://linkedin.com",
+        website: "/",
+      },
+      active: true,
+      createdAt: "2026-12-01T08:00:00Z",
     },
   ],
   admin: {

@@ -15,7 +15,7 @@ export default async function EventDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const db = readDb();
+  const db = await readDb();
   const evt = db.events.find((e) => e.slug === slug && e.active);
   if (!evt) notFound();
 
