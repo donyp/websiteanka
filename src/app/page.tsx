@@ -86,7 +86,7 @@ export default async function HomePage() {
       <Navbar settings={settings} transparentOnTop />
 
       {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden bg-[#3d3b6b] text-white pt-18 pb-16 sm:pt-20 sm:pb-20 px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden bg-[#3d3b6b] text-white pt-18 pb-20 sm:pt-20 sm:pb-28 px-4 sm:px-6 lg:px-8">
         <div className="relative max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left */}
           <div className="lg:col-span-6 space-y-4 lg:pt-2">
@@ -144,19 +144,19 @@ export default async function HomePage() {
           </div>
         </div>
 
-        {/* Curved bottom yellow & white wave */}
+        {/* Curved bottom flowing wave */}
         <div className="absolute inset-x-0 bottom-0 pointer-events-none leading-none">
           <svg
-            viewBox="0 0 1440 70"
-            className="w-full h-10 sm:h-14"
+            viewBox="0 0 1440 120"
+            className="w-full h-16 sm:h-24"
             preserveAspectRatio="none"
           >
             <path
-              d="M0,36 C360,72 1080,0 1440,36 L1440,70 L0,70 Z"
+              d="M0,32 C240,104 480,-8 720,48 C960,104 1200,8 1440,56 L1440,120 L0,120 Z"
               fill="rgba(255,255,255,0.22)"
             />
             <path
-              d="M0,44 C360,78 1080,8 1440,44 L1440,70 L0,70 Z"
+              d="M0,56 C240,118 480,10 720,64 C960,118 1200,22 1440,72 L1440,120 L0,120 Z"
               fill="#FFFFFF"
             />
           </svg>
