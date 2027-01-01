@@ -58,24 +58,18 @@ export function HeroCarousel({ articles }: { articles: HeroArticleSlide[] }) {
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-[#191733]/95 via-[#191733]/45 to-transparent"
               />
-              <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 space-y-2.5">
-                {article.category && (
-                  <span className="inline-block px-3 py-1 rounded-full bg-brand-yellow text-[#3d3b6b] text-[11px] font-extrabold uppercase tracking-wider">
-                    {article.category}
-                  </span>
-                )}
+              {article.category && (
+                <span className="absolute top-4 left-4 sm:top-5 sm:left-5 px-3 py-1 rounded-full bg-brand-yellow text-[#3d3b6b] text-[11px] font-extrabold uppercase tracking-wider shadow-sm">
+                  {article.category}
+                </span>
+              )}
+              <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 space-y-2">
                 <h2 className="font-display text-lg sm:text-xl lg:text-[22px] font-extrabold text-white leading-snug line-clamp-2 group-hover:text-brand-yellow transition-colors">
                   {article.title}
                 </h2>
-                <div className="flex flex-wrap items-center gap-2 text-xs text-white/85">
-                  <span className="font-semibold text-white">
-                    {article.authorName}
-                  </span>
-                  <span>·</span>
-                  <span className="inline-flex items-center gap-1">
-                    <Calendar className="w-3 h-3" aria-hidden="true" />
-                    <span>{article.dateLabel}</span>
-                  </span>
+                <div className="flex items-center gap-1.5 text-xs text-white/85">
+                  <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{article.dateLabel}</span>
                 </div>
               </div>
             </Link>
