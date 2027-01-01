@@ -113,7 +113,7 @@ export function ParallaxArticleHero({
           {title}
         </h1>
 
-        <div className="inline-flex flex-wrap items-center gap-4 sm:gap-5 text-xs sm:text-sm text-white/90 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-2.5">
+        <div className="inline-flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-white/90 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-2.5">
           {author ? (
             <Link
               href={`/authors/${author.slug}`}
@@ -133,7 +133,7 @@ export function ParallaxArticleHero({
             </span>
           )}
 
-          <span className="text-white/30">|</span>
+          <span className="hidden sm:inline text-white/30">|</span>
 
           <span className="inline-flex items-center gap-1.5 text-white/85">
             <Calendar className="w-4 h-4 text-[#FFD400]" aria-hidden="true" />
@@ -142,7 +142,7 @@ export function ParallaxArticleHero({
 
           {readTime && (
             <>
-              <span className="text-white/30">|</span>
+              <span className="hidden sm:inline text-white/30">|</span>
               <span className="inline-flex items-center gap-1.5 text-white/85">
                 <Clock className="w-4 h-4 text-[#FFD400]" aria-hidden="true" />
                 <span>{readTime}</span>
