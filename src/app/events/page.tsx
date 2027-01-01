@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import Link from "next/link";
 import { ArrowRight, Calendar, Gift } from "lucide-react";
 import { readDb } from "@/lib/db";
@@ -47,7 +47,7 @@ export default async function EventsPage() {
                         {evt.dateLabel}
                       </span>
                       {evt.period && (
-                        <span className="px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-700 font-semibold">
+                        <span className="px-2.5 py-0.5 rounded-md bg-[#3d3b6b]/8 text-[#3d3b6b] font-semibold">
                           {evt.period}
                         </span>
                       )}

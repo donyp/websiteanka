@@ -36,15 +36,15 @@ export async function generateMetadata(): Promise<Metadata> {
 function HighlightIcon({ icon }: { icon: string }) {
   switch (icon) {
     case "truck":
-      return <Truck className="w-5 h-5 text-brand-yellow shrink-0" />;
+      return <Truck className="w-5 h-5 text-white shrink-0" />;
     case "headphones":
-      return <Headphones className="w-5 h-5 text-brand-yellow shrink-0" />;
+      return <Headphones className="w-5 h-5 text-white shrink-0" />;
     case "award":
-      return <Award className="w-5 h-5 text-brand-yellow shrink-0" />;
+      return <Award className="w-5 h-5 text-white shrink-0" />;
     case "zap":
-      return <Zap className="w-5 h-5 text-brand-yellow shrink-0" />;
+      return <Zap className="w-5 h-5 text-white shrink-0" />;
     default:
-      return <ShieldCheck className="w-5 h-5 text-brand-yellow shrink-0" />;
+      return <ShieldCheck className="w-5 h-5 text-white shrink-0" />;
   }
 }
 
@@ -90,7 +90,7 @@ export default async function HomePage() {
         <div className="relative max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left */}
           <div className="lg:col-span-6 space-y-4 lg:pt-2">
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-brand-yellow leading-[1.03] uppercase">
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.03] uppercase">
               {hero.heading}
             </h1>
 
@@ -101,7 +101,7 @@ export default async function HomePage() {
             <div className="flex flex-wrap items-center gap-3.5 pt-1">
               <Link
                 href={hero.primaryCtaHref || "/catalog"}
-                className="group inline-flex items-center gap-2 bg-brand-yellow hover:brightness-95 hover:-translate-y-0.5 active:translate-y-0 text-[#3d3b6b] font-extrabold text-sm px-6 py-3.5 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200"
+                className="group inline-flex items-center gap-2 bg-white hover:bg-slate-100 hover:-translate-y-0.5 active:translate-y-0 text-[#3d3b6b] font-extrabold text-sm px-6 py-3.5 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200"
               >
                 <span>{hero.primaryCtaText}</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
@@ -153,7 +153,7 @@ export default async function HomePage() {
           >
             <path
               d="M0,36 C360,72 1080,0 1440,36 L1440,70 L0,70 Z"
-              fill="#FFD400"
+              fill="rgba(255,255,255,0.22)"
             />
             <path
               d="M0,44 C360,78 1080,8 1440,44 L1440,70 L0,70 Z"
@@ -202,8 +202,8 @@ export default async function HomePage() {
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           {/* Left */}
           <ScrollReveal variant="left" className="lg:col-span-7 space-y-5">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-[11px] font-bold uppercase tracking-widest text-brand-navy">
-              <span className="w-2 h-2 rounded-full bg-brand-yellow" />
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-[11px] font-bold uppercase tracking-widest text-[#3d3b6b]">
+              <span className="w-2 h-2 rounded-full bg-[#3d3b6b]" />
               {about.eyebrow}
             </span>
 
@@ -266,13 +266,7 @@ export default async function HomePage() {
                   key={st.id}
                   className="rounded-2xl bg-white border border-slate-200/80 p-6 shadow-xs"
                 >
-                  <div
-                    className={`w-10 h-10 rounded-xl flex items-center justify-center mb-4 ${
-                      st.accent === "yellow"
-                        ? "bg-amber-50 text-amber-500"
-                        : "bg-slate-100 text-[#3d3b6b]"
-                    }`}
-                  >
+                  <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-4 bg-[#3d3b6b]/8 text-[#3d3b6b]">
                     {idx === 0 ? (
                       <Package className="w-5 h-5" />
                     ) : (
@@ -289,8 +283,8 @@ export default async function HomePage() {
               ))}
             </div>
 
-            <div className="rounded-2xl bg-brand-navy text-white p-6 sm:p-7 shadow-lg flex items-start gap-4">
-              <div className="w-12 h-12 rounded-xl bg-brand-yellow text-[#3d3b6b] flex items-center justify-center shrink-0">
+            <div className="rounded-2xl bg-[#3d3b6b] text-white p-6 sm:p-7 shadow-lg flex items-start gap-4">
+              <div className="w-12 h-12 rounded-xl bg-white text-[#3d3b6b] flex items-center justify-center shrink-0">
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <div>
@@ -358,7 +352,7 @@ export default async function HomePage() {
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-2.5">
                         {cat && (
-                          <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-amber-100/90 text-[#3d3b6b]">
+                          <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-[#3d3b6b]/8 text-[#3d3b6b]">
                             {cat.name}
                           </span>
                         )}
@@ -398,8 +392,8 @@ export default async function HomePage() {
         <div className="max-w-7xl mx-auto">
           <ScrollReveal variant="clip" className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-yellow mb-2">
-                <span className="w-2 h-2 rounded-full bg-brand-yellow" />
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white/75 mb-2">
+                <span className="w-2 h-2 rounded-full bg-white" />
                 <span>ARTIKEL TERBARU</span>
               </div>
               <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight">
@@ -408,7 +402,7 @@ export default async function HomePage() {
             </div>
             <Link
               href="/articles"
-              className="inline-flex items-center gap-2 text-sm font-bold text-brand-yellow hover:underline"
+              className="inline-flex items-center gap-2 text-sm font-bold text-white hover:underline"
             >
               <span>Lihat semua</span>
               <ArrowRight className="w-4 h-4" />
@@ -423,7 +417,7 @@ export default async function HomePage() {
                 <ScrollReveal key={art.id} delay={idx * 100} className="flex">
                   <Link
                     href={`/articles/${art.slug}`}
-                    className="w-full group rounded-xl bg-white/10 backdrop-blur-md border border-white/15 hover:border-brand-yellow/60 text-white overflow-hidden shadow-lg hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-300 flex flex-col"
+                    className="w-full group rounded-xl bg-white/10 backdrop-blur-md border border-white/15 hover:border-white/55 text-white overflow-hidden shadow-lg hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-300 flex flex-col"
                   >
                     <div className="relative aspect-[16/10] bg-slate-900 overflow-hidden">
                       <img
@@ -432,12 +426,12 @@ export default async function HomePage() {
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
-                      <span className="absolute bottom-3 left-4 text-[11px] font-extrabold uppercase tracking-wider text-white border-b-2 border-red-500 pb-0.5">
+                      <span className="absolute bottom-3 left-4 text-[11px] font-extrabold uppercase tracking-wider text-white border-b-2 border-white pb-0.5">
                         {art.period || "ARTIKEL"}
                       </span>
                     </div>
                     <div className="p-5 flex-1 flex flex-col justify-between gap-4">
-                      <h3 className="font-display text-lg sm:text-xl font-extrabold text-white group-hover:text-brand-yellow transition-colors leading-snug line-clamp-3">
+                      <h3 className="font-display text-lg sm:text-xl font-extrabold text-white group-hover:underline decoration-white decoration-2 underline-offset-4 transition-colors leading-snug line-clamp-3">
                         {art.title}
                       </h3>
                       <div className="space-y-1.5 text-xs text-white/75">

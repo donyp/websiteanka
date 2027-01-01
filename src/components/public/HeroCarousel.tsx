@@ -59,12 +59,12 @@ export function HeroCarousel({ articles }: { articles: HeroArticleSlide[] }) {
                 className="absolute inset-0 bg-gradient-to-t from-[#191733]/95 via-[#191733]/45 to-transparent"
               />
               {article.category && (
-                <span className="absolute top-4 left-4 sm:top-5 sm:left-5 px-3 py-1 rounded-full bg-brand-yellow text-[#3d3b6b] text-[11px] font-extrabold uppercase tracking-wider shadow-sm">
+                <span className="absolute top-4 left-4 sm:top-5 sm:left-5 px-3 py-1 rounded-full bg-white text-[#3d3b6b] text-[11px] font-extrabold uppercase tracking-wider shadow-sm">
                   {article.category}
                 </span>
               )}
               <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 space-y-2">
-                <h2 className="font-display text-lg sm:text-xl lg:text-[22px] font-extrabold text-white leading-snug line-clamp-2 group-hover:text-brand-yellow group-hover:underline decoration-brand-yellow decoration-2 underline-offset-4 transition-colors">
+                <h2 className="font-display text-lg sm:text-xl lg:text-[22px] font-extrabold text-white leading-snug line-clamp-2 group-hover:underline decoration-white decoration-2 underline-offset-4 transition-colors">
                   {article.title}
                 </h2>
                 <div className="flex items-center gap-1.5 text-xs text-white/85">
@@ -90,7 +90,7 @@ export function HeroCarousel({ articles }: { articles: HeroArticleSlide[] }) {
               <span
                 className={`block h-2.5 rounded-full transition-all ${
                   idx === activeIndex
-                    ? "w-7 bg-brand-yellow"
+                    ? "w-7 bg-white"
                     : "w-2.5 bg-white/40 hover:bg-white/70"
                 }`}
               />

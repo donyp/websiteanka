@@ -263,7 +263,7 @@ export function ProductDetailClient({
           <div className="pt-2 flex flex-wrap gap-3">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 bg-brand-yellow hover:brightness-95 text-[#001259] font-extrabold text-sm px-6 py-3.5 rounded-xl shadow-sm transition-all"
+              className="inline-flex items-center gap-2 bg-[#3d3b6b] hover:brightness-95 text-[#001259] font-extrabold text-sm px-6 py-3.5 rounded-xl shadow-sm transition-all"
             >
               <Phone className="w-4 h-4" />
               <span>Hubungi Kami</span>

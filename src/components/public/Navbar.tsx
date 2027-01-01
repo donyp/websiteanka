@@ -147,11 +147,11 @@ export function Navbar({
                 className={`relative py-1 text-sm font-medium whitespace-nowrap transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:rounded-full after:transition-all after:duration-300 ${
                   active
                     ? isTransparent
-                      ? "text-brand-yellow font-semibold after:w-full after:bg-brand-yellow"
-                      : "text-brand-navy font-semibold after:w-full after:bg-brand-navy"
+                      ? "text-white font-semibold after:w-full after:bg-white"
+                      : "text-[#3d3b6b] font-semibold after:w-full after:bg-[#3d3b6b]"
                     : isTransparent
-                      ? "text-white/90 hover:text-brand-yellow after:w-0 hover:after:w-full after:bg-brand-yellow"
-                      : "text-slate-600 hover:text-brand-navy after:w-0 hover:after:w-full after:bg-brand-navy"
+                      ? "text-white/85 hover:text-white after:w-0 hover:after:w-full after:bg-white"
+                      : "text-slate-600 hover:text-[#3d3b6b] after:w-0 hover:after:w-full after:bg-[#3d3b6b]"
                 }`}
               >
                 {item.label}
@@ -161,22 +161,18 @@ export function Navbar({
         </nav>
 
         <div className="hidden lg:flex items-center gap-3 shrink-0">
-          {/* Modern Stroke Searchbar */}
+          {/* Modern White Stroke Searchbar */}
           <form
             onSubmit={handleSearchSubmit}
             role="search"
-            className={`group flex items-center gap-2 rounded-lg border-[1.5px] px-3.5 py-2 w-44 xl:w-56 transition-all duration-200 ${
+            className={`group flex items-center gap-2 rounded-lg border-[1.5px] bg-white px-3.5 py-2 w-44 xl:w-56 text-[#3d3b6b] transition-all duration-200 ${
               isTransparent
-                ? "border-white/40 bg-transparent text-white hover:border-white/75 focus-within:border-white focus-within:bg-white/10 focus-within:ring-2 focus-within:ring-white/25"
-                : "border-[#3d3b6b]/30 bg-transparent text-[#3d3b6b] hover:border-[#3d3b6b]/65 focus-within:border-[#3d3b6b] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#3d3b6b]/15"
+                ? "border-white shadow-sm focus-within:ring-2 focus-within:ring-white/40"
+                : "border-[#3d3b6b]/30 hover:border-[#3d3b6b]/70 focus-within:border-[#3d3b6b] focus-within:ring-2 focus-within:ring-[#3d3b6b]/15"
             }`}
           >
             <Search
-              className={`w-4 h-4 shrink-0 transition-colors ${
-                isTransparent
-                  ? "text-white/75 group-focus-within:text-white"
-                  : "text-[#3d3b6b]/60 group-focus-within:text-[#3d3b6b]"
-              }`}
+              className="w-4 h-4 shrink-0 text-[#3d3b6b]/70 group-focus-within:text-[#3d3b6b] transition-colors"
               aria-hidden="true"
             />
             <input
@@ -185,22 +181,14 @@ export function Navbar({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari produk..."
               aria-label="Cari produk"
-              className={`w-full bg-transparent text-xs sm:text-sm font-medium focus:outline-none ${
-                isTransparent
-                  ? "text-white placeholder:text-white/65"
-                  : "text-[#3d3b6b] placeholder:text-[#3d3b6b]/45"
-              }`}
+              className="w-full bg-transparent text-xs sm:text-sm font-medium text-[#3d3b6b] placeholder:text-[#3d3b6b]/50 focus:outline-none"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
                 aria-label="Hapus pencarian"
-                className={`p-0.5 rounded-md transition-colors ${
-                  isTransparent
-                    ? "text-white/70 hover:text-white"
-                    : "text-[#3d3b6b]/55 hover:text-[#3d3b6b]"
-                }`}
+                className="p-0.5 rounded-md text-[#3d3b6b]/60 hover:text-[#3d3b6b] transition-colors"
               >
                 <X className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
@@ -209,7 +197,11 @@ export function Navbar({
 
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 bg-brand-yellow hover:brightness-95 hover:-translate-y-0.5 active:translate-y-0 text-[#3d3b6b] font-bold text-sm px-4 xl:px-5 py-2.5 rounded-lg shadow-sm hover:shadow-md transition-all duration-200 whitespace-nowrap"
+            className={`inline-flex items-center gap-2 font-bold text-sm px-4 xl:px-5 py-2.5 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 whitespace-nowrap ${
+              isTransparent
+                ? "bg-white text-[#3d3b6b] hover:bg-slate-100"
+                : "bg-[#3d3b6b] text-white hover:bg-[#32305a]"
+            }`}
           >
             <Phone className="w-4 h-4" aria-hidden="true" />
             <span>Hubungi Kami</span>
@@ -283,7 +275,7 @@ export function Navbar({
             <Link
               href="/contact"
               onClick={() => setMobileOpen(false)}
-              className="w-full inline-flex items-center justify-center gap-2 bg-brand-yellow text-[#3d3b6b] font-bold text-sm px-5 py-3 rounded-lg"
+              className="w-full inline-flex items-center justify-center gap-2 bg-[#3d3b6b] text-white font-bold text-sm px-5 py-3 rounded-lg"
             >
               <Phone className="w-4 h-4" />
               <span>Hubungi Kami</span>

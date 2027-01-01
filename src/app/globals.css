@@ -4,7 +4,7 @@
   --brand-navy: #3d3b6b;
   --brand-navy-mid: #32305a;
   --brand-navy-light: #4d4a84;
-  --brand-yellow: #ffd400;
+  --brand-yellow: #ffffff;
   --font-display: var(--font-barlow), sans-serif;
   --font-body: var(--font-jakarta), sans-serif;
 }
@@ -56,7 +56,7 @@ body {
   }
 
   :focus-visible {
-    outline: 2px solid #ffd400;
+    outline: 2px solid #3d3b6b;
     outline-offset: 2px;
   }
 }

@@ -86,7 +86,7 @@ export default async function AuthorProfilePage({
                   {author.expertise.map((exp) => (
                     <span
                       key={exp}
-                      className="px-3 py-1 rounded-full bg-amber-100/90 text-[#3d3b6b] text-xs font-bold"
+                      className="px-3 py-1 rounded-full bg-[#3d3b6b]/8 text-[#3d3b6b] text-xs font-bold"
                     >
                       {exp}
                     </span>

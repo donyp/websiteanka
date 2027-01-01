@@ -58,7 +58,7 @@ export default async function VideoTutorialDetailPage({
               href={tut.videoUrl}
               target="_blank"
               rel="noreferrer"
-              className="w-16 h-16 rounded-full bg-brand-yellow text-[#001259] flex items-center justify-center shadow-xl hover:scale-105 transition-transform"
+              className="w-16 h-16 rounded-full bg-[#3d3b6b] text-[#001259] flex items-center justify-center shadow-xl hover:scale-105 transition-transform"
             >
               <Play className="w-7 h-7 fill-current ml-1" />
             </a>

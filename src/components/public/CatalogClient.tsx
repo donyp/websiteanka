@@ -275,7 +275,7 @@ export function CatalogClient({
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-2.5">
                       {cat && (
-                        <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-amber-100/90 text-[#3d3b6b]">
+                        <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-[#3d3b6b]/8 text-[#3d3b6b]">
                           {cat.name}
                         </span>
                       )}

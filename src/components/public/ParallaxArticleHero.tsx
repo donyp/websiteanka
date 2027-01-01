@@ -89,20 +89,20 @@ export function ParallaxArticleHero({
       {/* Left-Aligned ANKA Editorial Content */}
       <div className="relative z-10 max-w-6xl w-full mx-auto space-y-5">
         <div className="flex flex-wrap items-center gap-2.5 text-xs text-white/75">
-          <Link href="/" className="hover:text-[#FFD400] transition-colors">
+          <Link href="/" className="hover:text-white transition-colors">
             Beranda
           </Link>
           <span>/</span>
           <Link
             href="/articles"
-            className="hover:text-[#FFD400] transition-colors"
+            className="hover:text-white transition-colors"
           >
             Artikel
           </Link>
           {category && (
             <>
               <span>/</span>
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#FFD400] text-[#3d3b6b] font-extrabold uppercase tracking-wider text-[11px]">
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-white text-[#3d3b6b] font-extrabold uppercase tracking-wider text-[11px]">
                 {category}
               </span>
             </>
@@ -117,7 +117,7 @@ export function ParallaxArticleHero({
           {author ? (
             <Link
               href={`/authors/${author.slug}`}
-              className="inline-flex items-center gap-2.5 font-semibold hover:text-[#FFD400] transition-colors"
+              className="inline-flex items-center gap-2.5 font-semibold hover:text-white transition-colors"
             >
               <img
                 src={author.avatarUrl || "/uploads/anka/anka-logo-dark.png"}
@@ -128,7 +128,7 @@ export function ParallaxArticleHero({
             </Link>
           ) : (
             <span className="inline-flex items-center gap-1.5 font-semibold">
-              <User className="w-4 h-4 text-[#FFD400]" aria-hidden="true" />
+              <User className="w-4 h-4 text-white" aria-hidden="true" />
               <span>{authorName}</span>
             </span>
           )}
@@ -136,7 +136,7 @@ export function ParallaxArticleHero({
           <span className="hidden sm:inline text-white/30">|</span>
 
           <span className="inline-flex items-center gap-1.5 text-white/85">
-            <Calendar className="w-4 h-4 text-[#FFD400]" aria-hidden="true" />
+            <Calendar className="w-4 h-4 text-white" aria-hidden="true" />
             <span>{dateLabel}</span>
           </span>
 
@@ -144,7 +144,7 @@ export function ParallaxArticleHero({
             <>
               <span className="hidden sm:inline text-white/30">|</span>
               <span className="inline-flex items-center gap-1.5 text-white/85">
-                <Clock className="w-4 h-4 text-[#FFD400]" aria-hidden="true" />
+                <Clock className="w-4 h-4 text-white" aria-hidden="true" />
                 <span>{readTime}</span>
               </span>
             </>

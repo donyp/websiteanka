@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Play } from "lucide-react";
@@ -46,7 +46,7 @@ export default async function VideoTutorialsPage() {
                     className="w-full h-full object-cover opacity-90 transition-transform duration-300 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-black/25 flex items-center justify-center">
-                    <span className="w-12 h-12 rounded-full bg-brand-yellow text-[#001259] flex items-center justify-center shadow-lg transition-transform group-hover:scale-110">
+                    <span className="w-12 h-12 rounded-full bg-[#3d3b6b] text-[#001259] flex items-center justify-center shadow-lg transition-transform group-hover:scale-110">
                       <Play className="w-5 h-5 fill-current ml-0.5" />
                     </span>
                   </div>

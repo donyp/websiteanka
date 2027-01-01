@@ -130,7 +130,7 @@ export default async function ArticleDetailPage({
             {/* ANKA Author Profile Card */}
             {author && (
               <ScrollReveal>
-                <div className="rounded-2xl bg-gradient-to-br from-[#3d3b6b]/[0.04] via-white to-[#FFD400]/[0.08] border border-[#3d3b6b]/15 p-6 flex flex-col sm:flex-row items-start gap-5">
+                <div className="rounded-2xl bg-gradient-to-br from-[#3d3b6b]/[0.04] via-white to-[#3d3b6b]/[0.06] border border-[#3d3b6b]/15 p-6 flex flex-col sm:flex-row items-start gap-5">
                   <img
                     src={
                       author.avatarUrl || "/uploads/anka/anka-logo-dark.png"
@@ -155,7 +155,7 @@ export default async function ArticleDetailPage({
                       </div>
                       <Link
                         href={`/authors/${author.slug}`}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#3d3b6b] text-white hover:bg-[#FFD400] hover:text-[#3d3b6b] text-xs font-bold transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#3d3b6b] text-white border border-[#3d3b6b] hover:bg-white hover:text-[#3d3b6b] text-xs font-bold transition-colors"
                       >
                         <span>Profil Penulis</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -262,7 +262,7 @@ export default async function ArticleDetailPage({
           <aside className="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
             {/* ANKA Project Consultation Card */}
             <div className="rounded-3xl bg-[#3d3b6b] text-white p-6 space-y-4 shadow-[0_14px_35px_rgba(61,59,107,0.18)]">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFD400] text-[#3d3b6b] text-[11px] font-extrabold uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-[#3d3b6b] text-[11px] font-extrabold uppercase tracking-wider">
                 <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Konsultasi Proyek</span>
               </div>
@@ -276,7 +276,7 @@ export default async function ArticleDetailPage({
               <div className="flex flex-col sm:flex-row lg:flex-col gap-2.5 pt-1">
                 <Link
                   href="/catalog"
-                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#FFD400] hover:brightness-95 text-[#3d3b6b] text-xs font-extrabold transition-all"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-[#3d3b6b] text-xs font-extrabold transition-all"
                 >
                   <Package className="w-4 h-4" aria-hidden="true" />
                   <span>Jelajahi Katalog Produk</span>
@@ -418,7 +418,7 @@ export default async function ArticleDetailPage({
                           alt={item.title}
                           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         />
-                        <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#FFD400] text-[#3d3b6b] text-[10px] font-extrabold uppercase tracking-wider shadow-xs">
+                        <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white text-[#3d3b6b] text-[10px] font-extrabold uppercase tracking-wider shadow-xs">
                           {item.period || "Artikel"}
                         </span>
                       </div>

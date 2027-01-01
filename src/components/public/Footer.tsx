@@ -17,7 +17,7 @@ export function Footer({
   return (
     <div className="mt-auto">
       {showPreFooter && (
-        <section className="bg-brand-yellow py-14 px-4 sm:px-6 lg:px-8">
+        <section className="bg-[#f4f4fa] border-t border-[#3d3b6b]/10 py-14 px-4 sm:px-6 lg:px-8">
           <ScrollReveal className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
             <div className="max-w-2xl">
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#3d3b6b] tracking-tight">
@@ -29,7 +29,7 @@ export function Footer({
             </div>
             <Link
               href={settings.ctaBannerButtonHref || "/contact"}
-              className="group inline-flex items-center gap-2 bg-brand-navy hover:opacity-95 hover:-translate-y-0.5 active:translate-y-0 text-white font-bold text-sm px-7 py-3.5 rounded-xl shadow-md hover:shadow-xl transition-all duration-200 shrink-0"
+              className="group inline-flex items-center gap-2 bg-[#3d3b6b] hover:bg-[#32305a] hover:-translate-y-0.5 active:translate-y-0 text-white font-bold text-sm px-7 py-3.5 rounded-xl shadow-md hover:shadow-xl transition-all duration-200 shrink-0"
             >
               <span>{settings.ctaBannerButtonText}</span>
               <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
@@ -70,7 +70,7 @@ export function Footer({
 
           {/* Col 2: Navigation */}
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-widest text-brand-yellow mb-4">
+            <h3 className="text-xs font-bold uppercase tracking-widest text-white mb-4">
               NAVIGASI
             </h3>
             <ul className="space-y-2.5 text-sm text-white/85">
@@ -124,7 +124,7 @@ export function Footer({
 
           {/* Col 3: Contact & Social */}
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-widest text-brand-yellow mb-4">
+            <h3 className="text-xs font-bold uppercase tracking-widest text-white mb-4">
               HUBUNGI KAMI
             </h3>
             <ul className="space-y-2.5 text-sm text-white/85 mb-6">
@@ -146,7 +146,7 @@ export function Footer({
               </li>
             </ul>
 
-            <h3 className="text-xs font-bold uppercase tracking-widest text-brand-yellow mb-3">
+            <h3 className="text-xs font-bold uppercase tracking-widest text-white mb-3">
               IKUTI KAMI
             </h3>
             <div className="flex flex-wrap gap-2">
@@ -155,7 +155,7 @@ export function Footer({
                   href={settings.socialLinks.facebook}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-brand-yellow hover:text-[#3d3b6b] hover:-translate-y-0.5 text-xs font-semibold transition-all duration-200"
+                  className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white hover:text-[#3d3b6b] hover:-translate-y-0.5 text-xs font-semibold transition-all duration-200"
                 >
                   Facebook
                 </a>
@@ -165,7 +165,7 @@ export function Footer({
                   href={settings.socialLinks.instagram}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-brand-yellow hover:text-[#3d3b6b] hover:-translate-y-0.5 text-xs font-semibold transition-all duration-200"
+                  className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white hover:text-[#3d3b6b] hover:-translate-y-0.5 text-xs font-semibold transition-all duration-200"
                 >
                   Instagram
                 </a>
@@ -175,7 +175,7 @@ export function Footer({
                   href={settings.socialLinks.youtube}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-brand-yellow hover:text-[#3d3b6b] hover:-translate-y-0.5 text-xs font-semibold transition-all duration-200"
+                  className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white hover:text-[#3d3b6b] hover:-translate-y-0.5 text-xs font-semibold transition-all duration-200"
                 >
                   YouTube
                 </a>
@@ -185,7 +185,7 @@ export function Footer({
                   href={settings.socialLinks.tiktok}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-brand-yellow hover:text-[#3d3b6b] hover:-translate-y-0.5 text-xs font-semibold transition-all duration-200"
+                  className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white hover:text-[#3d3b6b] hover:-translate-y-0.5 text-xs font-semibold transition-all duration-200"
                 >
                   TikTok
                 </a>

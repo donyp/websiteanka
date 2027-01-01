@@ -49,7 +49,7 @@ export function ArticleBody({
 
   const tocElement =
     headings.length > 0 ? (
-      <div className="my-6 rounded-2xl border border-[#3d3b6b]/15 border-l-4 border-l-[#FFD400] bg-[#3d3b6b]/[0.03] p-5 sm:p-6">
+      <div className="my-6 rounded-2xl border border-[#3d3b6b]/15 border-l-4 border-l-[#3d3b6b] bg-[#3d3b6b]/[0.03] p-5 sm:p-6">
         <div className="flex items-center justify-between gap-2 mb-4">
           <div className="font-display text-base sm:text-lg font-extrabold text-[#3d3b6b]">
             Ringkasan Isi Artikel
@@ -65,7 +65,7 @@ export function ArticleBody({
               href={`#${h.id}`}
               className="group flex items-center gap-3 rounded-xl bg-white border border-slate-200/80 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-slate-700 hover:border-[#3d3b6b]/30 hover:text-[#3d3b6b] transition-all"
             >
-              <span className="w-6 h-6 rounded-lg bg-[#3d3b6b]/10 text-[#3d3b6b] group-hover:bg-[#FFD400] text-[11px] font-extrabold inline-flex items-center justify-center shrink-0 transition-colors">
+              <span className="w-6 h-6 rounded-lg bg-[#3d3b6b]/10 text-[#3d3b6b] group-hover:bg-[#3d3b6b] group-hover:text-white text-[11px] font-extrabold inline-flex items-center justify-center shrink-0 transition-colors">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className="leading-snug line-clamp-2">{h.text}</span>
@@ -107,7 +107,7 @@ export function ArticleBody({
               key={idx}
               className="my-6 py-4 px-5 rounded-2xl bg-[#3d3b6b]/[0.04] border-l-4 border-[#3d3b6b] space-y-2"
             >
-              <span className="w-8 h-8 rounded-full bg-[#FFD400] text-[#3d3b6b] inline-flex items-center justify-center">
+              <span className="w-8 h-8 rounded-full bg-white text-[#3d3b6b] inline-flex items-center justify-center">
                 <Quote className="w-4 h-4" aria-hidden="true" />
               </span>
               <p className="font-display text-base sm:text-lg font-bold text-[#3d3b6b] leading-relaxed">

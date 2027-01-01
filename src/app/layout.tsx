@@ -99,7 +99,7 @@ export default async function RootLayout({
       style={
         {
           "--brand-navy": db.settings.primaryNavy || "#3d3b6b",
-          "--brand-yellow": db.settings.accentYellow || "#FFD400",
+          "--brand-yellow": "#ffffff",
         } as React.CSSProperties
       }
     >
