@@ -86,7 +86,7 @@ export default async function HomePage() {
       <Navbar settings={settings} transparentOnTop />
 
       {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden bg-[#3d3b6b] text-white pt-18 pb-20 sm:pt-20 sm:pb-28 px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden bg-[#3d3b6b] text-white pt-18 pb-28 sm:pt-20 sm:pb-36 px-4 sm:px-6 lg:px-8">
         <div className="relative max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left */}
           <div className="lg:col-span-6 space-y-4 lg:pt-2">
