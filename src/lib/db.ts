@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { cache } from "react";
 import { initialSeedData } from "./seed";
 import { SiteDatabase } from "./types";
 import {
@@ -11,6 +12,12 @@ import {
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const DB_FILE = path.join(DATA_DIR, "db.json");
+const CACHE_TTL_MS = 30_000;
+
+const globalForDb = globalThis as unknown as {
+  __ankaDbCache?: { data: SiteDatabase; expiresAt: number } | null;
+  __ankaDbInFlight?: Promise<SiteDatabase> | null;
+};
 
 function normalizeDb(parsed: SiteDatabase): { db: SiteDatabase; changed: boolean } {
   let changed = false;
@@ -48,7 +55,7 @@ function ensureLocalDbFile(): void {
   }
 }
 
-export async function readDb(): Promise<SiteDatabase> {
+async function fetchDbDirect(): Promise<SiteDatabase> {
   if (isSupabaseConfigured()) {
     const supabase = getSupabaseAdmin();
     const { data, error } = await supabase
@@ -90,6 +97,34 @@ export async function readDb(): Promise<SiteDatabase> {
   }
 }
 
+const readDbPerRequest = cache(async (): Promise<SiteDatabase> => {
+  const now = Date.now();
+  const cached = globalForDb.__ankaDbCache;
+  if (cached && cached.expiresAt > now) {
+    return cached.data;
+  }
+
+  if (!globalForDb.__ankaDbInFlight) {
+    globalForDb.__ankaDbInFlight = fetchDbDirect()
+      .then((db) => {
+        globalForDb.__ankaDbCache = {
+          data: db,
+          expiresAt: Date.now() + CACHE_TTL_MS,
+        };
+        return db;
+      })
+      .finally(() => {
+        globalForDb.__ankaDbInFlight = null;
+      });
+  }
+
+  return globalForDb.__ankaDbInFlight;
+});
+
+export async function readDb(): Promise<SiteDatabase> {
+  return readDbPerRequest();
+}
+
 export async function writeDb(data: SiteDatabase): Promise<void> {
   if (isSupabaseConfigured()) {
     const supabase = getSupabaseAdmin();
@@ -104,6 +139,10 @@ export async function writeDb(data: SiteDatabase): Promise<void> {
     if (error) {
       throw new Error(`Gagal menyimpan database Supabase: ${error.message}`);
     }
+    globalForDb.__ankaDbCache = {
+      data,
+      expiresAt: Date.now() + CACHE_TTL_MS,
+    };
     return;
   }
 
@@ -111,12 +150,17 @@ export async function writeDb(data: SiteDatabase): Promise<void> {
   const tmpFile = `${DB_FILE}.tmp`;
   fs.writeFileSync(tmpFile, JSON.stringify(data, null, 2), "utf-8");
   fs.renameSync(tmpFile, DB_FILE);
+  globalForDb.__ankaDbCache = {
+    data,
+    expiresAt: Date.now() + CACHE_TTL_MS,
+  };
 }
 
 export async function updateDb(
   updater: (db: SiteDatabase) => SiteDatabase | void
 ): Promise<SiteDatabase> {
-  const db = await readDb();
+  // Selalu baca kondisi terbaru dari sumber saat melakukan mutasi
+  const db = await fetchDbDirect();
   const maybeNext = updater(db);
   const next = maybeNext ?? db;
   await writeDb(next);
