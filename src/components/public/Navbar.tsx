@@ -229,7 +229,7 @@ export function Navbar({
                 <span>{item.label}</span>
                 <span
                   aria-hidden="true"
-                  className={`absolute left-0 bottom-0 h-[1.5px] rounded-full transition-all duration-300 ${
+                  className={`absolute left-0 bottom-0 h-[2.5px] rounded-full transition-all duration-300 ${
                     active ? "w-full" : "w-0 group-hover:w-full"
                   } ${isTransparent ? "bg-white" : "bg-[#3d3b6b]"}`}
                 />
