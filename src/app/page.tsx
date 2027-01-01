@@ -89,7 +89,7 @@ export default async function HomePage() {
       <section className="relative overflow-hidden bg-[#3d3b6b] text-white pt-18 pb-16 sm:pt-20 sm:pb-20 px-4 sm:px-6 lg:px-8">
         <div className="relative max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left */}
-          <div className="lg:col-span-7 space-y-4 lg:pt-2">
+          <div className="lg:col-span-6 space-y-4 lg:pt-2">
             <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-brand-yellow leading-[1.03] uppercase">
               {hero.heading}
             </h1>
@@ -139,7 +139,7 @@ export default async function HomePage() {
           </div>
 
           {/* Right: 5 Latest Articles Horizontal Carousel */}
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-6">
             <HeroCarousel articles={heroArticleSlides} />
           </div>
         </div>
