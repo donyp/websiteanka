@@ -22,7 +22,6 @@ const NAV_LINKS = [
   { label: "Artikel", href: "/articles" },
   { label: "Video Tutorial", href: "/video-tutorials" },
   { label: "Kontak", href: "/contact" },
-  { label: "Layanan Pelanggan", href: "/customer-service" },
 ];
 
 export function Navbar({
