@@ -37,7 +37,7 @@ export function HeroCarousel({ articles }: { articles: HeroArticleSlide[] }) {
           return (
             <Link
               key={article.id}
-              href={`/articles/${article.slug}`}
+              href={`/${article.slug}`}
               aria-hidden={!isActive}
               tabIndex={isActive ? 0 : -1}
               className={`group absolute inset-0 block transition-opacity duration-700 ease-in-out ${

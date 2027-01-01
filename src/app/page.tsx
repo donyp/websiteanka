@@ -416,7 +416,7 @@ export default async function HomePage() {
               return (
                 <ScrollReveal key={art.id} delay={idx * 100} className="flex">
                   <Link
-                    href={`/articles/${art.slug}`}
+                    href={`/${art.slug}`}
                     className="w-full group rounded-xl bg-white/10 backdrop-blur-md border border-white/15 hover:border-white/55 text-white overflow-hidden shadow-lg hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-300 flex flex-col"
                   >
                     <div className="relative aspect-[16/10] bg-slate-900 overflow-hidden">

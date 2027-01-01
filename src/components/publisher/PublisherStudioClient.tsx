@@ -512,7 +512,7 @@ export function PublisherStudioClient({
 
                       <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
                         <Link
-                          href={`/articles/${art.slug}`}
+                          href={`/${art.slug}`}
                           target="_blank"
                           className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-[#3d3b6b]"
                         >

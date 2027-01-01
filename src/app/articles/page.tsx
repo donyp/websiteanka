@@ -36,7 +36,7 @@ export default async function ArticlesPage() {
             {activeArticles.map((art) => (
               <Link
                 key={art.id}
-                href={`/articles/${art.slug}`}
+                href={`/${art.slug}`}
                 className="group rounded-2xl border border-slate-200 hover:border-[#3d3b6b]/60 bg-white overflow-hidden shadow-xs hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col"
               >
                 <div className="aspect-[16/9] bg-slate-900 overflow-hidden">
