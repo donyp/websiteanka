@@ -62,12 +62,7 @@ export function Navbar({
     const q = searchQuery.trim().toLowerCase();
     if (!q || !productsCache) return [];
     return productsCache
-      .filter(
-        (p) =>
-          p.name.toLowerCase().includes(q) ||
-          p.categoryName.toLowerCase().includes(q) ||
-          p.brandName.toLowerCase().includes(q)
-      )
+      .filter((p) => p.name.toLowerCase().includes(q))
       .slice(0, 6);
   }, [searchQuery, productsCache]);
 
