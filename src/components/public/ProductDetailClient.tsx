@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Phone } from "lucide-react";
+import { ArrowRight, CheckCircle2, Package, Phone } from "lucide-react";
 import { Brand, Category, Product } from "@/lib/types";
 import { ScrollReveal } from "./ScrollReveal";
 
@@ -53,11 +53,18 @@ export function ProductDetailClient({
         {/* Image */}
         <div className="lg:col-span-5 rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-xs">
           <div className="aspect-[4/3] bg-white p-2 flex items-center justify-center">
-            <img
-              src={product.imageUrl}
-              alt={product.name}
-              className="w-full h-full object-contain scale-105"
-            />
+            {product.imageUrl ? (
+              <img
+                src={product.imageUrl}
+                alt={product.name}
+                className="w-full h-full object-contain scale-105"
+              />
+            ) : (
+              <div className="flex flex-col items-center justify-center gap-2 text-slate-300">
+                <Package className="w-12 h-12" aria-hidden="true" />
+                <span className="text-xs font-semibold">Belum ada foto produk</span>
+              </div>
+            )}
           </div>
         </div>
 
@@ -211,11 +218,15 @@ export function ProductDetailClient({
                   className="group rounded-2xl border border-slate-200 hover:border-blue-600 bg-white overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col"
                 >
                   <div className="aspect-[4/3] bg-white p-1 flex items-center justify-center overflow-hidden">
-                    <img
-                      src={item.imageUrl}
-                      alt={item.name}
-                      className="w-full h-full object-contain scale-110 transition-transform duration-300 group-hover:scale-115"
-                    />
+                    {item.imageUrl ? (
+                      <img
+                        src={item.imageUrl}
+                        alt={item.name}
+                        className="w-full h-full object-contain scale-110 transition-transform duration-300 group-hover:scale-115"
+                      />
+                    ) : (
+                      <Package className="w-9 h-9 text-slate-300" aria-hidden="true" />
+                    )}
                   </div>
                   <div className="p-4 flex-1 flex flex-col justify-between">
                     <div>

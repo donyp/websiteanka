@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, FileDown, Search } from "lucide-react";
+import { ArrowRight, FileDown, Package, Search } from "lucide-react";
 import { Brand, Category, PdfCatalogConfig, Product } from "@/lib/types";
 import { BrandLogoTile } from "./BrandMark";
 import { ScrollReveal } from "./ScrollReveal";
@@ -239,11 +239,18 @@ export function CatalogClient({
                 className="group rounded-2xl border border-slate-200 hover:border-[#3d3b6b]/60 bg-white overflow-hidden shadow-xs hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col"
               >
                 <div className="aspect-[4/3] bg-white p-1 flex items-center justify-center overflow-hidden relative">
-                  <img
-                    src={product.imageUrl}
-                    alt={product.name}
-                    className="w-full h-full object-contain scale-110 transition-transform duration-300 group-hover:scale-115"
-                  />
+                  {product.imageUrl ? (
+                    <img
+                      src={product.imageUrl}
+                      alt={product.name}
+                      className="w-full h-full object-contain scale-110 transition-transform duration-300 group-hover:scale-115"
+                    />
+                  ) : (
+                    <div className="flex flex-col items-center justify-center gap-1.5 text-slate-300">
+                      <Package className="w-10 h-10" aria-hidden="true" />
+                      <span className="text-[11px] font-semibold">Belum ada foto</span>
+                    </div>
+                  )}
                   {brand &&
                     (brand.logoUrl ? (
                       <img
