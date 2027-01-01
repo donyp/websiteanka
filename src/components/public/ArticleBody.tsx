@@ -117,6 +117,27 @@ export function ArticleBody({
           );
         }
 
+        const imgMatch = trimmed.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
+        if (imgMatch) {
+          const [, caption, imgSrc] = imgMatch;
+          return (
+            <figure key={idx} className="my-6">
+              <div className="rounded-2xl overflow-hidden border border-slate-200/80 bg-slate-50 shadow-xs">
+                <img
+                  src={imgSrc}
+                  alt={caption || "Gambar artikel"}
+                  className="w-full h-auto object-cover"
+                />
+              </div>
+              {caption && (
+                <figcaption className="mt-2.5 text-center text-xs sm:text-sm text-slate-500 font-medium">
+                  {caption}
+                </figcaption>
+              )}
+            </figure>
+          );
+        }
+
         const lines = trimmed.split("\n");
         if (lines.every((l) => l.trim().startsWith("- "))) {
           return (

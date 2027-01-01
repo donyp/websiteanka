@@ -327,3 +327,66 @@ export function MultiImageUploadInput({
     </div>
   );
 }
+
+export function ArticleImageInserter({
+  onInsert,
+  onClose,
+}: {
+  onInsert: (markdown: string) => void;
+  onClose?: () => void;
+}) {
+  const [imgUrl, setImgUrl] = useState("");
+  const [caption, setCaption] = useState("");
+
+  function handleInsert() {
+    const cleanUrl = imgUrl.trim();
+    if (!cleanUrl) return;
+    const cleanCap = caption.trim().replace(/[\[\]]/g, "");
+    onInsert(`\n\n![${cleanCap}](${cleanUrl})\n\n`);
+    setImgUrl("");
+    setCaption("");
+    onClose?.();
+  }
+
+  return (
+    <div className="rounded-xl border border-[#3d3b6b]/20 bg-[#3d3b6b]/[0.03] p-4 space-y-3">
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-xs font-extrabold uppercase tracking-wider text-[#3d3b6b]">
+          Sisipkan Gambar ke Isi Artikel
+        </span>
+        {onClose && (
+          <button
+            type="button"
+            onClick={onClose}
+            className="text-xs font-semibold text-slate-500 hover:text-slate-800"
+          >
+            Tutup
+          </button>
+        )}
+      </div>
+      <FileUploadInput
+        label="Upload / URL Gambar"
+        value={imgUrl}
+        onChange={setImgUrl}
+        folder="events"
+      />
+      <div className="flex flex-col sm:flex-row gap-2">
+        <input
+          type="text"
+          value={caption}
+          onChange={(e) => setCaption(e.target.value)}
+          placeholder="Caption gambar di bawah foto (opsional, mis. Coil Baja Ringan)"
+          className="flex-1 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm"
+        />
+        <button
+          type="button"
+          disabled={!imgUrl.trim()}
+          onClick={handleInsert}
+          className="px-4 py-2 rounded-xl bg-[#3d3b6b] hover:bg-[#32305a] disabled:opacity-40 text-white text-xs font-bold shrink-0 transition-colors"
+        >
+          Sisipkan Gambar
+        </button>
+      </div>
+    </div>
+  );
+}

@@ -14,6 +14,7 @@ import {
   FileText,
   Heading2,
   Heading3,
+  ImagePlus,
   Italic,
   List,
   ListOrdered,
@@ -28,7 +29,10 @@ import {
 } from "lucide-react";
 import { ArticleStatus, Author, EventItem } from "@/lib/types";
 import { generateId, slugify } from "@/lib/format";
-import { FileUploadInput } from "@/components/admin/AdminShared";
+import {
+  ArticleImageInserter,
+  FileUploadInput,
+} from "@/components/admin/AdminShared";
 import { ArticleBody } from "@/components/public/ArticleBody";
 
 type SafeAuthor = Omit<Author, "passwordHash">;
@@ -57,6 +61,7 @@ export function PublisherStudioClient({
   const [statusFilter, setStatusFilter] = useState<"Semua" | ArticleStatus>("Semua");
   const [editing, setEditing] = useState<EventItem | null>(null);
   const [previewMode, setPreviewMode] = useState<"write" | "split" | "preview">("split");
+  const [showImageInserter, setShowImageInserter] = useState(false);
   const [tagsText, setTagsText] = useState("");
   const contentRef = useRef<HTMLTextAreaElement>(null);
 
@@ -677,7 +682,27 @@ export function PublisherStudioClient({
                     >
                       <Quote className="w-4 h-4" />
                     </button>
+                    <button
+                      type="button"
+                      onClick={() => setShowImageInserter((v) => !v)}
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+                        showImageInserter
+                          ? "bg-[#3d3b6b] text-white"
+                          : "hover:bg-white text-[#3d3b6b]"
+                      }`}
+                      title="Sisipkan Gambar di Posisi Kursor"
+                    >
+                      <ImagePlus className="w-4 h-4" />
+                      <span>Sisipkan Gambar</span>
+                    </button>
                   </div>
+
+                  {showImageInserter && (
+                    <ArticleImageInserter
+                      onClose={() => setShowImageInserter(false)}
+                      onInsert={(md) => insertFormatting(md, "", "")}
+                    />
+                  )}
 
                   {/* Write / Split / Preview Panes */}
                   <div

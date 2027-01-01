@@ -9,7 +9,11 @@ import {
   VideoTutorial,
 } from "@/lib/types";
 import { generateId, slugify } from "@/lib/format";
-import { FileUploadInput, SectionHeader } from "./AdminShared";
+import {
+  ArticleImageInserter,
+  FileUploadInput,
+  SectionHeader,
+} from "./AdminShared";
 
 export function HeroManager({
   hero,
@@ -580,11 +584,17 @@ export function EventsManager({
               className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm"
             />
 
+            <ArticleImageInserter
+              onInsert={(md) =>
+                updateItem(idx, { content: `${evt.content}${md}` })
+              }
+            />
+
             <textarea
               rows={4}
               value={evt.content}
               onChange={(e) => updateItem(idx, { content: e.target.value })}
-              placeholder="Detail lengkap ketentuan event"
+              placeholder="Detail lengkap artikel (gunakan ![Caption](url) untuk gambar di tengah teks)"
               className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm"
             />
           </div>
