@@ -20,6 +20,7 @@ import { ArticleBody } from "@/components/public/ArticleBody";
 import { ParallaxArticleHero } from "@/components/public/ParallaxArticleHero";
 import { ArticleShareButtons } from "@/components/public/ArticleShareButtons";
 import { ScrollReveal } from "@/components/public/ScrollReveal";
+import { SocialIconLinks } from "@/components/public/SocialIcons";
 
 export const revalidate = 60;
 
@@ -167,27 +168,14 @@ export default async function ArticleDetailPage({
                       </p>
                     )}
                     {(author.socials.instagram || author.socials.linkedin) && (
-                      <div className="flex items-center gap-3 pt-1 text-xs text-slate-500">
-                        {author.socials.instagram && (
-                          <a
-                            href={author.socials.instagram}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="hover:text-[#3d3b6b] font-semibold"
-                          >
-                            Instagram
-                          </a>
-                        )}
-                        {author.socials.linkedin && (
-                          <a
-                            href={author.socials.linkedin}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="hover:text-[#3d3b6b] font-semibold"
-                          >
-                            LinkedIn
-                          </a>
-                        )}
+                      <div className="pt-1">
+                        <SocialIconLinks
+                          links={{
+                            instagram: author.socials.instagram,
+                            linkedin: author.socials.linkedin,
+                          }}
+                          surface="light"
+                        />
                       </div>
                     )}
                   </div>
@@ -333,52 +321,7 @@ export default async function ArticleDetailPage({
               <h2 className="font-display text-sm font-extrabold text-[#3d3b6b]">
                 Kanal Resmi {db.settings.companyShortName}
               </h2>
-              <div className="flex flex-wrap gap-2">
-                {db.settings.socialLinks.instagram && (
-                  <a
-                    href={db.settings.socialLinks.instagram}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-[#3d3b6b] text-slate-700 hover:text-white text-xs font-bold transition-colors"
-                  >
-                    <span>Instagram</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                )}
-                {db.settings.socialLinks.youtube && (
-                  <a
-                    href={db.settings.socialLinks.youtube}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-[#3d3b6b] text-slate-700 hover:text-white text-xs font-bold transition-colors"
-                  >
-                    <span>YouTube</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                )}
-                {db.settings.socialLinks.tiktok && (
-                  <a
-                    href={db.settings.socialLinks.tiktok}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-[#3d3b6b] text-slate-700 hover:text-white text-xs font-bold transition-colors"
-                  >
-                    <span>TikTok</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                )}
-                {db.settings.socialLinks.facebook && (
-                  <a
-                    href={db.settings.socialLinks.facebook}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-[#3d3b6b] text-slate-700 hover:text-white text-xs font-bold transition-colors"
-                  >
-                    <span>Facebook</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                )}
-              </div>
+              <SocialIconLinks links={db.settings.socialLinks} surface="light" />
             </div>
           </aside>
         </div>

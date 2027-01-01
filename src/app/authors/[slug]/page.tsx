@@ -8,6 +8,7 @@ import { Navbar } from "@/components/public/Navbar";
 import { Footer } from "@/components/public/Footer";
 import { SubpageBanner } from "@/components/public/SubpageBanner";
 import { ScrollReveal } from "@/components/public/ScrollReveal";
+import { SocialIconLinks } from "@/components/public/SocialIcons";
 
 export const revalidate = 60;
 
@@ -94,40 +95,8 @@ export default async function AuthorProfilePage({
                 </div>
               )}
 
-              <div className="flex flex-wrap gap-2.5 pt-2">
-                {author.socials.instagram && (
-                  <a
-                    href={author.socials.instagram}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 px-3.5 py-2 rounded-xl transition-colors"
-                  >
-                    <ExternalLink className="w-3.5 h-3.5" />
-                    <span>Instagram</span>
-                  </a>
-                )}
-                {author.socials.linkedin && (
-                  <a
-                    href={author.socials.linkedin}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 px-3.5 py-2 rounded-xl transition-colors"
-                  >
-                    <ExternalLink className="w-3.5 h-3.5" />
-                    <span>LinkedIn</span>
-                  </a>
-                )}
-                {author.socials.website && (
-                  <a
-                    href={author.socials.website}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 px-3.5 py-2 rounded-xl transition-colors"
-                  >
-                    <Globe className="w-3.5 h-3.5" />
-                    <span>Website</span>
-                  </a>
-                )}
+              <div className="pt-2">
+                <SocialIconLinks links={author.socials} surface="light" />
               </div>
             </div>
           </div>

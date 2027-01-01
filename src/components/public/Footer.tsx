@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { SiteSettings } from "@/lib/types";
 import { LionEmblem } from "./BrandMark";
 import { ScrollReveal } from "./ScrollReveal";
+import { SocialIconLinks } from "./SocialIcons";
 
 export function Footer({
   settings,
@@ -149,48 +150,7 @@ export function Footer({
             <h3 className="text-xs font-bold uppercase tracking-widest text-white mb-3">
               IKUTI KAMI
             </h3>
-            <div className="flex flex-wrap gap-2">
-              {settings.socialLinks.facebook && (
-                <a
-                  href={settings.socialLinks.facebook}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white hover:text-[#3d3b6b] hover:-translate-y-0.5 text-xs font-semibold transition-all duration-200"
-                >
-                  Facebook
-                </a>
-              )}
-              {settings.socialLinks.instagram && (
-                <a
-                  href={settings.socialLinks.instagram}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white hover:text-[#3d3b6b] hover:-translate-y-0.5 text-xs font-semibold transition-all duration-200"
-                >
-                  Instagram
-                </a>
-              )}
-              {settings.socialLinks.youtube && (
-                <a
-                  href={settings.socialLinks.youtube}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white hover:text-[#3d3b6b] hover:-translate-y-0.5 text-xs font-semibold transition-all duration-200"
-                >
-                  YouTube
-                </a>
-              )}
-              {settings.socialLinks.tiktok && (
-                <a
-                  href={settings.socialLinks.tiktok}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white hover:text-[#3d3b6b] hover:-translate-y-0.5 text-xs font-semibold transition-all duration-200"
-                >
-                  TikTok
-                </a>
-              )}
-            </div>
+            <SocialIconLinks links={settings.socialLinks} surface="dark" />
           </div>
         </div>
 
