@@ -377,11 +377,63 @@ export function ProductsManager({
               </div>
 
               <FileUploadInput
-                label="Gambar Produk"
+                label="Gambar Produk Utama"
                 value={editing.imageUrl}
                 onChange={(url) => setEditing({ ...editing, imageUrl: url })}
                 folder="products"
               />
+
+              {/* Galeri Foto Tambahan */}
+              <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
+                    Galeri Foto Tambahan ({(editing.gallery || []).length})
+                  </span>
+                </div>
+                <FileUploadInput
+                  label="Tambah Foto ke Galeri"
+                  value=""
+                  onChange={(url) => {
+                    if (!url.trim()) return;
+                    setEditing({
+                      ...editing,
+                      gallery: [...(editing.gallery || []), url.trim()],
+                    });
+                  }}
+                  folder="products"
+                />
+                {(editing.gallery || []).length > 0 && (
+                  <div className="grid grid-cols-3 sm:grid-cols-5 gap-2.5 pt-1">
+                    {(editing.gallery || []).map((imgUrl, gIdx) => (
+                      <div
+                        key={`${imgUrl}-${gIdx}`}
+                        className="relative group rounded-xl border border-slate-200 bg-white p-1.5 aspect-square flex items-center justify-center"
+                      >
+                        <img
+                          src={imgUrl}
+                          alt={`Galeri ${gIdx + 1}`}
+                          className="w-full h-full object-contain rounded-lg"
+                        />
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setEditing({
+                              ...editing,
+                              gallery: (editing.gallery || []).filter(
+                                (_, idx) => idx !== gIdx
+                              ),
+                            })
+                          }
+                          aria-label="Hapus foto galeri"
+                          className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-red-600 text-white hover:bg-red-700 inline-flex items-center justify-center shadow-sm"
+                        >
+                          <X className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">

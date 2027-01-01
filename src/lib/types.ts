@@ -141,6 +141,7 @@ export interface Product {
   description: string;
   specs: string[];
   imageUrl: string;
+  gallery?: string[];
   featured: boolean;
   active: boolean;
   createdAt: string;

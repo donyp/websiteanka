@@ -102,3 +102,31 @@ h3,
 .light-dot-grid {
   background-image: none;
 }
+
+@keyframes lightboxBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lightboxCardIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-lightbox-backdrop {
+  animation: lightboxBackdropIn 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-lightbox-card {
+  animation: lightboxCardIn 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
