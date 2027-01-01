@@ -4,7 +4,11 @@ import React, { useMemo, useState } from "react";
 import { Edit3, Plus, Search, Star, Trash2, X } from "lucide-react";
 import { Brand, Category, Product, ProductVariant } from "@/lib/types";
 import { formatIDR, generateId, slugify } from "@/lib/format";
-import { FileUploadInput, SectionHeader } from "./AdminShared";
+import {
+  FileUploadInput,
+  MultiImageUploadInput,
+  SectionHeader,
+} from "./AdminShared";
 
 export function ProductsManager({
   products,
@@ -394,19 +398,20 @@ export function ProductsManager({
                   </span>
                 </div>
                 {(editing.gallery || []).length < 5 ? (
-                  <FileUploadInput
-                    label="Tambah Foto ke Galeri"
-                    value=""
-                    onChange={(url) => {
-                      if (!url.trim()) return;
-                      const current = editing.gallery || [];
-                      if (current.length >= 5) return;
-                      setEditing({
-                        ...editing,
-                        gallery: [...current, url.trim()].slice(0, 5),
+                  <MultiImageUploadInput
+                    label="Upload sekaligus (Ctrl/Shift + pilih hingga 5 foto)"
+                    folder="products"
+                    maxRemaining={5 - (editing.gallery || []).length}
+                    onUploadedMany={(urls) => {
+                      setEditing((prev) => {
+                        if (!prev) return prev;
+                        const current = prev.gallery || [];
+                        return {
+                          ...prev,
+                          gallery: [...current, ...urls].slice(0, 5),
+                        };
                       });
                     }}
-                    folder="products"
                   />
                 ) : (
                   <p className="text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">

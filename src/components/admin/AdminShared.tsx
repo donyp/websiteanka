@@ -102,6 +102,58 @@ async function prepareImageForUpload(file: File): Promise<File> {
   }
 }
 
+async function uploadSingleFile(
+  rawFile: File,
+  folder: string
+): Promise<{
+  ok: boolean;
+  url?: string;
+  fileName?: string;
+  sizeLabel?: string;
+  error?: string;
+}> {
+  const file = await prepareImageForUpload(rawFile);
+  const fd = new FormData();
+  fd.append("file", file);
+  fd.append("folder", folder);
+  const res = await fetch("/api/admin/upload", {
+    method: "POST",
+    body: fd,
+  });
+
+  const text = await res.text();
+  let json: {
+    ok?: boolean;
+    url?: string;
+    fileName?: string;
+    sizeLabel?: string;
+    error?: string;
+  } = {};
+  try {
+    json = JSON.parse(text);
+  } catch {
+    // Non-JSON response (mis. 413 Request Entity Too Large dari Vercel)
+  }
+
+  if (res.ok && json.url) {
+    return {
+      ok: true,
+      url: json.url,
+      fileName: json.fileName,
+      sizeLabel: json.sizeLabel,
+    };
+  }
+
+  return {
+    ok: false,
+    error:
+      json.error ||
+      (res.status === 413
+        ? "Ukuran file terlalu besar untuk server (maks ~4 MB). Coba kompres atau perkecil resolusi gambar."
+        : `Upload gagal (HTTP ${res.status}).`),
+  };
+}
+
 export function FileUploadInput({
   label,
   value,
@@ -126,44 +178,17 @@ export function FileUploadInput({
     setUploading(true);
     setErrorMsg("");
     try {
-      const file = await prepareImageForUpload(rawFile);
-      const fd = new FormData();
-      fd.append("file", file);
-      fd.append("folder", folder);
-      const res = await fetch("/api/admin/upload", {
-        method: "POST",
-        body: fd,
-      });
-
-      const text = await res.text();
-      let json: {
-        ok?: boolean;
-        url?: string;
-        fileName?: string;
-        sizeLabel?: string;
-        error?: string;
-      } = {};
-      try {
-        json = JSON.parse(text);
-      } catch {
-        // Non-JSON response (mis. 413 Request Entity Too Large dari Vercel)
-      }
-
-      if (res.ok && json.url) {
-        onChange(json.url);
-        if (onUploadedMeta && json.fileName && json.sizeLabel) {
+      const result = await uploadSingleFile(rawFile, folder);
+      if (result.ok && result.url) {
+        onChange(result.url);
+        if (onUploadedMeta && result.fileName && result.sizeLabel) {
           onUploadedMeta({
-            fileName: json.fileName,
-            sizeLabel: json.sizeLabel,
+            fileName: result.fileName,
+            sizeLabel: result.sizeLabel,
           });
         }
       } else {
-        setErrorMsg(
-          json.error ||
-            (res.status === 413
-              ? "Ukuran file terlalu besar untuk server (maks ~4 MB). Coba kompres atau perkecil resolusi gambar."
-              : `Upload gagal (HTTP ${res.status}).`)
-        );
+        setErrorMsg(result.error || "Upload gagal.");
       }
     } catch {
       setErrorMsg("Gagal terhubung ke server saat mengunggah file.");
@@ -212,6 +237,92 @@ export function FileUploadInput({
             Preview terpasang. Jangan lupa klik tombol <strong>Simpan</strong> di bawah.
           </span>
         </div>
+      )}
+    </div>
+  );
+}
+
+export function MultiImageUploadInput({
+  label,
+  folder = "general",
+  maxRemaining = 5,
+  onUploadedMany,
+}: {
+  label: string;
+  folder?: string;
+  maxRemaining?: number;
+  onUploadedMany: (urls: string[]) => void;
+}) {
+  const [progress, setProgress] = useState<{ done: number; total: number } | null>(
+    null
+  );
+  const [errorMsg, setErrorMsg] = useState("");
+
+  async function handleFiles(e: React.ChangeEvent<HTMLInputElement>) {
+    const selected = Array.from(e.target.files || []);
+    if (selected.length === 0 || maxRemaining <= 0) return;
+
+    const files = selected.slice(0, maxRemaining);
+    const skipped = selected.length - files.length;
+    setErrorMsg("");
+    setProgress({ done: 0, total: files.length });
+
+    const uploadedUrls: string[] = [];
+    const errors: string[] = [];
+
+    try {
+      for (let i = 0; i < files.length; i++) {
+        const result = await uploadSingleFile(files[i], folder);
+        if (result.ok && result.url) {
+          uploadedUrls.push(result.url);
+        } else {
+          errors.push(`${files[i].name}: ${result.error || "gagal"}`);
+        }
+        setProgress({ done: i + 1, total: files.length });
+      }
+
+      if (uploadedUrls.length > 0) {
+        onUploadedMany(uploadedUrls);
+      }
+
+      if (errors.length > 0) {
+        setErrorMsg(errors.join(" | "));
+      } else if (skipped > 0) {
+        setErrorMsg(
+          `${files.length} foto diunggah; ${skipped} foto lainnya dilewati karena batas maksimal 5 foto.`
+        );
+      }
+    } catch {
+      setErrorMsg("Gagal terhubung ke server saat mengunggah file.");
+    } finally {
+      e.target.value = "";
+      setProgress(null);
+    }
+  }
+
+  return (
+    <div className="space-y-1.5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="text-xs font-bold text-slate-700">{label}</span>
+        <label className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer shadow-xs">
+          <UploadCloud className="w-4 h-4 text-blue-700" />
+          <span>
+            {progress
+              ? `Mengunggah ${progress.done}/${progress.total}...`
+              : `Pilih Foto (Maks ${maxRemaining} sekaligus)`}
+          </span>
+          <input
+            type="file"
+            accept="image/*"
+            multiple
+            disabled={Boolean(progress)}
+            onChange={handleFiles}
+            className="hidden"
+          />
+        </label>
+      </div>
+      {errorMsg && (
+        <p className="text-xs font-semibold text-red-600">{errorMsg}</p>
       )}
     </div>
   );
