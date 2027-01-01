@@ -6,6 +6,21 @@ import { LionEmblem } from "./BrandMark";
 import { ScrollReveal } from "./ScrollReveal";
 import { SocialIconLinks } from "./SocialIcons";
 
+function FooterNavLink({ href, label }: { href: string; label: string }) {
+  return (
+    <Link
+      href={href}
+      className="group relative inline-block py-0.5 hover:text-white transition-colors"
+    >
+      <span>{label}</span>
+      <span
+        aria-hidden="true"
+        className="absolute left-0 bottom-0 h-[2px] w-0 group-hover:w-full rounded-full bg-white transition-all duration-300"
+      />
+    </Link>
+  );
+}
+
 export function Footer({
   settings,
   showPreFooter = true,
@@ -76,49 +91,25 @@ export function Footer({
             </h3>
             <ul className="space-y-2.5 text-sm text-white/85">
               <li>
-                <Link href="/" className="hover:text-white hover:underline underline-offset-4 transition-colors">
-                  Beranda
-                </Link>
+                <FooterNavLink href="/" label="Beranda" />
               </li>
               <li>
-                <Link
-                  href="/catalog"
-                  className="hover:text-white hover:underline underline-offset-4 transition-colors"
-                >
-                  Katalog
-                </Link>
+                <FooterNavLink href="/catalog" label="Katalog" />
               </li>
               <li>
-                <Link
-                  href="/articles"
-                  className="hover:text-white hover:underline underline-offset-4 transition-colors"
-                >
-                  Artikel
-                </Link>
+                <FooterNavLink href="/articles" label="Artikel" />
               </li>
               <li>
-                <Link
-                  href="/video-tutorials"
-                  className="hover:text-white hover:underline underline-offset-4 transition-colors"
-                >
-                  Video Tutorial
-                </Link>
+                <FooterNavLink href="/video-tutorials" label="Video Tutorial" />
               </li>
               <li>
-                <Link
-                  href="/contact"
-                  className="hover:text-white hover:underline underline-offset-4 transition-colors"
-                >
-                  Kontak
-                </Link>
+                <FooterNavLink href="/contact" label="Kontak" />
               </li>
               <li>
-                <Link
+                <FooterNavLink
                   href="/customer-service"
-                  className="hover:text-white hover:underline underline-offset-4 transition-colors"
-                >
-                  Layanan Pelanggan
-                </Link>
+                  label="Layanan Pelanggan"
+                />
               </li>
             </ul>
           </div>
@@ -130,20 +121,10 @@ export function Footer({
             </h3>
             <ul className="space-y-2.5 text-sm text-white/85 mb-6">
               <li>
-                <Link
-                  href="/contact"
-                  className="hover:text-white hover:underline underline-offset-4 transition-colors"
-                >
-                  Lihat Kontak Wilayah
-                </Link>
+                <FooterNavLink href="/contact" label="Lihat Kontak Wilayah" />
               </li>
               <li>
-                <Link
-                  href="/customer-service"
-                  className="hover:text-white hover:underline underline-offset-4 transition-colors"
-                >
-                  Kirim Aduan
-                </Link>
+                <FooterNavLink href="/customer-service" label="Kirim Aduan" />
               </li>
             </ul>
 
