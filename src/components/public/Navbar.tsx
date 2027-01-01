@@ -364,10 +364,10 @@ export function Navbar({
 
           <Link
             href="/contact"
-            className={`inline-flex items-center gap-2 font-bold text-sm px-4 xl:px-5 py-2.5 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 whitespace-nowrap ${
+            className={`inline-flex items-center gap-2 font-bold text-sm px-4 xl:px-5 py-2 rounded-lg border-[1.5px] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 whitespace-nowrap ${
               isTransparent
-                ? "bg-white text-[#3d3b6b] hover:bg-slate-100"
-                : "bg-[#3d3b6b] text-white hover:bg-[#32305a]"
+                ? "border-white bg-white text-[#3d3b6b] shadow-sm hover:bg-slate-100 hover:shadow-md"
+                : "border-[#3d3b6b] bg-transparent text-[#3d3b6b] hover:bg-[#3d3b6b] hover:text-white"
             }`}
           >
             <Phone className="w-4 h-4" aria-hidden="true" />
