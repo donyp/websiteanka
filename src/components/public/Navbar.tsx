@@ -210,24 +210,30 @@ export function Navbar({
           {NAV_LINKS.map((item) => {
             const active =
               item.href === "/"
-                ? pathname === "/"
+                ? pathname === "/" || pathname === ""
                 : pathname.startsWith(item.href);
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 prefetch={true}
-                className={`relative py-1 text-sm font-medium whitespace-nowrap transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:rounded-full after:transition-all after:duration-300 ${
+                className={`group relative py-1.5 text-sm font-medium whitespace-nowrap transition-colors ${
                   active
                     ? isTransparent
-                      ? "text-white font-semibold after:w-full after:bg-white"
-                      : "text-[#3d3b6b] font-semibold after:w-full after:bg-[#3d3b6b]"
+                      ? "text-white font-semibold"
+                      : "text-[#3d3b6b] font-semibold"
                     : isTransparent
-                      ? "text-white/85 hover:text-white after:w-0 hover:after:w-full after:bg-white"
-                      : "text-slate-600 hover:text-[#3d3b6b] after:w-0 hover:after:w-full after:bg-[#3d3b6b]"
+                      ? "text-white/85 hover:text-white"
+                      : "text-slate-600 hover:text-[#3d3b6b]"
                 }`}
               >
-                {item.label}
+                <span>{item.label}</span>
+                <span
+                  aria-hidden="true"
+                  className={`absolute left-0 bottom-0 h-[2.5px] rounded-full transition-all duration-300 ${
+                    active ? "w-full" : "w-0 group-hover:w-full"
+                  } ${isTransparent ? "bg-white" : "bg-[#3d3b6b]"}`}
+                />
               </Link>
             );
           })}
