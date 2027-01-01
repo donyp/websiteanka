@@ -5,19 +5,19 @@ import React, { useEffect, useRef, useState } from "react";
 export type RevealVariant = "up" | "left" | "right" | "zoom" | "clip";
 
 const HIDDEN_CLASSES: Record<RevealVariant, string> = {
-  up: "opacity-0 translate-y-7 scale-[0.97] blur-[3px]",
-  left: "opacity-0 -translate-x-7 scale-[0.98]",
-  right: "opacity-0 translate-x-7 scale-[0.98]",
-  zoom: "opacity-0 scale-90 blur-[2px]",
-  clip: "opacity-0 translate-y-4 [clip-path:inset(0_0_24%_0)]",
+  up: "opacity-0 [transform:translate3d(0,28px,0)_scale(0.985)]",
+  left: "opacity-0 [transform:translate3d(-28px,0,0)_scale(0.99)]",
+  right: "opacity-0 [transform:translate3d(28px,0,0)_scale(0.99)]",
+  zoom: "opacity-0 [transform:translate3d(0,14px,0)_scale(0.95)]",
+  clip: "opacity-0 [transform:translate3d(0,20px,0)] [clip-path:inset(0_0_18%_0)]",
 };
 
 const VISIBLE_CLASSES: Record<RevealVariant, string> = {
-  up: "opacity-100 translate-y-0 scale-100 blur-0",
-  left: "opacity-100 translate-x-0 scale-100",
-  right: "opacity-100 translate-x-0 scale-100",
-  zoom: "opacity-100 scale-100 blur-0",
-  clip: "opacity-100 translate-y-0 [clip-path:inset(0_0_0_0)]",
+  up: "opacity-100 [transform:translate3d(0,0,0)_scale(1)]",
+  left: "opacity-100 [transform:translate3d(0,0,0)_scale(1)]",
+  right: "opacity-100 [transform:translate3d(0,0,0)_scale(1)]",
+  zoom: "opacity-100 [transform:translate3d(0,0,0)_scale(1)]",
+  clip: "opacity-100 [transform:translate3d(0,0,0)] [clip-path:inset(0_0_0_0)]",
 };
 
 export function ScrollReveal({
@@ -55,7 +55,7 @@ export function ScrollReveal({
           }
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -32px 0px" }
+      { threshold: 0.06, rootMargin: "0px 0px -24px 0px" }
     );
 
     observer.observe(el);
@@ -66,7 +66,7 @@ export function ScrollReveal({
     <div
       ref={ref}
       style={delay ? { transitionDelay: `${delay}ms` } : undefined}
-      className={`transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform ${
+      className={`transition-[opacity,transform,clip-path] duration-650 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform] ${
         visible ? VISIBLE_CLASSES[variant] : HIDDEN_CLASSES[variant]
       } ${className}`}
     >

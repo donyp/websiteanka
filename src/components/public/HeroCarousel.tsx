@@ -64,7 +64,7 @@ export function HeroCarousel({ articles }: { articles: HeroArticleSlide[] }) {
                 </span>
               )}
               <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 space-y-2">
-                <h2 className="font-display text-lg sm:text-xl lg:text-[22px] font-extrabold text-white leading-snug line-clamp-2 group-hover:text-brand-yellow transition-colors">
+                <h2 className="font-display text-lg sm:text-xl lg:text-[22px] font-extrabold text-white leading-snug line-clamp-2 group-hover:text-brand-yellow group-hover:underline decoration-brand-yellow decoration-2 underline-offset-4 transition-colors">
                   {article.title}
                 </h2>
                 <div className="flex items-center gap-1.5 text-xs text-white/85">
