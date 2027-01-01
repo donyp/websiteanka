@@ -216,6 +216,7 @@ export function Navbar({
               <Link
                 key={item.href}
                 href={item.href}
+                prefetch={true}
                 className={`relative py-1 text-sm font-medium whitespace-nowrap transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:rounded-full after:transition-all after:duration-300 ${
                   active
                     ? isTransparent
@@ -481,6 +482,7 @@ export function Navbar({
               <Link
                 key={item.href}
                 href={item.href}
+                prefetch={true}
                 onClick={() => setMobileOpen(false)}
                 className={`block px-3 py-2.5 rounded-lg text-sm font-medium ${
                   active

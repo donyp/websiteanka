@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Calendar } from "lucide-react";
@@ -8,7 +8,7 @@ import { Footer } from "@/components/public/Footer";
 import { SubpageBanner } from "@/components/public/SubpageBanner";
 import { ScrollReveal } from "@/components/public/ScrollReveal";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Artikel",

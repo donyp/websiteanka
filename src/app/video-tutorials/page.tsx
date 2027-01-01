@@ -6,7 +6,7 @@ import { Footer } from "@/components/public/Footer";
 import { SubpageBanner } from "@/components/public/SubpageBanner";
 import { VideoTutorialsClient } from "@/components/public/VideoTutorialsClient";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Video Tutorial",

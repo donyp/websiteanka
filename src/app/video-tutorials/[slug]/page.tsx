@@ -9,7 +9,7 @@ import { Footer } from "@/components/public/Footer";
 import { SubpageBanner } from "@/components/public/SubpageBanner";
 import { VideoEmbedPlayer } from "@/components/public/VideoEmbedPlayer";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export async function generateMetadata({
   params,

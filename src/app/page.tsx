@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -21,7 +21,7 @@ import { HeroCarousel } from "@/components/public/HeroCarousel";
 import { CategoryGridSection } from "@/components/public/CategoryGridSection";
 import { ScrollReveal } from "@/components/public/ScrollReveal";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const db = await readDb();

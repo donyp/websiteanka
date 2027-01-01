@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { cache } from "react";
+import { revalidatePath } from "next/cache";
 import { initialSeedData } from "./seed";
 import { SiteDatabase } from "./types";
 import {
@@ -143,6 +144,11 @@ export async function writeDb(data: SiteDatabase): Promise<void> {
       data,
       expiresAt: Date.now() + CACHE_TTL_MS,
     };
+    try {
+      revalidatePath("/", "layout");
+    } catch {
+      // Abaikan jika dipanggil di luar context request Next.js
+    }
     return;
   }
 
@@ -154,6 +160,11 @@ export async function writeDb(data: SiteDatabase): Promise<void> {
     data,
     expiresAt: Date.now() + CACHE_TTL_MS,
   };
+  try {
+    revalidatePath("/", "layout");
+  } catch {
+    // Abaikan jika dipanggil di luar context request Next.js
+  }
 }
 
 export async function updateDb(

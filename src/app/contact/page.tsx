@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import type { Metadata } from "next";
 import { readDb } from "@/lib/db";
 import { Navbar } from "@/components/public/Navbar";
@@ -6,7 +6,7 @@ import { Footer } from "@/components/public/Footer";
 import { SubpageBanner } from "@/components/public/SubpageBanner";
 import { ContactClient } from "@/components/public/ContactClient";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Kontak",

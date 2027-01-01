@@ -21,7 +21,7 @@ import { ParallaxArticleHero } from "@/components/public/ParallaxArticleHero";
 import { ArticleShareButtons } from "@/components/public/ArticleShareButtons";
 import { ScrollReveal } from "@/components/public/ScrollReveal";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export async function generateMetadata({
   params,

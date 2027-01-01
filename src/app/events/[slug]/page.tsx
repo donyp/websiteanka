@@ -7,7 +7,7 @@ import { Navbar } from "@/components/public/Navbar";
 import { Footer } from "@/components/public/Footer";
 import { SubpageBanner } from "@/components/public/SubpageBanner";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function EventDetailPage({
   params,
