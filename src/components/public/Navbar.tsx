@@ -205,7 +205,7 @@ export function Navbar({
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-5 xl:gap-6">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-6 lg:ml-6 xl:ml-10 lg:mr-auto">
           {NAV_LINKS.map((item) => {
             const active =
               item.href === "/"
@@ -244,7 +244,7 @@ export function Navbar({
             <form
               onSubmit={handleSearchSubmit}
               role="search"
-              className={`group flex items-center gap-2 rounded-lg border-[1.5px] bg-transparent px-3.5 py-2 w-44 xl:w-56 transition-all duration-200 ${
+              className={`group flex items-center gap-2 rounded-lg border-[1.5px] bg-transparent px-3.5 py-2 w-60 xl:w-80 transition-all duration-200 ${
                 isTransparent
                   ? "border-white text-white focus-within:ring-2 focus-within:ring-white/30"
                   : "border-[#3d3b6b] text-[#3d3b6b] focus-within:ring-2 focus-within:ring-[#3d3b6b]/20"
