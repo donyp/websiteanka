@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default async function CatalogPage({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string; brand?: string }>;
+  searchParams: Promise<{ category?: string; brand?: string; q?: string }>;
 }) {
   const sp = await searchParams;
   const db = await readDb();
@@ -43,6 +43,7 @@ export default async function CatalogPage({
           pdfCatalog={db.settings.pdfCatalog}
           initialCategory={sp.category || ""}
           initialBrand={sp.brand || ""}
+          initialQuery={sp.q || ""}
         />
       </main>
       <Footer settings={db.settings} showPreFooter />

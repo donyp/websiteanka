@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, FileDown, Package, Search } from "lucide-react";
 import { Brand, Category, PdfCatalogConfig, Product } from "@/lib/types";
@@ -16,6 +16,7 @@ export function CatalogClient({
   pdfCatalog,
   initialCategory = "",
   initialBrand = "",
+  initialQuery = "",
 }: {
   products: Product[];
   categories: Category[];
@@ -23,11 +24,17 @@ export function CatalogClient({
   pdfCatalog: PdfCatalogConfig;
   initialCategory?: string;
   initialBrand?: string;
+  initialQuery?: string;
 }) {
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState(initialQuery);
   const [selectedCat, setSelectedCat] = useState(initialCategory);
   const [selectedBrand, setSelectedBrand] = useState(initialBrand);
   const [page, setPage] = useState(1);
+
+  useEffect(() => {
+    setSearch(initialQuery);
+    setPage(1);
+  }, [initialQuery]);
 
   const catMap = useMemo(
     () => new Map(categories.map((c) => [c.id, c])),

@@ -2,8 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Menu, Phone, X } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { Menu, Phone, Search, X } from "lucide-react";
 import { LionEmblem } from "./BrandMark";
 import { SiteSettings } from "@/lib/types";
 
@@ -24,8 +24,17 @@ export function Navbar({
   transparentOnTop?: boolean;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  function handleSearchSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    const trimmed = searchQuery.trim();
+    setMobileOpen(false);
+    router.push(trimmed ? `/catalog?q=${encodeURIComponent(trimmed)}` : "/catalog");
+  }
 
   useEffect(() => {
     let rafId: number | null = null;
@@ -125,7 +134,7 @@ export function Navbar({
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-7">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-6">
           {NAV_LINKS.map((item) => {
             const active =
               item.href === "/"
@@ -135,7 +144,7 @@ export function Navbar({
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative py-1 text-sm font-medium transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:rounded-full after:transition-all after:duration-300 ${
+                className={`relative py-1 text-sm font-medium whitespace-nowrap transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:rounded-full after:transition-all after:duration-300 ${
                   active
                     ? isTransparent
                       ? "text-brand-yellow font-semibold after:w-full after:bg-brand-yellow"
@@ -151,10 +160,56 @@ export function Navbar({
           })}
         </nav>
 
-        <div className="hidden lg:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3 shrink-0">
+          {/* Modern Stroke Searchbar */}
+          <form
+            onSubmit={handleSearchSubmit}
+            role="search"
+            className={`group flex items-center gap-2 rounded-full border-[1.5px] px-3.5 py-1.5 w-44 xl:w-56 transition-all duration-200 ${
+              isTransparent
+                ? "border-white/35 bg-white/5 text-white hover:border-white/60 focus-within:border-brand-yellow focus-within:bg-white/10 focus-within:ring-2 focus-within:ring-brand-yellow/25"
+                : "border-slate-300/90 bg-transparent text-slate-800 hover:border-brand-navy/60 focus-within:border-brand-navy focus-within:bg-white focus-within:ring-2 focus-within:ring-brand-navy/15"
+            }`}
+          >
+            <Search
+              className={`w-4 h-4 shrink-0 transition-colors ${
+                isTransparent
+                  ? "text-white/75 group-focus-within:text-brand-yellow"
+                  : "text-slate-400 group-focus-within:text-brand-navy"
+              }`}
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Cari produk..."
+              aria-label="Cari produk"
+              className={`w-full bg-transparent text-xs sm:text-sm font-medium focus:outline-none ${
+                isTransparent
+                  ? "text-white placeholder:text-white/60"
+                  : "text-slate-800 placeholder:text-slate-400"
+              }`}
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                aria-label="Hapus pencarian"
+                className={`p-0.5 rounded-full transition-colors ${
+                  isTransparent
+                    ? "text-white/70 hover:text-white"
+                    : "text-slate-400 hover:text-slate-700"
+                }`}
+              >
+                <X className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            )}
+          </form>
+
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 bg-brand-yellow hover:brightness-95 hover:-translate-y-0.5 active:translate-y-0 text-[#3d3b6b] font-bold text-sm px-5 py-2.5 rounded-lg shadow-sm hover:shadow-md transition-all duration-200"
+            className="inline-flex items-center gap-2 bg-brand-yellow hover:brightness-95 hover:-translate-y-0.5 active:translate-y-0 text-[#3d3b6b] font-bold text-sm px-4 xl:px-5 py-2.5 rounded-lg shadow-sm hover:shadow-md transition-all duration-200 whitespace-nowrap"
           >
             <Phone className="w-4 h-4" aria-hidden="true" />
             <span>Hubungi Kami</span>
@@ -178,7 +233,32 @@ export function Navbar({
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden bg-white text-slate-800 border-t border-slate-100 shadow-lg px-4 py-4 space-y-1">
+        <div className="lg:hidden bg-white text-slate-800 border-t border-slate-100 shadow-lg px-4 py-4 space-y-2">
+          <form
+            onSubmit={handleSearchSubmit}
+            role="search"
+            className="flex items-center gap-2 rounded-full border-[1.5px] border-slate-300 bg-transparent px-3.5 py-2 focus-within:border-brand-navy focus-within:ring-2 focus-within:ring-brand-navy/15 transition-all"
+          >
+            <Search className="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true" />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Cari produk..."
+              aria-label="Cari produk"
+              className="w-full bg-transparent text-sm font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                aria-label="Hapus pencarian"
+                className="p-0.5 text-slate-400 hover:text-slate-700"
+              >
+                <X className="w-4 h-4" aria-hidden="true" />
+              </button>
+            )}
+          </form>
           {NAV_LINKS.map((item) => {
             const active =
               item.href === "/"
