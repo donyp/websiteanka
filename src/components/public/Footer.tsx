@@ -15,7 +15,7 @@ function FooterNavLink({ href, label }: { href: string; label: string }) {
       <span>{label}</span>
       <span
         aria-hidden="true"
-        className="absolute left-0 bottom-0 h-[2px] w-0 group-hover:w-full rounded-full bg-white transition-all duration-300"
+        className="absolute left-0 bottom-0 h-[1px] w-0 group-hover:w-full rounded-full bg-white transition-all duration-300"
       />
     </Link>
   );
