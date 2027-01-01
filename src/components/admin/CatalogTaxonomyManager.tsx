@@ -399,18 +399,6 @@ export function PdfCatalogManager({
 
         <div>
           <label className="block text-xs font-bold text-slate-700 mb-1">
-            Judul Tombol PDF
-          </label>
-          <input
-            type="text"
-            value={form.title}
-            onChange={(e) => setForm({ ...form, title: e.target.value })}
-            className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm"
-          />
-        </div>
-
-        <div>
-          <label className="block text-xs font-bold text-slate-700 mb-1">
             Deskripsi Singkat
           </label>
           <input
@@ -419,6 +407,78 @@ export function PdfCatalogManager({
             onChange={(e) => setForm({ ...form, description: e.target.value })}
             className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm"
           />
+        </div>
+
+        {/* Link E-Katalog ANKA */}
+        <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+          <div className="text-xs font-extrabold uppercase tracking-wider text-[#3d3b6b]">
+            Link Katalog ANKA
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                Teks Tombol
+              </label>
+              <input
+                type="text"
+                value={form.ankaLabel ?? "Katalog ANKA"}
+                onChange={(e) =>
+                  setForm({ ...form, ankaLabel: e.target.value })
+                }
+                placeholder="Katalog ANKA"
+                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                URL / Link E-Katalog ANKA
+              </label>
+              <input
+                type="text"
+                value={form.ankaUrl ?? ""}
+                onChange={(e) => setForm({ ...form, ankaUrl: e.target.value })}
+                placeholder="https://..."
+                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Link E-Katalog Mega Tools */}
+        <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+          <div className="text-xs font-extrabold uppercase tracking-wider text-[#3d3b6b]">
+            Link Katalog Mega Tools
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                Teks Tombol
+              </label>
+              <input
+                type="text"
+                value={form.megaToolsLabel ?? "Katalog Mega Tools"}
+                onChange={(e) =>
+                  setForm({ ...form, megaToolsLabel: e.target.value })
+                }
+                placeholder="Katalog Mega Tools"
+                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                URL / Link E-Katalog Mega Tools
+              </label>
+              <input
+                type="text"
+                value={form.megaToolsUrl ?? ""}
+                onChange={(e) =>
+                  setForm({ ...form, megaToolsUrl: e.target.value })
+                }
+                placeholder="https://..."
+                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm"
+              />
+            </div>
+          </div>
         </div>
 
         <FileUploadInput

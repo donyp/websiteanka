@@ -12,6 +12,10 @@ export interface PdfCatalogConfig {
   fileName: string;
   fileSizeLabel: string;
   updatedLabel: string;
+  ankaLabel?: string;
+  ankaUrl?: string;
+  megaToolsLabel?: string;
+  megaToolsUrl?: string;
 }
 
 export interface SiteSettings {

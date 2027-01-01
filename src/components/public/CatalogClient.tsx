@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, FileDown, Package, Search } from "lucide-react";
+import { ArrowRight, ExternalLink, Package, Search } from "lucide-react";
 import { Brand, Category, PdfCatalogConfig, Product } from "@/lib/types";
 import { BrandLogoTile } from "./BrandMark";
 import { ScrollReveal } from "./ScrollReveal";
@@ -81,31 +81,37 @@ export function CatalogClient({
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
-      {/* PDF Catalog Banner */}
+      {/* E-Katalog ANKA & Mega Tools Banner */}
       {pdfCatalog.enabled && (
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
-            <h2 className="font-display text-lg font-bold text-slate-900">
-              Katalog PDF
+            <h2 className="font-display text-lg font-bold text-[#3d3b6b]">
+              E-Katalog ANKA &amp; Mega Tools
             </h2>
             <p className="text-sm text-slate-500 mt-0.5">
               {pdfCatalog.description}
             </p>
           </div>
-          <a
-            href={pdfCatalog.fileUrl || "/api/catalog-pdf"}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center justify-center gap-2.5 bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs sm:text-sm px-5 py-3.5 rounded-xl shadow-sm transition-colors"
-          >
-            <FileDown className="w-4 h-4 shrink-0" />
-            <span>{pdfCatalog.title}</span>
-            {pdfCatalog.fileSizeLabel && (
-              <span className="text-blue-200 font-semibold">
-                ({pdfCatalog.fileSizeLabel})
-              </span>
-            )}
-          </a>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <a
+              href={pdfCatalog.ankaUrl || pdfCatalog.fileUrl || "/api/catalog-pdf"}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center gap-2 bg-[#3d3b6b] hover:bg-[#32305a] text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-sm transition-colors"
+            >
+              <span>{pdfCatalog.ankaLabel || "Katalog ANKA"}</span>
+              <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
+            </a>
+            <a
+              href={pdfCatalog.megaToolsUrl || pdfCatalog.fileUrl || "/api/catalog-pdf"}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center gap-2 border-[1.5px] border-[#3d3b6b] bg-white hover:bg-[#3d3b6b]/5 text-[#3d3b6b] font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition-colors"
+            >
+              <span>{pdfCatalog.megaToolsLabel || "Katalog Mega Tools"}</span>
+              <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
+            </a>
+          </div>
         </div>
       )}
 
