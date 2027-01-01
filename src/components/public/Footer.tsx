@@ -76,14 +76,14 @@ export function Footer({
             </h3>
             <ul className="space-y-2.5 text-sm text-white/85">
               <li>
-                <Link href="/" className="hover:text-white transition-colors">
+                <Link href="/" className="hover:text-white hover:underline underline-offset-4 transition-colors">
                   Beranda
                 </Link>
               </li>
               <li>
                 <Link
                   href="/catalog"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-white hover:underline underline-offset-4 transition-colors"
                 >
                   Katalog
                 </Link>
@@ -91,7 +91,7 @@ export function Footer({
               <li>
                 <Link
                   href="/articles"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-white hover:underline underline-offset-4 transition-colors"
                 >
                   Artikel
                 </Link>
@@ -99,7 +99,7 @@ export function Footer({
               <li>
                 <Link
                   href="/video-tutorials"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-white hover:underline underline-offset-4 transition-colors"
                 >
                   Video Tutorial
                 </Link>
@@ -107,7 +107,7 @@ export function Footer({
               <li>
                 <Link
                   href="/contact"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-white hover:underline underline-offset-4 transition-colors"
                 >
                   Kontak
                 </Link>
@@ -115,7 +115,7 @@ export function Footer({
               <li>
                 <Link
                   href="/customer-service"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-white hover:underline underline-offset-4 transition-colors"
                 >
                   Layanan Pelanggan
                 </Link>
@@ -132,7 +132,7 @@ export function Footer({
               <li>
                 <Link
                   href="/contact"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-white hover:underline underline-offset-4 transition-colors"
                 >
                   Lihat Kontak Wilayah
                 </Link>
@@ -140,7 +140,7 @@ export function Footer({
               <li>
                 <Link
                   href="/customer-service"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-white hover:underline underline-offset-4 transition-colors"
                 >
                   Kirim Aduan
                 </Link>
