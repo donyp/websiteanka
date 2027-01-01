@@ -409,10 +409,10 @@ export function PdfCatalogManager({
           />
         </div>
 
-        {/* Link E-Katalog ANKA */}
+        {/* Link E-Katalog Heyzine ANKA */}
         <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
           <div className="text-xs font-extrabold uppercase tracking-wider text-[#3d3b6b]">
-            Link Katalog ANKA
+            1. E-Katalog Heyzine — ANKA
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
@@ -421,33 +421,33 @@ export function PdfCatalogManager({
               </label>
               <input
                 type="text"
-                value={form.ankaLabel ?? "Katalog ANKA"}
+                value={form.ankaLabel ?? "E-Katalog ANKA"}
                 onChange={(e) =>
                   setForm({ ...form, ankaLabel: e.target.value })
                 }
-                placeholder="Katalog ANKA"
+                placeholder="E-Katalog ANKA"
                 className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm"
               />
             </div>
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1">
-                URL / Link E-Katalog ANKA
+                Link Heyzine ANKA
               </label>
               <input
                 type="text"
                 value={form.ankaUrl ?? ""}
                 onChange={(e) => setForm({ ...form, ankaUrl: e.target.value })}
-                placeholder="https://..."
+                placeholder="https://heyzine.com/flip-book/..."
                 className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm"
               />
             </div>
           </div>
         </div>
 
-        {/* Link E-Katalog Mega Tools */}
+        {/* Link E-Katalog Heyzine Mega Tools */}
         <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
           <div className="text-xs font-extrabold uppercase tracking-wider text-[#3d3b6b]">
-            Link Katalog Mega Tools
+            2. E-Katalog Heyzine — Mega Tools
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
@@ -456,17 +456,17 @@ export function PdfCatalogManager({
               </label>
               <input
                 type="text"
-                value={form.megaToolsLabel ?? "Katalog Mega Tools"}
+                value={form.megaToolsLabel ?? "E-Katalog Mega Tools"}
                 onChange={(e) =>
                   setForm({ ...form, megaToolsLabel: e.target.value })
                 }
-                placeholder="Katalog Mega Tools"
+                placeholder="E-Katalog Mega Tools"
                 className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm"
               />
             </div>
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1">
-                URL / Link E-Katalog Mega Tools
+                Link Heyzine Mega Tools
               </label>
               <input
                 type="text"
@@ -474,11 +474,24 @@ export function PdfCatalogManager({
                 onChange={(e) =>
                   setForm({ ...form, megaToolsUrl: e.target.value })
                 }
-                placeholder="https://..."
+                placeholder="https://heyzine.com/flip-book/..."
                 className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm"
               />
             </div>
           </div>
+        </div>
+
+        <div>
+          <label className="block text-xs font-bold text-slate-700 mb-1">
+            Judul Tombol Download PDF
+          </label>
+          <input
+            type="text"
+            value={form.title}
+            onChange={(e) => setForm({ ...form, title: e.target.value })}
+            placeholder="Download PDF Katalog"
+            className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm"
+          />
         </div>
 
         <FileUploadInput
