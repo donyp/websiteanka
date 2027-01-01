@@ -167,15 +167,13 @@ export function Navbar({
             role="search"
             className={`group flex items-center gap-2 rounded-lg border-[1.5px] bg-transparent px-3.5 py-2 w-44 xl:w-56 transition-all duration-200 ${
               isTransparent
-                ? "border-white/60 text-white hover:border-white focus-within:border-white focus-within:ring-2 focus-within:ring-white/25"
-                : "border-[#3d3b6b]/45 text-[#3d3b6b] hover:border-[#3d3b6b] focus-within:border-[#3d3b6b] focus-within:ring-2 focus-within:ring-[#3d3b6b]/15"
+                ? "border-white text-white focus-within:ring-2 focus-within:ring-white/30"
+                : "border-[#3d3b6b] text-[#3d3b6b] focus-within:ring-2 focus-within:ring-[#3d3b6b]/20"
             }`}
           >
             <Search
               className={`w-4 h-4 shrink-0 transition-colors ${
-                isTransparent
-                  ? "text-white/80 group-focus-within:text-white"
-                  : "text-[#3d3b6b]/65 group-focus-within:text-[#3d3b6b]"
+                isTransparent ? "text-white" : "text-[#3d3b6b]"
               }`}
               aria-hidden="true"
             />
@@ -187,8 +185,8 @@ export function Navbar({
               aria-label="Cari produk"
               className={`w-full bg-transparent text-xs sm:text-sm font-medium focus:outline-none ${
                 isTransparent
-                  ? "text-white placeholder:text-white/75"
-                  : "text-[#3d3b6b] placeholder:text-[#3d3b6b]/55"
+                  ? "text-white placeholder:text-white"
+                  : "text-[#3d3b6b] placeholder:text-[#3d3b6b]"
               }`}
             />
             {searchQuery && (
@@ -196,10 +194,8 @@ export function Navbar({
                 type="button"
                 onClick={() => setSearchQuery("")}
                 aria-label="Hapus pencarian"
-                className={`p-0.5 rounded-md transition-colors ${
-                  isTransparent
-                    ? "text-white/75 hover:text-white"
-                    : "text-[#3d3b6b]/60 hover:text-[#3d3b6b]"
+                className={`p-0.5 rounded-md transition-opacity hover:opacity-75 ${
+                  isTransparent ? "text-white" : "text-[#3d3b6b]"
                 }`}
               >
                 <X className="w-3.5 h-3.5" aria-hidden="true" />
