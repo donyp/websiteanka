@@ -31,7 +31,8 @@ export function ProductDetailClient({
   const variant = product.variants[selectedIdx] || product.variants[0];
 
   const galleryImages = useMemo(() => {
-    const list = [product.imageUrl, ...(product.gallery || [])].filter(
+    const extra = (product.gallery || []).slice(0, 5);
+    const list = [product.imageUrl, ...extra].filter(
       (u): u is string => Boolean(u && u.trim())
     );
     return Array.from(new Set(list));
