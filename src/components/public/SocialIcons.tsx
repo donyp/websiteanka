@@ -103,11 +103,11 @@ export function SocialIconLinks({
 
   const btnClass =
     surface === "dark"
-      ? "w-11 h-11 rounded-xl bg-white/10 hover:bg-white text-white hover:text-[#3d3b6b] hover:-translate-y-0.5 inline-flex items-center justify-center transition-all duration-200"
+      ? "w-10 h-10 inline-flex items-center justify-center text-white/85 hover:text-white hover:-translate-y-0.5 transition-all duration-200"
       : "w-11 h-11 rounded-xl bg-[#3d3b6b]/8 hover:bg-[#3d3b6b] text-[#3d3b6b] hover:text-white hover:-translate-y-0.5 inline-flex items-center justify-center transition-all duration-200";
 
   return (
-    <div className="flex flex-wrap items-center gap-2.5">
+    <div className="flex flex-wrap items-center gap-2">
       {items.map((item) => (
         <a
           key={item.key}
