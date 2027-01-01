@@ -61,12 +61,25 @@ export default async function HomePage() {
   const featuredProducts = db.products
     .filter((p) => p.active && p.featured)
     .slice(0, 8);
-  const activeArticles = db.events
-    .filter((e) => e.active && (e.status ? e.status === "Published" : true))
-    .slice(0, 3);
+  const publishedArticles = db.events.filter(
+    (e) => e.active && (e.status ? e.status === "Published" : true)
+  );
+  const activeArticles = publishedArticles.slice(0, 3);
 
   const catMap = new Map(db.categories.map((c) => [c.id, c]));
   const authorMap = new Map(db.authors.map((a) => [a.id, a]));
+  const heroArticleSlides = publishedArticles.slice(0, 5).map((art) => {
+    const auth = art.authorId ? authorMap.get(art.authorId) : undefined;
+    return {
+      id: art.id,
+      title: art.title,
+      slug: art.slug,
+      category: art.period,
+      dateLabel: art.dateLabel,
+      authorName: auth?.name || art.departure || "Tim Teknis ANKA",
+      imageUrl: art.imageUrl,
+    };
+  });
 
   return (
     <div className="min-h-screen flex flex-col bg-white">
@@ -74,7 +87,7 @@ export default async function HomePage() {
 
       {/* 1. HERO SECTION */}
       <section className="relative overflow-hidden bg-[#3d3b6b] text-white pt-18 pb-16 sm:pt-20 sm:pb-20 px-4 sm:px-6 lg:px-8">
-        <div className="relative max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <div className="relative max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left */}
           <div className="lg:col-span-7 space-y-4 lg:pt-2">
             <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-brand-yellow leading-[1.03] uppercase">
@@ -125,9 +138,9 @@ export default async function HomePage() {
             </div>
           </div>
 
-          {/* Right: Interactive Promo Carousel */}
+          {/* Right: 5 Latest Articles Horizontal Carousel */}
           <div className="lg:col-span-5">
-            <HeroCarousel slides={hero.slides} />
+            <HeroCarousel articles={heroArticleSlides} />
           </div>
         </div>
 

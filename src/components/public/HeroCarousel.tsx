@@ -2,13 +2,20 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { HeroSlide } from "@/lib/types";
+import { Calendar } from "lucide-react";
 
-export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
-  const activeSlides = slides
-    .filter((s) => s.active)
-    .sort((a, b) => a.order - b.order)
-    .slice(-5);
+export interface HeroArticleSlide {
+  id: string;
+  title: string;
+  slug: string;
+  category?: string;
+  dateLabel: string;
+  authorName: string;
+  imageUrl: string;
+}
+
+export function HeroCarousel({ articles }: { articles: HeroArticleSlide[] }) {
+  const activeSlides = articles.slice(0, 5);
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -23,14 +30,14 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
   const activeIndex = index % activeSlides.length;
 
   return (
-    <div className="relative max-w-[300px] sm:max-w-[330px] mx-auto lg:ml-auto lg:mr-0">
-      <div className="relative rounded-2xl overflow-hidden bg-[#32305a] shadow-2xl aspect-[4/5]">
-        {activeSlides.map((slide, idx) => {
+    <div className="relative w-full">
+      <div className="relative rounded-2xl overflow-hidden bg-[#32305a] shadow-2xl border border-white/10 aspect-[16/10]">
+        {activeSlides.map((article, idx) => {
           const isActive = idx === activeIndex;
           return (
             <Link
-              key={slide.id}
-              href={slide.linkHref || "/catalog"}
+              key={article.id}
+              href={`/articles/${article.slug}`}
               aria-hidden={!isActive}
               tabIndex={isActive ? 0 : -1}
               className={`group absolute inset-0 block transition-opacity duration-700 ease-in-out ${
@@ -40,26 +47,50 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
               }`}
             >
               <img
-                src={slide.imageUrl}
-                alt={slide.title || "Poster Promo"}
-                width={1080}
-                height={1350}
+                src={article.imageUrl}
+                alt={article.title}
+                width={1280}
+                height={800}
                 fetchPriority={idx === 0 ? "high" : "auto"}
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
               />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-[#191733]/95 via-[#191733]/45 to-transparent"
+              />
+              <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 space-y-2">
+                {article.category && (
+                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-brand-yellow text-[#3d3b6b] text-[10px] font-extrabold uppercase tracking-wider">
+                    {article.category}
+                  </span>
+                )}
+                <h2 className="font-display text-base sm:text-lg font-extrabold text-white leading-snug line-clamp-2 group-hover:text-brand-yellow transition-colors">
+                  {article.title}
+                </h2>
+                <div className="flex flex-wrap items-center gap-2 text-[11px] text-white/80">
+                  <span className="font-semibold text-white">
+                    {article.authorName}
+                  </span>
+                  <span>·</span>
+                  <span className="inline-flex items-center gap-1">
+                    <Calendar className="w-3 h-3" aria-hidden="true" />
+                    <span>{article.dateLabel}</span>
+                  </span>
+                </div>
+              </div>
             </Link>
           );
         })}
       </div>
 
       {activeSlides.length > 1 && (
-        <div className="flex items-center justify-center gap-1.5 mt-3">
-          {activeSlides.map((s, idx) => (
+        <div className="flex items-center justify-center gap-1 mt-2.5">
+          {activeSlides.map((a, idx) => (
             <button
-              key={s.id}
+              key={a.id}
               type="button"
               onClick={() => setIndex(idx)}
-              aria-label={`Slide ${idx + 1}`}
+              aria-label={`Artikel ${idx + 1}: ${a.title}`}
               className="p-2 flex items-center justify-center"
             >
               <span
