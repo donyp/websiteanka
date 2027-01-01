@@ -165,17 +165,17 @@ export function Navbar({
           <form
             onSubmit={handleSearchSubmit}
             role="search"
-            className={`group flex items-center gap-2 rounded-full border-[1.5px] px-3.5 py-1.5 w-44 xl:w-56 transition-all duration-200 ${
+            className={`group flex items-center gap-2 rounded-lg border-[1.5px] px-3.5 py-2 w-44 xl:w-56 transition-all duration-200 ${
               isTransparent
-                ? "border-white/35 bg-white/5 text-white hover:border-white/60 focus-within:border-brand-yellow focus-within:bg-white/10 focus-within:ring-2 focus-within:ring-brand-yellow/25"
-                : "border-slate-300/90 bg-transparent text-slate-800 hover:border-brand-navy/60 focus-within:border-brand-navy focus-within:bg-white focus-within:ring-2 focus-within:ring-brand-navy/15"
+                ? "border-white/40 bg-transparent text-white hover:border-white/75 focus-within:border-white focus-within:bg-white/10 focus-within:ring-2 focus-within:ring-white/25"
+                : "border-[#3d3b6b]/30 bg-transparent text-[#3d3b6b] hover:border-[#3d3b6b]/65 focus-within:border-[#3d3b6b] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#3d3b6b]/15"
             }`}
           >
             <Search
               className={`w-4 h-4 shrink-0 transition-colors ${
                 isTransparent
-                  ? "text-white/75 group-focus-within:text-brand-yellow"
-                  : "text-slate-400 group-focus-within:text-brand-navy"
+                  ? "text-white/75 group-focus-within:text-white"
+                  : "text-[#3d3b6b]/60 group-focus-within:text-[#3d3b6b]"
               }`}
               aria-hidden="true"
             />
@@ -187,8 +187,8 @@ export function Navbar({
               aria-label="Cari produk"
               className={`w-full bg-transparent text-xs sm:text-sm font-medium focus:outline-none ${
                 isTransparent
-                  ? "text-white placeholder:text-white/60"
-                  : "text-slate-800 placeholder:text-slate-400"
+                  ? "text-white placeholder:text-white/65"
+                  : "text-[#3d3b6b] placeholder:text-[#3d3b6b]/45"
               }`}
             />
             {searchQuery && (
@@ -196,10 +196,10 @@ export function Navbar({
                 type="button"
                 onClick={() => setSearchQuery("")}
                 aria-label="Hapus pencarian"
-                className={`p-0.5 rounded-full transition-colors ${
+                className={`p-0.5 rounded-md transition-colors ${
                   isTransparent
                     ? "text-white/70 hover:text-white"
-                    : "text-slate-400 hover:text-slate-700"
+                    : "text-[#3d3b6b]/55 hover:text-[#3d3b6b]"
                 }`}
               >
                 <X className="w-3.5 h-3.5" aria-hidden="true" />
@@ -237,23 +237,23 @@ export function Navbar({
           <form
             onSubmit={handleSearchSubmit}
             role="search"
-            className="flex items-center gap-2 rounded-full border-[1.5px] border-slate-300 bg-transparent px-3.5 py-2 focus-within:border-brand-navy focus-within:ring-2 focus-within:ring-brand-navy/15 transition-all"
+            className="flex items-center gap-2 rounded-lg border-[1.5px] border-[#3d3b6b]/30 bg-transparent px-3.5 py-2 focus-within:border-[#3d3b6b] focus-within:ring-2 focus-within:ring-[#3d3b6b]/15 transition-all"
           >
-            <Search className="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true" />
+            <Search className="w-4 h-4 text-[#3d3b6b]/60 shrink-0" aria-hidden="true" />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari produk..."
               aria-label="Cari produk"
-              className="w-full bg-transparent text-sm font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none"
+              className="w-full bg-transparent text-sm font-medium text-[#3d3b6b] placeholder:text-[#3d3b6b]/45 focus:outline-none"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
                 aria-label="Hapus pencarian"
-                className="p-0.5 text-slate-400 hover:text-slate-700"
+                className="p-0.5 text-[#3d3b6b]/55 hover:text-[#3d3b6b]"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
