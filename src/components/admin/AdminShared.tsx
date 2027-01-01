@@ -42,6 +42,66 @@ export function SectionHeader({
   );
 }
 
+const MAX_VERCEL_SAFE_BYTES = 3.5 * 1024 * 1024;
+
+async function prepareImageForUpload(file: File): Promise<File> {
+  const isRasterImage = ["image/png", "image/jpeg", "image/jpg", "image/webp"].includes(
+    file.type.toLowerCase()
+  );
+  if (!isRasterImage || file.size <= MAX_VERCEL_SAFE_BYTES) {
+    return file;
+  }
+
+  try {
+    const imgUrl = URL.createObjectURL(file);
+    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const el = new Image();
+      el.onload = () => resolve(el);
+      el.onerror = reject;
+      el.src = imgUrl;
+    });
+    URL.revokeObjectURL(imgUrl);
+
+    const maxDim = 1600;
+    const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+    const w = Math.max(1, Math.round(img.width * scale));
+    const h = Math.max(1, Math.round(img.height * scale));
+
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return file;
+    ctx.drawImage(img, 0, 0, w, h);
+
+    const targetMime =
+      file.type.toLowerCase() === "image/jpeg" || file.type.toLowerCase() === "image/jpg"
+        ? "image/jpeg"
+        : "image/png";
+
+    let blob = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob(resolve, targetMime, 0.9)
+    );
+
+    if (blob && blob.size > MAX_VERCEL_SAFE_BYTES) {
+      blob = await new Promise<Blob | null>((resolve) =>
+        canvas.toBlob(resolve, "image/webp", 0.9)
+      );
+      if (blob) {
+        const baseName = file.name.replace(/\.[^.]+$/, "");
+        return new File([blob], `${baseName}.webp`, { type: "image/webp" });
+      }
+    }
+
+    if (blob) {
+      return new File([blob], file.name, { type: targetMime });
+    }
+    return file;
+  } catch {
+    return file;
+  }
+}
+
 export function FileUploadInput({
   label,
   value,
@@ -58,12 +118,15 @@ export function FileUploadInput({
   onUploadedMeta?: (meta: { fileName: string; sizeLabel: string }) => void;
 }) {
   const [uploading, setUploading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
 
   async function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
-    if (!file) return;
+    const rawFile = e.target.files?.[0];
+    if (!rawFile) return;
     setUploading(true);
+    setErrorMsg("");
     try {
+      const file = await prepareImageForUpload(rawFile);
       const fd = new FormData();
       fd.append("file", file);
       fd.append("folder", folder);
@@ -71,12 +134,21 @@ export function FileUploadInput({
         method: "POST",
         body: fd,
       });
-      const json = (await res.json()) as {
+
+      const text = await res.text();
+      let json: {
         ok?: boolean;
         url?: string;
         fileName?: string;
         sizeLabel?: string;
-      };
+        error?: string;
+      } = {};
+      try {
+        json = JSON.parse(text);
+      } catch {
+        // Non-JSON response (mis. 413 Request Entity Too Large dari Vercel)
+      }
+
       if (res.ok && json.url) {
         onChange(json.url);
         if (onUploadedMeta && json.fileName && json.sizeLabel) {
@@ -85,11 +157,24 @@ export function FileUploadInput({
             sizeLabel: json.sizeLabel,
           });
         }
+      } else {
+        setErrorMsg(
+          json.error ||
+            (res.status === 413
+              ? "Ukuran file terlalu besar untuk server (maks ~4 MB). Coba kompres atau perkecil resolusi gambar."
+              : `Upload gagal (HTTP ${res.status}).`)
+        );
       }
+    } catch {
+      setErrorMsg("Gagal terhubung ke server saat mengunggah file.");
     } finally {
+      e.target.value = "";
       setUploading(false);
     }
   }
+
+  const showPreview =
+    Boolean(value) && accept.includes("image") && !value.toLowerCase().endsWith(".pdf");
 
   return (
     <div className="space-y-1.5">
@@ -113,6 +198,21 @@ export function FileUploadInput({
           />
         </label>
       </div>
+      {errorMsg && (
+        <p className="text-xs font-semibold text-red-600">{errorMsg}</p>
+      )}
+      {showPreview && (
+        <div className="pt-1 flex items-center gap-3">
+          <img
+            src={value}
+            alt="Preview"
+            className="w-16 h-16 rounded-xl object-contain border border-slate-200 bg-slate-50 p-1"
+          />
+          <span className="text-[11px] text-slate-500">
+            Preview terpasang. Jangan lupa klik tombol <strong>Simpan</strong> di bawah.
+          </span>
+        </div>
+      )}
     </div>
   );
 }
