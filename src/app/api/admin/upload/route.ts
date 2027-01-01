@@ -7,6 +7,7 @@ import {
   isSupabaseConfigured,
   SUPABASE_UPLOADS_BUCKET,
 } from "@/lib/supabase";
+import { maybeApplyWatermark } from "@/lib/watermark";
 
 export async function POST(req: NextRequest) {
   const session = await getSession();
@@ -38,13 +39,20 @@ export async function POST(req: NextRequest) {
 
     const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
     const fileName = `${Date.now()}-${safeName}`;
-    const buffer = Buffer.from(await file.arrayBuffer());
+    const rawBuffer = Buffer.from(await file.arrayBuffer());
+    const processed = await maybeApplyWatermark({
+      buffer: rawBuffer,
+      folder,
+      mimeType: file.type || "application/octet-stream",
+    });
+    const buffer = processed.buffer;
+    const contentType = processed.mimeType;
 
-    const sizeMb = file.size / (1024 * 1024);
+    const sizeMb = buffer.length / (1024 * 1024);
     const sizeLabel =
       sizeMb >= 1
         ? `${sizeMb.toFixed(1)} MB`
-        : `${Math.max(1, Math.round(file.size / 1024))} KB`;
+        : `${Math.max(1, Math.round(buffer.length / 1024))} KB`;
 
     if (isSupabaseConfigured()) {
       const supabase = getSupabaseAdmin();
@@ -68,7 +76,7 @@ export async function POST(req: NextRequest) {
       const { error: uploadErr } = await supabase.storage
         .from(SUPABASE_UPLOADS_BUCKET)
         .upload(storagePath, buffer, {
-          contentType: file.type || "application/octet-stream",
+          contentType,
           upsert: false,
         });
 
