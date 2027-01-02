@@ -8,13 +8,18 @@ export type EmbedInfo =
   | { kind: "video"; src: string; aspect: "video" }
   | { kind: "unsupported"; url: string };
 
-export function getEmbedInfo(rawUrl: string): EmbedInfo {
+export function getEmbedInfo(
+  rawUrl: string,
+  autoPlay = false
+): EmbedInfo {
   const url = (rawUrl || "").trim();
   if (!url) return { kind: "unsupported", url: "" };
 
   if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) {
     return { kind: "video", src: url, aspect: "video" };
   }
+
+  const ap = autoPlay ? "1" : "0";
 
   try {
     const u = new URL(url);
@@ -26,7 +31,7 @@ export function getEmbedInfo(rawUrl: string): EmbedInfo {
       if (id) {
         return {
           kind: "iframe",
-          src: `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`,
+          src: `https://www.youtube.com/embed/${id}?autoplay=${ap}&rel=0`,
           aspect: "video",
         };
       }
@@ -36,7 +41,7 @@ export function getEmbedInfo(rawUrl: string): EmbedInfo {
       if (v) {
         return {
           kind: "iframe",
-          src: `https://www.youtube.com/embed/${v}?autoplay=1&rel=0`,
+          src: `https://www.youtube.com/embed/${v}?autoplay=${ap}&rel=0`,
           aspect: "video",
         };
       }
@@ -47,7 +52,7 @@ export function getEmbedInfo(rawUrl: string): EmbedInfo {
       ) {
         return {
           kind: "iframe",
-          src: `https://www.youtube.com/embed/${parts[1]}?autoplay=1&rel=0`,
+          src: `https://www.youtube.com/embed/${parts[1]}?autoplay=${ap}&rel=0`,
           aspect: parts[0] === "shorts" ? "portrait" : "video",
         };
       }
@@ -87,12 +92,16 @@ export function VideoEmbedPlayer({
   videoUrl,
   title,
   platform,
+  autoPlay = false,
+  forceVideoAspect = false,
 }: {
   videoUrl: string;
   title: string;
   platform?: string;
+  autoPlay?: boolean;
+  forceVideoAspect?: boolean;
 }) {
-  const info = getEmbedInfo(videoUrl);
+  const info = getEmbedInfo(videoUrl, autoPlay);
 
   if (info.kind === "video") {
     return (
@@ -100,7 +109,7 @@ export function VideoEmbedPlayer({
         <video
           src={info.src}
           controls
-          autoPlay
+          autoPlay={autoPlay}
           playsInline
           className="w-full h-full object-contain"
         />
@@ -109,7 +118,7 @@ export function VideoEmbedPlayer({
   }
 
   if (info.kind === "iframe") {
-    const isPortrait = info.aspect === "portrait";
+    const isPortrait = !forceVideoAspect && info.aspect === "portrait";
     return (
       <div
         className={`w-full bg-black rounded-2xl overflow-hidden mx-auto ${
@@ -119,6 +128,7 @@ export function VideoEmbedPlayer({
         <iframe
           src={info.src}
           title={title}
+          loading="lazy"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowFullScreen
           className="w-full h-full border-0"
