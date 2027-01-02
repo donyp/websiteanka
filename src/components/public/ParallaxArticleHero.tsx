@@ -102,7 +102,7 @@ export function ParallaxArticleHero({
           {category && (
             <>
               <span>/</span>
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-white text-[#3d3b6b] font-extrabold uppercase tracking-wider text-[11px]">
+              <span className="font-bold uppercase tracking-wider text-white">
                 {category}
               </span>
             </>
@@ -119,7 +119,7 @@ export function ParallaxArticleHero({
               <img
                 src={author.avatarUrl || "/uploads/anka/anka-logo-dark.png"}
                 alt={authorName}
-                className="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover bg-white border-2 border-white/80 shadow-sm"
+                className="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover bg-white border border-white/75 shadow-sm"
               />
             </Link>
           ) : (

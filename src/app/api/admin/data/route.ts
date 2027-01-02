@@ -1,6 +1,7 @@
 ﻿import { NextRequest, NextResponse } from "next/server";
 import { getAdminSession, hashPassword, verifyPassword } from "@/lib/auth";
 import { readDb, updateDb } from "@/lib/db";
+import { slugify } from "@/lib/format";
 import { SiteDatabase } from "@/lib/types";
 
 export async function GET() {
@@ -135,8 +136,15 @@ export async function PUT(req: NextRequest) {
           draft.authors = body.data.map((item) => {
             const prev = prevMap.get(item.id);
             const { newPassword, ...restAuthor } = item;
+            const nextSlug =
+              prev &&
+              prev.name !== item.name &&
+              (!item.slug || item.slug === prev.slug)
+                ? slugify(item.name)
+                : item.slug?.trim() || slugify(item.name);
             return {
               ...restAuthor,
+              slug: nextSlug,
               passwordHash: newPassword
                 ? hashPassword(newPassword)
                 : prev?.passwordHash || hashPassword("penulis123"),

@@ -100,10 +100,21 @@ export async function PUT(req: NextRequest) {
         const idx = draft.authors.findIndex((a) => a.id === session.authorId);
         if (idx === -1) return;
         const nextName = d.name.trim();
+        const prev = draft.authors[idx];
+        const slugUntouched =
+          !d.slug?.trim() ||
+          d.slug.trim() === prev.slug ||
+          d.slug.trim() === slugify(prev.name);
+        const nextSlug =
+          nextName !== prev.name && slugUntouched
+            ? slugify(nextName)
+            : d.slug?.trim()
+              ? slugify(d.slug)
+              : slugify(nextName);
         draft.authors[idx] = {
-          ...draft.authors[idx],
+          ...prev,
           name: nextName,
-          slug: d.slug?.trim() ? slugify(d.slug) : slugify(nextName),
+          slug: nextSlug,
           roleTitle: d.roleTitle?.trim() || "",
           bio: d.bio?.trim() || "",
           avatarUrl: d.avatarUrl?.trim() || "",

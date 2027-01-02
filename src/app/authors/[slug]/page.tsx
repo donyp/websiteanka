@@ -1,7 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
@@ -11,12 +11,24 @@ import {
   Mail,
 } from "lucide-react";
 import { readDb } from "@/lib/db";
+import { slugify } from "@/lib/format";
 import { Navbar } from "@/components/public/Navbar";
 import { Footer } from "@/components/public/Footer";
 import { ScrollReveal } from "@/components/public/ScrollReveal";
 import { SocialIconLinks } from "@/components/public/SocialIcons";
 
 export const revalidate = 60;
+
+function findActiveAuthor(
+  authors: Awaited<ReturnType<typeof readDb>>["authors"],
+  slug: string
+) {
+  return (
+    authors.find((a) => a.active && a.slug === slug) ||
+    authors.find((a) => a.active && slugify(a.name) === slug) ||
+    null
+  );
+}
 
 export async function generateMetadata({
   params,
@@ -25,7 +37,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const db = await readDb();
-  const author = db.authors.find((a) => a.slug === slug && a.active);
+  const author = findActiveAuthor(db.authors, slug);
   return { title: author ? `${author.name} (Penulis)` : "Profil Penulis" };
 }
 
@@ -36,8 +48,19 @@ export default async function AuthorProfilePage({
 }) {
   const { slug } = await params;
   const db = await readDb();
-  const author = db.authors.find((a) => a.slug === slug && a.active);
-  if (!author) notFound();
+  const author = findActiveAuthor(db.authors, slug);
+  if (!author) {
+    if (slug === "tim-teknis-anka") {
+      const primary = db.authors.find((a) => a.active);
+      if (primary && primary.slug && primary.slug !== slug) {
+        redirect(`/authors/${primary.slug}`);
+      }
+    }
+    notFound();
+  }
+  if (author.slug && author.slug !== slug) {
+    redirect(`/authors/${author.slug}`);
+  }
 
   const authoredArticles = db.events.filter(
     (e) =>

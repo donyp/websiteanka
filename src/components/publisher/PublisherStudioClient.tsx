@@ -900,9 +900,20 @@ export function PublisherStudioClient({
                   type="text"
                   required
                   value={profileForm.name}
-                  onChange={(e) =>
-                    setProfileForm({ ...profileForm, name: e.target.value })
-                  }
+                  onChange={(e) => {
+                    const nextName = e.target.value;
+                    const wasAutoSlug =
+                      !profileForm.slug ||
+                      profileForm.slug === slugify(profileForm.name) ||
+                      profileForm.slug === author.slug;
+                    setProfileForm({
+                      ...profileForm,
+                      name: nextName,
+                      slug: wasAutoSlug
+                        ? slugify(nextName) || profileForm.slug
+                        : profileForm.slug,
+                    });
+                  }}
                   className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm"
                 />
               </div>

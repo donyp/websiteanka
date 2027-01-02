@@ -3,6 +3,7 @@ import path from "path";
 import { cache } from "react";
 import { revalidatePath } from "next/cache";
 import { initialSeedData } from "./seed";
+import { slugify } from "./format";
 import { SiteDatabase } from "./types";
 import {
   getSupabaseAdmin,
@@ -30,6 +31,19 @@ function normalizeDb(parsed: SiteDatabase): { db: SiteDatabase; changed: boolean
       status: e.status || (e.active ? "Published" : "Draft"),
     }));
     changed = true;
+  } else {
+    parsed.authors = parsed.authors.map((a) => {
+      const nameSlug = a.name?.trim() ? slugify(a.name) : "";
+      if (
+        nameSlug &&
+        (!a.slug?.trim() ||
+          (a.slug === "tim-teknis-anka" && nameSlug !== "tim-teknis-anka"))
+      ) {
+        changed = true;
+        return { ...a, slug: nameSlug };
+      }
+      return a;
+    });
   }
   return { db: parsed, changed };
 }

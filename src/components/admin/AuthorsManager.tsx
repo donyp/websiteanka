@@ -106,7 +106,14 @@ export function AuthorsManager({
               <input
                 type="text"
                 value={a.name}
-                onChange={(e) => updateItem(idx, { name: e.target.value })}
+                onChange={(e) => {
+                  const nextName = e.target.value;
+                  const wasAuto = !a.slug || a.slug === slugify(a.name);
+                  updateItem(idx, {
+                    name: nextName,
+                    slug: wasAuto ? slugify(nextName) || a.slug : a.slug,
+                  });
+                }}
                 placeholder="Nama Penulis"
                 className="rounded-xl border border-slate-200 px-3 py-2 text-sm font-bold"
               />
