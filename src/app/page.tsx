@@ -20,6 +20,7 @@ import { BrandLogoTile } from "@/components/public/BrandMark";
 import { HeroCarousel } from "@/components/public/HeroCarousel";
 import { CategoryGridSection } from "@/components/public/CategoryGridSection";
 import { ScrollReveal } from "@/components/public/ScrollReveal";
+import { AnimatedCounter } from "@/components/public/AnimatedCounter";
 
 export const revalidate = 60;
 
@@ -58,6 +59,8 @@ export default async function HomePage() {
   const activeCategories = db.categories
     .filter((c) => c.active)
     .sort((a, b) => a.order - b.order);
+  const activeProductsCount = db.products.filter((p) => p.active).length;
+  const activeCategoriesCount = activeCategories.length;
   const featuredProducts = db.products
     .filter((p) => p.active && p.featured)
     .slice(0, 8);
@@ -261,20 +264,29 @@ export default async function HomePage() {
           {/* Right: Stats + Quality Assurance Card */}
           <ScrollReveal variant="right" delay={120} className="lg:col-span-5 space-y-4">
             <div className="grid grid-cols-2 gap-4">
-              {about.stats.map((st, idx) => (
+              {[
+                {
+                  id: "stat-products",
+                  count: activeProductsCount,
+                  label: "Produk",
+                  icon: <Package className="w-5 h-5" />,
+                },
+                {
+                  id: "stat-categories",
+                  count: activeCategoriesCount,
+                  label: about.stats[1]?.label || "Kategori Aksesoris",
+                  icon: <Layers className="w-5 h-5" />,
+                },
+              ].map((st) => (
                 <div
                   key={st.id}
                   className="rounded-2xl bg-white border border-slate-200/80 p-6 shadow-xs"
                 >
                   <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-4 bg-[#3d3b6b]/8 text-[#3d3b6b]">
-                    {idx === 0 ? (
-                      <Package className="w-5 h-5" />
-                    ) : (
-                      <Layers className="w-5 h-5" />
-                    )}
+                    {st.icon}
                   </div>
                   <div className="font-display text-3xl sm:text-4xl font-extrabold text-brand-navy">
-                    {st.value}
+                    <AnimatedCounter target={st.count} />
                   </div>
                   <div className="text-[11px] font-bold uppercase tracking-widest text-slate-500 mt-1">
                     {st.label}
