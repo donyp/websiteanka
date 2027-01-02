@@ -417,7 +417,7 @@ export default async function HomePage() {
                 <ScrollReveal key={art.id} delay={idx * 100} className="flex">
                   <Link
                     href={`/${art.slug}`}
-                    className="w-full group rounded-xl bg-white/10 backdrop-blur-md border border-white/15 hover:border-white/55 text-white overflow-hidden shadow-lg hover:-translate-y-1.5 hover:shadow-2xl transition-all duration-300 flex flex-col"
+                    className="w-full group rounded-xl bg-transparent border border-white/30 hover:border-white/75 text-white overflow-hidden hover:-translate-y-1.5 transition-all duration-300 flex flex-col"
                   >
                     <div className="relative aspect-[16/10] bg-slate-900 overflow-hidden">
                       <img
@@ -431,7 +431,7 @@ export default async function HomePage() {
                       </span>
                     </div>
                     <div className="p-5 flex-1 flex flex-col justify-between gap-4">
-                      <h3 className="font-display text-lg sm:text-xl font-extrabold text-white group-hover:underline decoration-white decoration-2 underline-offset-4 transition-colors leading-snug line-clamp-3">
+                      <h3 className="font-display text-lg sm:text-xl font-extrabold text-white group-hover:underline decoration-white decoration-2 underline-offset-4 transition-colors leading-snug line-clamp-2">
                         {art.title}
                       </h3>
                       <div className="space-y-1.5 text-xs text-white/75">
@@ -444,7 +444,7 @@ export default async function HomePage() {
                             />
                           )}
                           <span>
-                            By{" "}
+                            Oleh{" "}
                             <strong className="font-bold text-white">
                               {authorName}
                             </strong>

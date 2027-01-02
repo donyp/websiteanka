@@ -60,7 +60,7 @@ export default async function ArticlesPage() {
                         </span>
                       )}
                     </div>
-                    <h2 className="font-display text-xl font-extrabold text-brand-navy group-hover:opacity-85 transition-opacity">
+                    <h2 className="font-display text-xl font-extrabold text-brand-navy group-hover:opacity-85 transition-opacity line-clamp-2">
                       {art.title}
                     </h2>
                     <p className="text-sm text-slate-600 mt-2 leading-relaxed">
