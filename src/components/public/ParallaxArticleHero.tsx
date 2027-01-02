@@ -60,7 +60,7 @@ export function ParallaxArticleHero({
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-[420px] sm:min-h-[480px] flex items-end overflow-hidden bg-[#262447] text-white pt-28 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8"
+      className="relative min-h-[420px] sm:min-h-[480px] flex items-center justify-center overflow-hidden bg-[#262447] text-white pt-28 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8"
     >
       {/* Parallax Background Image */}
       <div
@@ -86,9 +86,9 @@ export function ParallaxArticleHero({
         className="absolute inset-0 bg-gradient-to-t from-[#1f1d3d]/95 via-[#3d3b6b]/75 to-[#262447]/65 pointer-events-none"
       />
 
-      {/* Left-Aligned ANKA Editorial Content */}
-      <div className="relative z-10 max-w-6xl w-full mx-auto space-y-5">
-        <div className="flex flex-wrap items-center gap-2.5 text-xs text-white/75">
+      {/* Centered ANKA Editorial Content */}
+      <div className="relative z-10 max-w-4xl w-full mx-auto text-center space-y-5">
+        <div className="flex flex-wrap items-center justify-center gap-2.5 text-xs text-white/75">
           <Link href="/" className="hover:text-white transition-colors">
             Beranda
           </Link>
@@ -109,11 +109,11 @@ export function ParallaxArticleHero({
           )}
         </div>
 
-        <h1 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight text-white leading-[1.12] max-w-4xl">
+        <h1 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight text-white leading-[1.12] max-w-4xl mx-auto">
           {title}
         </h1>
 
-        <div className="flex items-center gap-3.5 pt-1">
+        <div className="flex items-center justify-center gap-3.5 pt-1 text-left">
           {author ? (
             <Link href={`/authors/${author.slug}`} className="shrink-0">
               <img
