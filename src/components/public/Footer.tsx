@@ -105,12 +105,6 @@ export function Footer({
               <li>
                 <FooterNavLink href="/contact" label="Kontak" />
               </li>
-              <li>
-                <FooterNavLink
-                  href="/customer-service"
-                  label="Layanan Pelanggan"
-                />
-              </li>
             </ul>
           </div>
 
@@ -122,9 +116,6 @@ export function Footer({
             <ul className="space-y-2.5 text-sm text-white/85 mb-6">
               <li>
                 <FooterNavLink href="/contact" label="Lihat Kontak Wilayah" />
-              </li>
-              <li>
-                <FooterNavLink href="/customer-service" label="Kirim Aduan" />
               </li>
             </ul>
 
