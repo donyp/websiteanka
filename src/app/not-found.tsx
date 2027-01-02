@@ -47,7 +47,7 @@ export default async function NotFound() {
           <h1 className="font-display text-[#3d3b6b] tracking-tight">
             <span
               style={{ animationDelay: "90ms" }}
-              className="animate-nf-rise block text-4xl sm:text-5xl lg:text-[54px] font-extrabold leading-[1.05]"
+              className="animate-nf-rise block text-4xl sm:text-5xl lg:text-[54px] font-extrabold leading-[1.05] text-[#8b1e24]"
             >
               Ups!
             </span>
