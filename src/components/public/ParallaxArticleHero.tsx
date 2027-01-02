@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Calendar, Clock, User } from "lucide-react";
+import { User } from "lucide-react";
 
 export function ParallaxArticleHero({
   title,
@@ -113,42 +113,44 @@ export function ParallaxArticleHero({
           {title}
         </h1>
 
-        <div className="inline-flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-white/90 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-2.5">
+        <div className="flex items-center gap-3.5 pt-1">
           {author ? (
-            <Link
-              href={`/authors/${author.slug}`}
-              className="inline-flex items-center gap-2.5 font-semibold hover:text-white transition-colors"
-            >
+            <Link href={`/authors/${author.slug}`} className="shrink-0">
               <img
                 src={author.avatarUrl || "/uploads/anka/anka-logo-dark.png"}
                 alt={authorName}
-                className="w-7 h-7 rounded-full object-cover bg-white border border-white/40"
+                className="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover bg-white border-2 border-white/80 shadow-sm"
               />
-              <span>{authorName}</span>
             </Link>
           ) : (
-            <span className="inline-flex items-center gap-1.5 font-semibold">
-              <User className="w-4 h-4 text-white" aria-hidden="true" />
-              <span>{authorName}</span>
+            <span className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/15 border border-white/30 flex items-center justify-center shrink-0">
+              <User className="w-5 h-5 text-white" aria-hidden="true" />
             </span>
           )}
 
-          <span className="hidden sm:inline text-white/30">|</span>
-
-          <span className="inline-flex items-center gap-1.5 text-white/85">
-            <Calendar className="w-4 h-4 text-white" aria-hidden="true" />
-            <span>{dateLabel}</span>
-          </span>
-
-          {readTime && (
-            <>
-              <span className="hidden sm:inline text-white/30">|</span>
-              <span className="inline-flex items-center gap-1.5 text-white/85">
-                <Clock className="w-4 h-4 text-white" aria-hidden="true" />
-                <span>{readTime}</span>
-              </span>
-            </>
-          )}
+          <div className="min-w-0">
+            <div className="text-sm sm:text-base font-bold text-white leading-snug">
+              {author ? (
+                <Link
+                  href={`/authors/${author.slug}`}
+                  className="hover:underline underline-offset-4"
+                >
+                  Oleh {authorName}
+                </Link>
+              ) : (
+                <span>Oleh {authorName}</span>
+              )}
+            </div>
+            <div className="text-xs sm:text-sm text-white/80 mt-0.5">
+              <span>{dateLabel}</span>
+              {readTime && (
+                <span>
+                  {" · "}
+                  {/baca/i.test(readTime) ? readTime : `${readTime} baca`}
+                </span>
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </section>
