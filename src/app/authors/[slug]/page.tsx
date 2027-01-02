@@ -38,7 +38,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const db = await readDb();
   const author = findActiveAuthor(db.authors, slug);
-  return { title: author ? `${author.name} (Penulis)` : "Profil Penulis" };
+  return { title: author ? `${author.name} (Penulis)` : "Page not found" };
 }
 
 export default async function AuthorProfilePage({

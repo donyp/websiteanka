@@ -19,7 +19,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const db = await readDb();
   const tut = db.tutorials.find((t) => t.slug === slug && t.active);
-  return { title: tut ? tut.title : "Video Tutorial" };
+  return { title: tut ? tut.title : "Page not found" };
 }
 
 export default async function VideoTutorialDetailPage({

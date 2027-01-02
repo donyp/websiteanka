@@ -145,3 +145,43 @@ h3,
 .animate-dropdown-in {
   animation: dropdownIn 180ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
+
+@keyframes notFoundRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes notFoundFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.animate-nf-rise {
+  opacity: 0;
+  animation: notFoundRise 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-nf-float {
+  animation: notFoundFloat 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-nf-rise {
+    opacity: 1;
+    animation: none;
+  }
+  .animate-nf-float {
+    animation: none;
+  }
+}

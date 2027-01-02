@@ -17,7 +17,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const db = await readDb();
   const product = db.products.find((p) => p.slug === slug && p.active);
-  return { title: product ? product.name : "Detail Produk" };
+  return { title: product ? product.name : "Page not found" };
 }
 
 export default async function ProductDetailPage({

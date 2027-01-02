@@ -33,7 +33,7 @@ export async function generateMetadata({
   const db = await readDb();
   const art = db.events.find((e) => e.slug === slug && e.active);
   return {
-    title: art ? art.seoTitle || art.title : "Artikel",
+    title: art ? art.seoTitle || art.title : "Page not found",
     description: art?.seoDescription || art?.summary,
   };
 }
