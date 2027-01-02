@@ -56,7 +56,7 @@ export function HeroCarousel({ articles }: { articles: HeroArticleSlide[] }) {
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#191733]/95 via-[#191733]/45 to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-[#3d3b6b] via-[#3d3b6b]/70 to-transparent"
               />
               {article.category && (
                 <span className="absolute top-4 left-4 sm:top-5 sm:left-5 px-3 py-1 rounded-full bg-white text-[#3d3b6b] text-[11px] font-extrabold uppercase tracking-wider shadow-sm">
